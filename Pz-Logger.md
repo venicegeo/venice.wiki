@@ -45,7 +45,7 @@ Returns all log messages, one per line, formatted like this:
 
     [log-tester, 128.1.2.3, 2007-04-05T14:30Z, Info, The quick brown fox]
 
-### `GET /log/admin` **NOT YET IMPLEMENTED**
+### `GET /log/admin`
 
 Requests the state of the service.
 
