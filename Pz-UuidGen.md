@@ -30,7 +30,7 @@ The returned value is a JSON object containing an array of UUIDs (as strings):
 
 Note that if `$n` is zero, the result will be `{ "data": [] }`
 
-### `GET /uuid/admin` **NOT YET IMPLEMENTED**
+### `GET /uuid/admin`
 
 Requests the state of the service.
 
