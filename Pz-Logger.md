@@ -4,7 +4,7 @@
 
 The Logger provides a system-wide, common way to record log messages.
 
-The log messages are only stored in-memory today, but soon they will be send to `logstash`.
+The log messages are only stored in-memory today, but soon they will be sent to `logstash`.
 
 ## Command Line App
 
