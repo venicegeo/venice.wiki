@@ -6,3 +6,17 @@ The Piazza Core ServiceController provides an API for the management and executi
 3. Remove a web service from the registry
 4. View details about registered web services
 5. Execute a registered web service
+
+# How to Use
+
+## Prerequisites
+The ServiceContoller uses the following to build and run:
+
+1. Oracle Java Development Kit 1.8 (http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
+2. MongoDB
+3. Oracle VM VirtualBox (for running the ServiceController on individual VMs)
+4. Vagrant
+
+## Obtaining 
+The repo containing the ServiceController is located in github at the following location: https://github.com/venicegeo/pz-servicecontroller
+Clone this repo to obtain the latest copy.  The ServiceController can be built and run standalone on the machine or from within predefined virtual machines using Vagrant.
