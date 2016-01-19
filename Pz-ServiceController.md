@@ -4,6 +4,8 @@
 [Prerequisites](#prerequisites)
 [Building the Source](#building-the-source)  
 [Running the ServiceController](#running-the-servicecontroller)  
+[Running with the Discover Service](#running-with-the-discover-service)
+[Debugging](#debugging)
 [Getting Started With the REST API](#getting-started-with-the-rest-api)
 <a name="headers"/>
 # Overview
@@ -91,7 +93,7 @@ This will run the ServiceController, after initializing, the following message w
 
 `_o.v.p.servicecontroller.Application : Started Application in 8.994 seconds (JVM running for 9.658)_`
 
-### Running the ServiceController using the Discover Service
+### Running with the Discover Service
 For the ServiceController to be aware of where the Discover is located, the ServiceController has to be run by setting the _**core.discoveryservice**_ property.  
 
 To do this, run the following command:  
