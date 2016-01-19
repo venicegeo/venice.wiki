@@ -1,5 +1,5 @@
 # Overview
-The Piazza Core ServiceController provides an API for the management and execution of web services external to the Piazza Core.   Using the ServiceController, users can:
+The Piazza Core ServiceController manages and executes web services external to the Piazza core architecture.  It provides a REST API allowing developers to perform web service management activities.  Using the ServiceController, developers can:
 
 1. Register web services for search/discovery (See pz-search for details)
 2. Update information on the web service (e.g. URL, name, version and other metadata)
