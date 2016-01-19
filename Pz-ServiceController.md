@@ -127,9 +127,29 @@ To become familiar with the ServiceController, use data transfer tools such as *
 
 The ServiceController leverages Java object definitions defined the pz-jobcommon github repo (https://github.com/venicegeo/pz-jobcommon/tree/master/src/main/java/model/job/metadata) as definitions of the JSON used in the ServiceController REST API.
 
-Piazza Core Resources are represented as _ResourceMetadata_ within the Piazza Core.
+Piazza Core Resources are represented as _**ResourceMetadata**_ within the Piazza Core.
 
 ### Registering a Service
-Before the ServiceController can manage a service, the service has to be registered.
+Before the ServiceController can manage a service, the service has to be registered. To do this, utilize the ServiceController's _**registerService**_ service passing in ResourceMetadata JSON.  As of now, there are no mandatory fields, but at a bare minimum register enough information so that other developers can discover and use the service.
+
+Below is an example of how to register a web service that uses the **POST** method.  This example registers the toLower Service  
+
+````
+http://localhost:8082/servicecontroller/registerService  
+{  
+   "name":"The toLower Service",  
+  "description":"Service to convert string to lower case",  
+  "url":"http://localhost:8082/jumpstart/string/toLower",  
+  "method":"POST",  
+  "params": ["aString"],  
+  "requestMimeType":"application/json"  
+}
+````
+The response from the ServiceController will be a JSON message providing the ResourceID for the toLower Resource.  
+````
+{"resourceId":"123-345-456846434418332"}
+````
+_Once registered, users, should utilize the ResourceID to perform any functions on the registered service._
+
 
 ### Executing a Service
