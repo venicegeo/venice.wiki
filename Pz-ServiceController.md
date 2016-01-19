@@ -142,7 +142,7 @@ http://localhost:8082/servicecontroller/registerService
   "url":"http://localhost:8082/jumpstart/string/toLower",  
   "method":"POST",  
   "params": ["aString"],  
-  "requestMimeType":"application/json"  
+  "responseMimeType":"application/json"  
 }
 ````
 The response from the ServiceController will be a JSON message providing the ResourceID for the toLower Resource.  
@@ -150,6 +150,34 @@ The response from the ServiceController will be a JSON message providing the Res
 {"resourceId":"123-345-456846434418332"}
 ````
 _Once registered, users, should utilize the ResourceID to perform any functions on the registered service._
+
+_**A response of {"resourceId":""} means that the service was not properly registered within the ServiceController.  Be sure MongoDB and other required software is up and running.**_
+
+To register a service that uses the **POST** method requiring JSON as the RequestBody, send the following payload to the registerService:
+
+````
+{
+  "name":"String conversion service",
+  "description":"Service to convert strings to upper/lower case",
+  "url":"http://localhost:8082/jumpstart/convert",
+  "method":"POST",
+  "requestMimeType":"application/json",
+  "responseMimeType":application/json"
+}
+````
+
+To register a service that uses the **GET** example, the process is the same but be sure to specify **GET** as the method.
+````
+{  
+  "name":"Movie Quote Welcome",  
+  "description":"A web service that welcomes you to pz-servicecontroller",  
+  "url":"http://localhost:8082/jumpstart/moviequotewelcome",  
+  "method":"GET",  
+  "responseMimeType":"application/json"  
+}
+````
+
+
 
 
 ### Executing a Service
