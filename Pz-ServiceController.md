@@ -19,7 +19,8 @@ The ServiceContoller uses the following to build and run:
 5. *[[UUID Generator|Pz-UuidGen]]
 6. *[[Logger|Pz-Logger]]
 7. *[[Alerter|Pz-Alerter]]
-8. *[[Discover|Pz-Discover-]]
+8. *[[Discover|Pz-Discover]]
+9. *[[Kafka|Pz-Kafka]]
 
 _*These services are part of the Piazza Core. When these services are not available, the ServiceController defaults to standalone behavior._
 ## Obtaining 
