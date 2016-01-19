@@ -58,4 +58,4 @@ This will run the ServiceController, after initializing, the following message w
 ## Getting Started, Using the ServiceController
 The ServiceController comes with some sample services to help with getting started with using the ServiceController API.
 
-To become familiar with the ServiceController, use data transfer tools such as cURL or UI data transfer tools such as Postman ( https://www.getpostman.com/) to interact with the ServiceController REST API.
+To become familiar with the ServiceController, use data transfer tools such as **cURL** or UI data transfer tools such as **Postman** ( https://www.getpostman.com/) to interact with the ServiceController REST API.
