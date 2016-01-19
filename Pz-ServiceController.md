@@ -12,18 +12,18 @@ The Piazza Core ServiceController manages and executes web services external to 
 ## Prerequisites
 The ServiceContoller, version 1.0, uses the following to build and run:
 
-1. Oracle Java Development Kit 1.8 (http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
+1. Java Development Kit 1.8 (http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
 2. Maven
 3. MongoDB
-4. Oracle VM VirtualBox (for running the ServiceController on individual VMs)
-5. Vagrant 
-6. *[[UUID Generator|Pz-UuidGen]]
-7. *[[Logger|Pz-Logger]]
-8. *[[Alerter|Pz-Alerter]]
-9. *[[Discover|Pz-Discover]]
-10. *[[Kafka|Pz-Kafka]]
-
-_*These services are part of the Piazza Core. When these services are not available, the ServiceController defaults to standalone behavior._
+4. *Oracle VM VirtualBox (for running the ServiceController on individual VMs)
+5. *Vagrant 
+6. **[[UUID Generator|Pz-UuidGen]]
+7. **[[Logger|Pz-Logger]]
+8. **[[Alerter|Pz-Alerter]]
+9. **[[Discover|Pz-Discover]]
+10.**[[Kafka|Pz-Kafka]]
+_* Software needed to use Vagrant to standup a mock cluster
+_**These services are part of the Piazza Core. When these services are not available, the ServiceController defaults to standalone behavior._
 ## Obtaining the ServiceController
 The repo containing the ServiceController is located in github at the following location: https://github.com/venicegeo/pz-servicecontroller
 Clone this repo to obtain the latest copy.  The ServiceController can be built and run standalone or from within predefined virtual machines using Vagrant.
