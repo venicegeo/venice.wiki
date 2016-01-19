@@ -7,7 +7,7 @@ The Piazza Core ServiceController manages and executes web services external to 
 4. View details about registered web services
 5. Execute a registered web service
 
-# How to Use
+# How to Uses
 
 ## Prerequisites
 The ServiceContoller uses the following to build and run:
@@ -16,7 +16,12 @@ The ServiceContoller uses the following to build and run:
 2. MongoDB
 3. Oracle VM VirtualBox (for running the ServiceController on individual VMs)
 4. Vagrant
+5. *[[UUID Generator|Pz-UuidGen]]
+6. *[[Logger|Pz-Logger]]
+7. *[[Alerter|Pz-Alerter]]
+8. *[[Discover|Pz-Discover-]]
 
+**_*These services are part of the Piazza Core. When these services are not available, the ServiceController defaults to standalone behavior._**
 ## Obtaining 
 The repo containing the ServiceController is located in github at the following location: https://github.com/venicegeo/pz-servicecontroller
-Clone this repo to obtain the latest copy.  The ServiceController can be built and run standalone on the machine or from within predefined virtual machines using Vagrant.
+Clone this repo to obtain the latest copy.  The ServiceController can be built and run standalone or from within predefined virtual machines using Vagrant.
