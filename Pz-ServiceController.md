@@ -27,3 +27,16 @@ _*These services are part of the Piazza Core. When these services are not availa
 ## Obtaining 
 The repo containing the ServiceController is located in github at the following location: https://github.com/venicegeo/pz-servicecontroller
 Clone this repo to obtain the latest copy.  The ServiceController can be built and run standalone or from within predefined virtual machines using Vagrant.
+
+## Building the Source
+Before using the ServiceController, decide whether you want to run the ServiceController with supporting Piazza Core Services and VirtualBox VMs (with MongoDB, Kafka, etc..), or if you want to run the ServiceController standalone.
+
+### Standalone Option
+To build the ServiceController, run a > _mvn clean install_ from the _**mainServiceController**_ directory.  
+This will build the ServiceController and produce an executable jar which is placed in the **mainServiceController/target** directory.  
+
+The name of the jar will be **_piazzaServiceController-<version number>.BUILD-SNAPSHOT.jar_**.
+
+### Vagrant
+TBD
+Vagrant up....
