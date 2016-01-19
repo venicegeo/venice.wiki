@@ -21,7 +21,7 @@ The ServiceContoller uses the following to build and run:
 7. *[[Alerter|Pz-Alerter]]
 8. *[[Discover|Pz-Discover-]]
 
-**_*These services are part of the Piazza Core. When these services are not available, the ServiceController defaults to standalone behavior._**
+_*These services are part of the Piazza Core. When these services are not available, the ServiceController defaults to standalone behavior._
 ## Obtaining 
 The repo containing the ServiceController is located in github at the following location: https://github.com/venicegeo/pz-servicecontroller
 Clone this repo to obtain the latest copy.  The ServiceController can be built and run standalone or from within predefined virtual machines using Vagrant.
