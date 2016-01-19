@@ -196,3 +196,21 @@ The response will be:
 <200 OK,{"result":"it is raining today."},{Server=[Apache-Coyote/1.1], Content-Type=[application/json;charset=UTF-8], Content-Length=[33], Date=[Tue, 19 Jan 2016 13:27:33 GMT]}>
 ````
 
+Executing the _moviequotewelcome_ previously registered would be done as follows:
+````
+{  
+    "resourceId":"123-345-456512228452882",  
+    "dataInput":"",  
+    "dataInputs": {"name":"Marge"}  
+}  
+````
+The response will be:
+````
+<200 OK,{"message":"I'm Ron Burgandyyyy?
+
+HELLO Marge!!!!
+Welcome to the piazza pz-servicecontroller!
+Details on using pz-servicecontrollers are located on the github venice wiki!
+"},{Server=[Apache-Coyote/1.1], Content-Type=[application/json;charset=UTF-8], Content-Length=[140], Date=[Tue, 19 Jan 2016 13:31:17 GMT]}>
+````
+
