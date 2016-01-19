@@ -47,7 +47,7 @@ It uses an _**application.properties**_ file which contains port, hostname, data
 
 This _**application.properties**_ file is located in the mainServiceController/conf directory and has to be present in the location that the ServiceController is started from.
 
-To run the ServiceController from the _**mainServiceController\conf**_ directory, run the following command:
+To run the ServiceController from the _**mainServiceController/conf**_ directory, run the following command:
 
 _> java –jar <path to the location of the servicecontroller.jar>/ piazzaServiceController-<version number>.BUILD-SNAPSHOT.jar_
 
