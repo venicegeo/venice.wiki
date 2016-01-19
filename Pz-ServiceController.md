@@ -2,8 +2,8 @@
 [Overview](#overview)  
 [How to Use](#how-to-use)         
 [Prerequisites](#prerequisites)
-[Building the Source](#building-the-source)
-[Running the ServiceController](#running-the-servicecontroller)
+[Building the Source](#building-the-source)  
+[Running the ServiceController](#running-the-servicecontroller)  
 [Getting Started With the REST API](#getting-started-with-the-rest-api)
 <a name="headers"/>
 # Overview
