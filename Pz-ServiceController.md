@@ -1,3 +1,7 @@
+##### Table of Contents  
+[Overview](#Overview) 
+[How to Use](#How to Use)         
+<a name="headers"/>
 # Overview
 The Piazza Core ServiceController manages and executes web services external to the Piazza core architecture.  It provides a REST API allowing developers to perform web service management activities.  The ServiceController also listens to Kafka topics dispatched from the Piazza Core Dispatcher, responds and handles web service management and execution Kafka messages.  Using the ServiceController, developers can:
 
