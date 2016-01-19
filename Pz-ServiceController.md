@@ -13,14 +13,15 @@ The Piazza Core ServiceController manages and executes web services external to 
 The ServiceContoller uses the following to build and run:
 
 1. Oracle Java Development Kit 1.8 (http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
-2. MongoDB
-3. Oracle VM VirtualBox (for running the ServiceController on individual VMs)
-4. Vagrant
-5. *[[UUID Generator|Pz-UuidGen]]
-6. *[[Logger|Pz-Logger]]
-7. *[[Alerter|Pz-Alerter]]
-8. *[[Discover|Pz-Discover]]
-9. *[[Kafka|Pz-Kafka]]
+2. Maven
+3. MongoDB
+4. Oracle VM VirtualBox (for running the ServiceController on individual VMs)
+5. Vagrant 
+6. *[[UUID Generator|Pz-UuidGen]]
+7. *[[Logger|Pz-Logger]]
+8. *[[Alerter|Pz-Alerter]]
+9. *[[Discover|Pz-Discover]]
+10. *[[Kafka|Pz-Kafka]]
 
 _*These services are part of the Piazza Core. When these services are not available, the ServiceController defaults to standalone behavior._
 ## Obtaining 
