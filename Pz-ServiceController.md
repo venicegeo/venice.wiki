@@ -7,10 +7,10 @@ The Piazza Core ServiceController manages and executes web services external to 
 4. View details about registered web services
 5. Execute a registered web service
 
-# How to Uses
+# How to Use
 
 ## Prerequisites
-The ServiceContoller uses the following to build and run:
+The ServiceContoller, version 1.0. uses the following to build and run:
 
 1. Oracle Java Development Kit 1.8 (http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
 2. Maven
