@@ -4,8 +4,8 @@
 [Prerequisites](#prerequisites)
 [Building the Source](#building-the-source)  
 [Running the ServiceController](#running-the-servicecontroller)  
-[Running with the Discover Service](#running-with-the-discover-service)
-[Debugging](#debugging)
+[Running with the Discover Service](#running-with-the-discover-service)  
+[Debugging](#debugging)  
 [Getting Started With the REST API](#getting-started-with-the-rest-api)
 <a name="headers"/>
 # Overview
