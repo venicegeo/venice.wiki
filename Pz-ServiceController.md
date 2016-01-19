@@ -6,7 +6,7 @@
 [Running the ServiceController](#running-the-servicecontroller)  
 [Running with the Discover Service](#running-with-the-discover-service)  
 [Debugging](#debugging)  
-[Getting Started With the REST API](#getting-started-with-the-rest-api)
+[Getting Started With the REST API](#getting-started-with-the-rest-api)  
 [Registering a Service](#registering-a-service)  
 [Executing a Service](#executing-a-service)  
 
@@ -114,11 +114,22 @@ _>java -jar -Dlogging.level.org.venice.piazza.servicecontroller=DEBUG piazzaServ
 
 
 ## Getting Started With the REST API
-The ServiceController comes with some sample services to help with getting started with using the ServiceController API.
+The ServiceController comes with some sample services to help with getting started with using the ServiceController API.  
+
+| Jumpstart Service | Description | Example URL |
+|-----------------|:----------|:---|
+| toLower | Converts a string to lowercase. **POST** method | http://localhost:8082/jumpstart/string/toLower?aString=testing |
+| toUpper | Converts a string to uppercase. **POST** method | http://localhost:8082/jumpstart/string/toUpper?aString=testing |
+| convert | Converts a string to UPPER or LOWER case.  **POST** method | http://localhost:8082/jumpstart/string/convert { "theString":"testing", "conversionType":"UPPER"} |
+| moviequotewelcome | Takes an optional name as a parameter and provides a movie quote greeting to ServiceController users.  **GET** method | http://localhost:8082/jumpstart/moviequotewelcome?name=Marge or http://localhost:8082/jumpstart/moviequotewelcome |
 
 To become familiar with the ServiceController, use data transfer tools such as **cURL** or UI data transfer tools such as **Postman** ( https://www.getpostman.com/) to interact with the ServiceController REST API.
 
+The ServiceController leverages Java object definitions defined the pz-jobcommon github repo (https://github.com/venicegeo/pz-jobcommon/tree/master/src/main/java/model/job/metadata) as definitions of the JSON used in the ServiceController REST API.
+
+Piazza Core Resources are represented as _ResourceMetadata_ within the Piazza Core.
 
 ### Registering a Service
+Before the ServiceController can manage a service, the service has to be registered.
 
 ### Executing a Service
