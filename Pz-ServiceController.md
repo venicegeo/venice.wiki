@@ -1,7 +1,10 @@
 ##### Table of Contents  
 [Overview](#overview)  
 [How to Use](#how-to-use)         
-[Prerequisites](##prerequisites)
+[Prerequisites](#prerequisites)
+[Building the Source](#building-the-source)
+[Running the ServiceController](#running-the-servicecontroller)
+[Getting Started With the REST API](#getting-started-with-the-rest-api)
 <a name="headers"/>
 # Overview
 The Piazza Core ServiceController manages and executes web services external to the Piazza core architecture.  It provides a REST API allowing developers to perform web service management activities.  The ServiceController also listens to Kafka topics dispatched from the Piazza Core Dispatcher, responds and handles web service management and execution Kafka messages.  Using the ServiceController, developers can:
@@ -105,7 +108,7 @@ The ServiceController provides logging messages at an **INFO** level displaying 
 _>java -jar -Dlogging.level.org.venice.piazza.servicecontroller=DEBUG piazzaServiceController-(version number).BUILD-SNAPSHOT.jar_  
 
 
-## Getting Started, Using the ServiceController
+## Getting Started With the REST API
 The ServiceController comes with some sample services to help with getting started with using the ServiceController API.
 
 To become familiar with the ServiceController, use data transfer tools such as **cURL** or UI data transfer tools such as **Postman** ( https://www.getpostman.com/) to interact with the ServiceController REST API.
