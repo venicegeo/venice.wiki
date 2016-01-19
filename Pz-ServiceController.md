@@ -38,7 +38,7 @@ Before using the ServiceController, decide whether you want to run the ServiceCo
 To build the ServiceController, run a > _mvn clean install_ from the _**mainServiceController**_ directory.  
 This will build the ServiceController and produce an executable jar which is placed in the **mainServiceController/target** directory.  
 
-The name of the jar will be **_piazzaServiceController-<version number>.BUILD-SNAPSHOT.jar_**.
+The name of the jar will be **_piazzaServiceController-(version number).BUILD-SNAPSHOT.jar_**.
 
 ### Vagrant
 TBD
@@ -48,20 +48,63 @@ Vagrant up....
 The ServiceController is a Spring Boot application and can be run directly from the command line.
 It uses an _**application.properties**_ file which contains port, hostname, database name and other information used by the ServiceController.  When the Piazza Discover Service is not available, the Service Controller utilizes information in the application.properties file to connect to supporting services.
 
-This _**application.properties**_ file is located in the mainServiceController/conf directory and has to be present in the location that the ServiceController is started from.
+This _**application.properties**_ file is located in the mainServiceController/conf directory and has to be present in the location that the ServiceController is started from.  Using this file, the ServiceController can be customized to utilize different hosts and ports.  
+
+When the Piazza Discover service is running and passed as a parameter to the ServiceController, the ServiceController uses the values registered in the Discover service to communicate with things such as Kafka, MongoDB and other Piazza Core Services.  
+
+**Values provided by the Discover service supersede values defined in the application.properties file. **   
+
+````
+server.port=8082  
+servicecontroller.host=localhost
+servicecontroller.port=8083  
+kafka.host=localhost 
+kafka.port=9092
+kafka.group=Test_Group  
+mongo.host=localhost 
+mongo.port=27017  
+mongo.db.name=Piazza  
+mongo.db.collection.name=Services  
+core.discoveryservice=  
+core.uuidservice=localhost:12340/uuid  
+core.logservice=localhost:12341/log  
+log4j.category.org.springframework=ERROR  
+logging.level.org.venice.piazza.servicecontroller=INFO  
+````
+
+
+
 
 To run the ServiceController from the _**mainServiceController/conf**_ directory, run the following command:
 
-_> java –jar <path to the location of the servicecontroller.jar>/ piazzaServiceController-<version number>.BUILD-SNAPSHOT.jar_
+_> java –jar <path to the location of the servicecontroller.jar>/ piazzaServiceController-(version number).BUILD-SNAPSHOT.jar_
 
 This will run the ServiceController, after initializing, the following message will be displayed:
 
 `_o.v.p.servicecontroller.Application : Started Application in 8.994 seconds (JVM running for 9.658)_`
 
+### Running the ServiceController using the Discover Service
+For the ServiceController to be aware of where the Discover is located, the ServiceController has to be run by setting the _**core.discoveryservice**_ property.  
+
+To do this, run the following command:  
+_>java -jar -Dcore.discoveryservice=<host/ip:port of the discovery Service> piazzaServiceController-(version number).BUILD-SNAPSHOT.jar_  
+
+For example, running  
+_>java -jar -Dcore.discoveryservice=discover.piazza.com:8090 piazzaServiceController-(version number).BUILD-SNAPSHOT.jar_    
+
+would tell the ServiceController to interact with the Discover service at discover.piazza.com at port 8090. 
+
+### Debugging
+The ServiceController provides logging messages at an **INFO** level displaying informational messages that highlight the progress of the application at coarse-grained level.  To debug, the ServiceController, run the ServiceController specifying the _logging.level.org.venice.piazza.servicecontroller_ property as **DEBUG**
+
+_>java -jar -Dlogging.level.org.venice.piazza.servicecontroller=DEBUG piazzaServiceController-(version number).BUILD-SNAPSHOT.jar_  
+
+
 ## Getting Started, Using the ServiceController
 The ServiceController comes with some sample services to help with getting started with using the ServiceController API.
 
 To become familiar with the ServiceController, use data transfer tools such as **cURL** or UI data transfer tools such as **Postman** ( https://www.getpostman.com/) to interact with the ServiceController REST API.
+
 
 ### Registering a Service
 
