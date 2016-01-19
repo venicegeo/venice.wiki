@@ -21,8 +21,11 @@ The ServiceContoller, version 1.0, uses the following to build and run:
 7. **[[Logger|Pz-Logger]]
 8. **[[Alerter|Pz-Alerter]]
 9. **[[Discover|Pz-Discover]]
-10.**[[Kafka|Pz-Kafka]]
-_* Software needed to use Vagrant to standup a mock cluster
+10. **[[Kafka|Pz-Kafka]]
+11. **[[Gateway/Dispatch/JobManager|Pz-Gateway]]
+
+_* Software needed to use Vagrant to standup a mock Piazza Core cluster_
+
 _**These services are part of the Piazza Core. When these services are not available, the ServiceController defaults to standalone behavior._
 ## Obtaining the ServiceController
 The repo containing the ServiceController is located in github at the following location: https://github.com/venicegeo/pz-servicecontroller
