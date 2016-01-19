@@ -179,5 +179,20 @@ To register a service that uses the **GET** example, the process is the same but
 
 
 
-
 ### Executing a Service
+
+To execute a service, utilize the ServiceControllers _**executeService**_ API.  Below is an example of how to execute the toLower service that was registered in the previous section.
+
+````
+http://localhost:8082/servicecontroller/executeService
+{  
+    "resourceId":"123-345-456846434418332",  
+    "dataInput":"",  
+    "dataInputs": {"aString":"it is Raining toDay."}  
+}
+````
+The response will be:  
+````
+<200 OK,{"result":"it is raining today."},{Server=[Apache-Coyote/1.1], Content-Type=[application/json;charset=UTF-8], Content-Length=[33], Date=[Tue, 19 Jan 2016 13:27:33 GMT]}>
+````
+
