@@ -7,6 +7,9 @@
 [Running with the Discover Service](#running-with-the-discover-service)  
 [Debugging](#debugging)  
 [Getting Started With the REST API](#getting-started-with-the-rest-api)
+[Registering a Service](#registering-a-service)  
+[Executing a Service](#executing-a-service)  
+
 <a name="headers"/>
 # Overview
 The Piazza Core ServiceController manages and executes web services external to the Piazza core architecture.  It provides a REST API allowing developers to perform web service management activities.  The ServiceController also listens to Kafka topics dispatched from the Piazza Core Dispatcher, responds and handles web service management and execution Kafka messages.  Using the ServiceController, developers can:
