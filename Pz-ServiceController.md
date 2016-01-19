@@ -48,7 +48,8 @@ Clone this repo to obtain the latest copy.  The ServiceController can be built a
 Before using the ServiceController, decide whether you want to run the ServiceController with supporting Piazza Core Services and VirtualBox VMs (with MongoDB, Kafka, etc..), or if you want to run the ServiceController standalone.
 
 ### Standalone Option
-To build the ServiceController, run a > _mvn clean install_ from the _**mainServiceController**_ directory.  
+To build the ServiceController, run   
+ > _mvn clean install_ from the _**mainServiceController**_ directory.  
 This will build the ServiceController and produce an executable jar which is placed in the **mainServiceController/target** directory.  
 
 The name of the jar will be **_piazzaServiceController-(version number).BUILD-SNAPSHOT.jar_**.
