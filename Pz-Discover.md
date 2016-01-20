@@ -1,6 +1,8 @@
 # PZ DISCOVER
 A REST API for registering and discovering dependent services and resources in the Piazza ecosystem.
 
+Your application can talk to pz-discover at `http://pz-discover.cf.piazzageo.io`.
+
 ## Usage
 Endpoint documentation, and instructions for running locally are available in the [pz-discover README](http://github.com/venicegeo/pz-discover).
 
