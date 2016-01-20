@@ -55,8 +55,7 @@ This will build the ServiceController and produce an executable jar which is pla
 The name of the jar will be **_piazzaServiceController-(version number).BUILD-SNAPSHOT.jar_**.
 
 ### Vagrant
-TBD
-Vagrant up....
+Start up a Windows PowerShell **as administrator**.  Navigate to the mainServiceController/conf directory.  Issue the command **Vagrant up**. This command will create the serviceregistry and serviceregistrydb VMs. 
 
 ##Running the ServiceController
 The ServiceController is a Spring Boot application and can be run directly from the command line.
