@@ -3,3 +3,4 @@ The Core Services:
 * [[Logger|Pz-Logger]]
 * [[Alerter|Pz-Alerter]]
 * [[ServiceController|Pz-ServiceController]]
+* [[Discover|Pz-Discover]]
