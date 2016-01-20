@@ -41,3 +41,39 @@ GET: /api/v1/resources/zookeeper`
  "port": "2181",
  "chroot": "/pz.services"}
 ```
+
+### pz-logger
+**Request**  
+```
+GET: /api/v1/resources/pz-logger`  
+```
+**Response**  
+```
+{"type": "infrastructure",
+ "host": "hostname",
+ "port": "xxxx"}
+```
+
+### pz-uuidgen
+**Request**  
+```
+GET: /api/v1/resources/pz-uuidgen`  
+```
+**Response**  
+```
+{"type": "infrastructure",
+ "host": "hostname",
+ "port": "xxxx"}
+```
+
+### pz-alerter
+**Request**  
+```
+GET: /api/v1/resources/pz-alerter`  
+```
+**Response**  
+```
+{"type": "infrastructure",
+ "host": "hostname",
+ "port": "xxxx"}
+```
