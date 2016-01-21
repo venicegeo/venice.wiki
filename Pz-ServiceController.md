@@ -112,7 +112,7 @@ The ServiceController provides logging messages at an **INFO** level displaying 
 
 _>java -jar -Dlogging.level.org.venice.piazza.servicecontroller=DEBUG piazzaServiceController-(version number).BUILD-SNAPSHOT.jar_  
 
-When the [Logger|Pz-Logger]] service is available, the ServiceController uses it to log additional messages.
+When the Piazza core [[Logger|Pz-Logger]] service is available, the ServiceController uses it to log additional messages.
 
 ## Getting Started With the REST API
 The ServiceController comes with some sample services to help with getting started with using the ServiceController API.  
