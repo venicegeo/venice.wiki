@@ -106,15 +106,8 @@ This will run the ServiceController, after initializing, the following message w
 `_o.v.p.servicecontroller.Application : Started Application in 8.994 seconds (JVM running for 9.658)_`
 
 ### Running with the Discover Service
-For the ServiceController to be aware of where the Discover is located, the ServiceController has to be run by setting the _**core.discoveryservice**_ property.  
+For the ServiceController to be aware of where the Discover is located, the ServiceController has to be run by setting the _**core.discoverservice**_ property and _**core.discoverapi**_ property.  The _mainServiceController/conf_ directory contains the application-cf.properties file which has these properties set to use the Discover service.
 
-To do this, run the following command:  
-_>java -jar -Dcore.discoveryservice=<host/ip:port of the discovery Service> piazzaServiceController-(version number).BUILD-SNAPSHOT.jar_  
-
-For example, running  
-_>java -jar -Dcore.discoveryservice=discover.piazza.com:8090 piazzaServiceController-(version number).BUILD-SNAPSHOT.jar_    
-
-would tell the ServiceController to interact with the Discover service at discover.piazza.com at port 8090. 
 
 ### Debugging
 The ServiceController provides logging messages at an **INFO** level displaying informational messages that highlight the progress of the application at coarse-grained level.  To debug, the ServiceController, run the ServiceController specifying the _logging.level.org.venice.piazza.servicecontroller_ property as **DEBUG**
