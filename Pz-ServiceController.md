@@ -124,7 +124,7 @@ The ServiceController comes with some sample services to help with getting start
 | toLower | Converts a string to lowercase. **POST** method | http://pz-servicecontroller.cf.piazzageo.io/jumpstart/string/toLower?aString=testing |
 | toUpper | Converts a string to uppercase. **POST** method | http://pz-servicecontroller.cf.piazzageo.io/jumpstart/string/toUpper?aString=testing |
 | convert | Converts a string to UPPER or LOWER case.  **POST** method | http://pz-servicecontroller.cf.piazzageo.io/jumpstart/string/convert { "theString":"testing", "conversionType":"UPPER"} |
-| moviequotewelcome | Takes an optional name as a parameter and provides a movie quote greeting to ServiceController users.  **GET** method | http://servicecontroller.cf.piazzageo.io/jumpstart/moviequotewelcome?name=Marge or http://pz-servicecontroller.cf.piazzageo.io/jumpstart/moviequotewelcome |
+| moviequotewelcome | Takes an optional name as a parameter and provides a movie quote greeting to ServiceController users.  **GET** method | http://pz-servicecontroller.cf.piazzageo.io/jumpstart/moviequotewelcome?name=Marge or http://pz-servicecontroller.cf.piazzageo.io/jumpstart/moviequotewelcome |
 
 To become familiar with the ServiceController, use data transfer tools such as **cURL** or UI data transfer tools such as **Postman** ( https://www.getpostman.com/) to interact with the ServiceController REST API.
 
