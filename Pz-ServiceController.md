@@ -61,9 +61,9 @@ Start up a Windows PowerShell **as administrator**.  Navigate to the mainService
 The ServiceController is a Spring Boot application and can be run directly from the command line.
 It uses an _**application.properties**_ file which contains port, hostname, database name and other information used by the ServiceController.  When the Piazza Discover Service is not available, the Service Controller utilizes information in the application.properties file to connect to supporting services.
 
-This _**application.properties**_ file is located in the mainServiceController/conf directory and has to be present in the location that the ServiceController is started from.  Using this file, the ServiceController can be customized to utilize different hosts and ports.  
+This _**application.properties**_ file is located in the mainServiceController/conf directory and has to be present in the location that the ServiceController is started from, in the _src/main/resources_ directory or in the classpath used by the ServiceController.  
 
-When the Piazza [[Discover|Pz-Discover]] service is running and the location/api is passed as a parameter or set in the application.properties file to the ServiceController, the ServiceController uses the values registered in the Discover service to communicate with things such as Kafka, MongoDB and other Piazza Core Services.
+When the Piazza [[Discover|Pz-Discover]] service is running and the location/api is specified in the application.properties file, the ServiceController uses the values registered in the Discover service to communicate with things such as Kafka, MongoDB and other Piazza Core Services.
    
 
 **Values provided by the Discover service supersede values defined in the application.properties file. **   
