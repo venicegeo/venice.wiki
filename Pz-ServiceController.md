@@ -49,7 +49,7 @@ Before using the ServiceController, decide whether you want to run the ServiceCo
 
 ### Standalone Option
 To build the ServiceController, run   
- > _mvn clean install_ from the _**mainServiceController**_ directory.  
+ _mvn clean install_ from the _**mainServiceController**_ directory.  
 This will build the ServiceController and produce an executable jar which is placed in the **mainServiceController/target** directory.  
 
 The name of the jar will be **_piazzaServiceController-(version number).BUILD-SNAPSHOT.jar_**.
