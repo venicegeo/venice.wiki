@@ -63,26 +63,35 @@ It uses an _**application.properties**_ file which contains port, hostname, data
 
 This _**application.properties**_ file is located in the mainServiceController/conf directory and has to be present in the location that the ServiceController is started from.  Using this file, the ServiceController can be customized to utilize different hosts and ports.  
 
-When the Piazza Discover service is running and passed as a parameter to the ServiceController, the ServiceController uses the values registered in the Discover service to communicate with things such as Kafka, MongoDB and other Piazza Core Services.  
+When the Piazza [[Discover|Pz-Discover]] service is running and the location/api is passed as a parameter or set in the application.properties file to the ServiceController, the ServiceController uses the values registered in the Discover service to communicate with things such as Kafka, MongoDB and other Piazza Core Services.
+   
 
 **Values provided by the Discover service supersede values defined in the application.properties file. **   
 
 ````
 server.port=8082  
 servicecontroller.host=localhost
-servicecontroller.port=8083  
-kafka.host=localhost 
+kafka.group=Test_Group
+mongo.db.name=Piazza
+mongo.db.collection.name=Services
+core.discoverapi=/api/v1/resources
+core.discoverservice=pz-discover.cf.piazzageo.io
+core.db=/mongodb
+core.kafka=/kafka
+core.uuid=/pz-uuidgen
+core.logger=/pz-logger
+log4j.category.org.springframework=ERROR
+logging.level.org.venice.piazza.servicecontroller=INFO
+logging.level.org.springframework.web=INFO
+endpoints.shutdown.enabled=true
+
+# Values overwritten by pz-discover if not up then these are the defaults
+core.uuidservice=localhost:12340/uuid
+core.logservice=localhost:12341/log
+kafka.host=localhost
 kafka.port=9092
-kafka.group=Test_Group  
-mongo.host=localhost 
-mongo.port=27017  
-mongo.db.name=Piazza  
-mongo.db.collection.name=Services  
-core.discoveryservice=  
-core.uuidservice=localhost:12340/uuid  
-core.logservice=localhost:12341/log  
-log4j.category.org.springframework=ERROR  
-logging.level.org.venice.piazza.servicecontroller=INFO  
+mongo.host=localhost
+mongo.port=27017
 ````
 
 
