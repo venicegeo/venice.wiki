@@ -106,7 +106,7 @@ This will run the ServiceController, after initializing, the following message w
 `_o.v.p.servicecontroller.Application : Started Application in 8.994 seconds (JVM running for 9.658)_`
 
 ### Running with the Discover Service
-For the ServiceController to be aware of where the Discover is located, the ServiceController has to be run by setting the _**core.discoverservice**_ property and _**core.discoverapi**_ property.  The _mainServiceController/conf_ directory contains the application-cf.properties file which has these properties set to use the Discover service.
+For the ServiceController to be aware of where the Discover is located, the ServiceController has to be run by setting the _**core.discoverservice**_ property and _**core.discoverapi**_ property.  The _mainServiceController/conf_ directory contains the _**application-cf.properties**_ file which has these properties set to use the Discover service.
 
 
 ### Debugging
@@ -121,10 +121,10 @@ The ServiceController comes with some sample services to help with getting start
 
 | Jumpstart Service | Description | Example URL |
 |-----------------|:----------|:---|
-| toLower | Converts a string to lowercase. **POST** method | http://localhost:8082/jumpstart/string/toLower?aString=testing |
-| toUpper | Converts a string to uppercase. **POST** method | http://localhost:8082/jumpstart/string/toUpper?aString=testing |
-| convert | Converts a string to UPPER or LOWER case.  **POST** method | http://localhost:8082/jumpstart/string/convert { "theString":"testing", "conversionType":"UPPER"} |
-| moviequotewelcome | Takes an optional name as a parameter and provides a movie quote greeting to ServiceController users.  **GET** method | http://localhost:8082/jumpstart/moviequotewelcome?name=Marge or http://localhost:8082/jumpstart/moviequotewelcome |
+| toLower | Converts a string to lowercase. **POST** method | http://pz-servicecontroller.cf.piazzageo.io/jumpstart/string/toLower?aString=testing |
+| toUpper | Converts a string to uppercase. **POST** method | http://pz-servicecontroller.cf.piazzageo.io/jumpstart/string/toUpper?aString=testing |
+| convert | Converts a string to UPPER or LOWER case.  **POST** method | http://pz-servicecontroller.cf.piazzageo.io/jumpstart/string/convert { "theString":"testing", "conversionType":"UPPER"} |
+| moviequotewelcome | Takes an optional name as a parameter and provides a movie quote greeting to ServiceController users.  **GET** method | http://localhost:8082/jumpstart/moviequotewelcome?name=Marge or http://pz-servicecontroller.cf.piazzageo.io/jumpstart/moviequotewelcome |
 
 To become familiar with the ServiceController, use data transfer tools such as **cURL** or UI data transfer tools such as **Postman** ( https://www.getpostman.com/) to interact with the ServiceController REST API.
 
@@ -138,11 +138,11 @@ Before the ServiceController can manage a service, the service has to be registe
 Below is an example of how to register a web service that uses the **POST** method.  This example registers the toLower Service  
 
 ````
-http://localhost:8082/servicecontroller/registerService  
+http://pz-servicecontroller.cf.piazzageo.io/servicecontroller/registerService  
 {  
    "name":"The toLower Service",  
   "description":"Service to convert string to lower case",  
-  "url":"http://localhost:8082/jumpstart/string/toLower",  
+  "url":"http://pz-servicecontroller.cf.piazzageo.io/jumpstart/string/toLower",  
   "method":"POST",  
   "params": ["aString"],  
   "responseMimeType":"application/json"  
@@ -162,7 +162,7 @@ To register a service that uses the **POST** method requiring JSON as the Reques
 {
   "name":"String conversion service",
   "description":"Service to convert strings to upper/lower case",
-  "url":"http://localhost:8082/jumpstart/convert",
+  "url":"http://pz-servicecontroller.cf.piazzageo.io/jumpstart/convert",
   "method":"POST",
   "requestMimeType":"application/json",
   "responseMimeType":application/json"
@@ -174,7 +174,7 @@ To register a service that uses the **GET** example, the process is the same but
 {  
   "name":"Movie Quote Welcome",  
   "description":"A web service that welcomes you to pz-servicecontroller",  
-  "url":"http://localhost:8082/jumpstart/moviequotewelcome",  
+  "url":"http://pz-servicecontroller.cf.piazzageo.io/jumpstart/moviequotewelcome",  
   "method":"GET",  
   "responseMimeType":"application/json"  
 }
@@ -187,7 +187,7 @@ To register a service that uses the **GET** example, the process is the same but
 To execute a service, utilize the ServiceControllers _**executeService**_ API.  Below is an example of how to execute the toLower service that was registered in the previous section.
 
 ````
-http://localhost:8082/servicecontroller/executeService
+http://pz-servicecontroller.cf.piazzageo.io/servicecontroller/executeService
 {  
     "resourceId":"123-345-456846434418332",  
     "dataInput":"",  
