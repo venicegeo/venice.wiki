@@ -1,0 +1,27 @@
+# Dispatcher
+
+Internal component designed to handle the relaying of messages between the Gateway and internal Piazza components; and between internal Piazza components.
+
+## Vagrant
+
+Run ``vagrant up`` to start the Dispatcher service. This machine's functionality depends on the [Gateway](https://github.com/venicegeo/pz-gateway) and [Job Manager](https://github.com/venicegeo/pz-jobmanager) components also being running their own Vagrant machines. For Kafka messaging, the [Kafka Devbox](https://github.com/venicegeo/kafka-devbox) is also required to be running. 
+
+## Running Locally
+
+To run the Dispatcher service locally (without Vagrant), perhaps through Eclipse or through CLI, navigate to the project directory and run ``mvn clean install -U spring-boot:run``. This will run a Tomcat server locally with the Dispatcher service running on port 8082. If you are also running the Job Manager locally (and not through Vagrant) you will also have to override the host name parameter ``jobmanager.host`` as ``localhost``. 
+
+## Interface
+
+The Gateway contains a REST interface for the submission and polling of Jobs. However, the Dispatcher does not contain such a REST Endpoint. The interaction with the Dispatcher amongst internal components is done purely through Kafka messaging - with the single exception of fetching Job status, which is done synchronously through REST. 
+
+### Kafka Messages
+
+#### Relaying Gateway Jobs
+
+The primary function of the Dispatcher is to relay Job and Status Requests from external users sent into the Gateway. These messages are simply relayed from the Dispatcher to the Job Manager or other appropriate internal component.
+
+The Kafka messages simply contain the JSON Payload of the request. For information on the JSON Payload of these requests, see the [Gateway](https://github.com/venicegeo/pz-gateway) documentation.
+
+### Job Status
+
+Because all Jobs are asynchronous, then they are relayed through Kafka messaging. However, external users who query the Gateway for Job Status will expect for a response to be returned immediately without the spawning of a new Job. For this single case where synchronous behavior is desired, the Dispatcher also exposed a single REST endpoint for the querying of Job status. This follows the URL pattern of http://dispatcher.dev:8082/job/JOB_ID. Requests to the Gateway for Job Status will route to this REST endpoint. In turn, the Dispatcher will then relay that message to the REST Endpoint of the [Job Manager](https://github.com/venicegeo/pz-jobmanager) in order to synchronously get the status of that Job from the database.
