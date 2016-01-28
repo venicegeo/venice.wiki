@@ -218,7 +218,11 @@ Details on using pz-servicecontrollers are located on the github venice wiki!
 "},{Server=[Apache-Coyote/1.1], Content-Type=[application/json;charset=UTF-8], Content-Length=[140], Date=[Tue, 19 Jan 2016 13:31:17 GMT]}>
 ````
 ### Fulcrum Example
-
+Fulcrum is an external service which allows users to convert coordinates.  To call this service directly, users of the service would formulate requests as depicted below:
+````
+http://pzsvc-coordinate-conversion.cf.piazzageo.io/location/convert?123456N 1234556W
+http://pzsvc-coordinate-conversion.cf.piazzageo.io/location/convert?Benghazi
+````
 To register the Fulcrum service using the ServiceController API, send the following JSON:
 
 ````
