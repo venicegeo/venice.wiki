@@ -9,7 +9,7 @@
 [Getting Started With the REST API](#getting-started-with-the-rest-api)  
 [Registering a Service](#registering-a-service)  
 [Executing a Service](#executing-a-service)  
-[Fulcrum Example](#fulcrum-example)  
+[Another Example - Fulcrum](#fulcrum-example)  
 
 <a name="headers"/>
 # Overview
