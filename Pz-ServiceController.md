@@ -9,6 +9,7 @@
 [Getting Started With the REST API](#getting-started-with-the-rest-api)  
 [Registering a Service](#registering-a-service)  
 [Executing a Service](#executing-a-service)  
+[Fulcrum Example](#fulcrum-example)  
 
 <a name="headers"/>
 # Overview
@@ -216,4 +217,4 @@ Welcome to the piazza pz-servicecontroller!
 Details on using pz-servicecontrollers are located on the github venice wiki!
 "},{Server=[Apache-Coyote/1.1], Content-Type=[application/json;charset=UTF-8], Content-Length=[140], Date=[Tue, 19 Jan 2016 13:31:17 GMT]}>
 ````
-
+### Fulcrum Example
