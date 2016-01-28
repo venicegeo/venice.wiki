@@ -218,3 +218,49 @@ Details on using pz-servicecontrollers are located on the github venice wiki!
 "},{Server=[Apache-Coyote/1.1], Content-Type=[application/json;charset=UTF-8], Content-Length=[140], Date=[Tue, 19 Jan 2016 13:31:17 GMT]}>
 ````
 ### Fulcrum Example
+
+To register the Fulcrum service using the ServiceController API, send the following JSON:
+
+````
+http://pz-servicecontroller.cf.piazzageo.io/servicecontroller/registerService  
+{
+  "name":"Coordinate Conversion",  
+  "description":"Read and convert various types of geospatial location formats.",  
+  "url":"http://pzsvc-coordinate-conversion.cf.piazzageo.io/location/convert",  
+  "method":"GET",  
+  "params": [],  
+  "responseMimeType":"application/json"  
+}
+````
+A response should be sent back with the resourceId.
+
+````
+{"resourceId":"2cef8efc-a142-4426-9560-ba52d7c393cf"}
+````
+Once registered, to execute the Fulcrum service, perform the following specifying a Lat/Lon or Country:
+````
+http://pz-servicecontroller.cf.piazzageo.io/servicecontroller/executeService
+{
+    "resourceId":"123-345-456219997146132",
+    "dataInput":"123456N 1234556W",
+    "dataInputs": {}
+}
+or 
+{
+    "resourceId":"2cef8efc-a142-4426-9560-ba52d7c393cf",
+    "dataInput":"Benghazi",
+    "dataInputs": {}
+}
+````
+The ServiceController will respond with a json message sent from the Fulcrum service:
+````
+{
+  "format": "geo-location",
+  "dd": "32.11486, 20.06859",
+  "dms": "320653.5N 0200406.92E",
+  "latitude": 32.11486,
+  "longitude": 20.06859,
+  "mgrs": "34SDA1213253547",
+  "name": "Benghazi, Libya"
+}
+````
