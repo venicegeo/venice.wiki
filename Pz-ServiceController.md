@@ -180,7 +180,18 @@ To register a service that uses the **GET** example, the process is the same but
   "responseMimeType":"application/json"  
 }
 ````
-
+#### Registering a service with JSON parameter
+To register a service that uses **POST** and takes JSON in the RequestBody use the following ResourceMetadata Message
+````
+{
+  "name":"Convert",
+  "description":"Service to convert string to uppercase",
+  "url":"http://pz-servicecontroller.cf.piazzageo.io/jumpstart/string/convert",
+  "method":"POST",
+  "params": [""],
+  "requestMimeType":"application/json"
+}
+````
 
 
 ### Executing a Service
@@ -216,6 +227,19 @@ HELLO Marge!!!!
 Welcome to the piazza pz-servicecontroller!
 Details on using pz-servicecontrollers are located on the github venice wiki!
 "},{Server=[Apache-Coyote/1.1], Content-Type=[application/json;charset=UTF-8], Content-Length=[140], Date=[Tue, 19 Jan 2016 13:31:17 GMT]}>
+
+````
+
+####Executing a Service Sending JSON
+To execute the convert service, do the following:
+
+````
+http://pz-servicecontroller.cf.piazzageo.io/servicecontroller/executeService
+{
+    "resourceId":"123-345-456799320777822",
+    "dataInput":"{\"theString\":\"MARGE test\", \"conversionType\":\"UPPER\"}",
+    "dataInputs": {}
+}
 ````
 ### Fulcrum Example
 Fulcrum is an external service which allows users to convert coordinates.  To call this service directly, users of the service would formulate requests as depicted below:
