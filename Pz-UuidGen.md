@@ -30,9 +30,9 @@ The returned value is a JSON object containing an array of UUIDs (as strings):
 
 Note that if `$n` is zero, the result will be `{ "data": [] }`
 
-### `GET /v1/uuids/admin`
+### `GET /v1/admin/stats`
 
-Requests the state of the service.
+Requests the current metrics for the service.
 
 The returned value is a JSON object:
 
@@ -42,16 +42,6 @@ The returned value is a JSON object:
             "num_requests": 13
             "num_uuids": 17
         }
-    }
-
-### `GET /v1/admin/stats`
-
-Requests the current metrics for the service.
-
-The returned value is a JSON object:
-
-    {
-        "starttime": "....",
     }
 
 ### `GET /v1/admin/settings`
