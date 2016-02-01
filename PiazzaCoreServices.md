@@ -7,3 +7,5 @@ The Core Services:
 * [[Gateway|Pz-Gateway]]
 * [[Dispatcher|Pz-Dispatcher]]
 * [[Job Manager|Pz-JobManager]]
+* [[Ingest|Pz-Ingest]]
+* [[Access|Pz-Access]]
