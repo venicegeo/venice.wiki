@@ -31,6 +31,7 @@ In summary, if you are the owner of an internal Piazza component, and you wish t
 * Add an appropriate Model in the `pz-jobcommon` project to the `Model.Job.Type` package. Have this Model implement the `PiazzaJobType` interface.
 * In the `Model.Job.PiazzaJobType` interface, add `@Type` information for serializing your Job Type (see existing `@Types` in this file for how to do this.). 
 * Create a Consumer in your Worker component, and subscribe to the type name you have defined in the first bullet point.
+* The ConsumerRecord received can be deserialized into the `Model.Job.Job` object, which will contain a reference to the PiazzaJobType you have defined in the first bullet point. 
 
 ### Job Status
 
