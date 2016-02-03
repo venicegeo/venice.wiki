@@ -84,6 +84,8 @@ Only `debug` is supported and it must be string `true` or `false`.
 
 Requests the service to terminate itself.
 
-The POST body must be a JSON string with the reason for the shutdown:
+The POST body must be a JSON object with the reason for the shutdown:
 
-    "because it's friday"
+    {
+        "reason": "Because it's Friday."
+    }
