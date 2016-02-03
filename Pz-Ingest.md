@@ -33,7 +33,7 @@ The `host` parameter is set to true if Piazza should host the data internally. T
 
 When ingesting data, users will be encouraged to fill out as much `metadata` as possible, which follows the form of the [ResourceMetadata](https://github.com/venicegeo/pz-jobcommon/blob/master/src/main/java/model/job/metadata/ResourceMetadata.java) POJO.
 
-The above JSON payload is sent via POST to the Gateway Jobs endpoint under the *body* parameter. For more information on Gateway Jobs, see the documentation for the [Gateway](https://github.com/venicegeo/pz-gateway). A File can also be specified in the POST request under the *file* parameter; such as the case when uploading Shapefiles for Ingest.
+The above JSON payload is sent via POST to the Gateway Jobs endpoint under the `body` parameter. For more information on Gateway Jobs, see the documentation for the [Gateway](https://github.com/venicegeo/pz-gateway). A File can also be specified in the POST request under the `file` parameter; such as the case when uploading Shapefiles for Ingest.
 
 ## Ingest Process
 
