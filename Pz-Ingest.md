@@ -52,7 +52,7 @@ The POST body, sent to the Gateway, for file uploads must be multipart. It will 
 	"apiKey": "my-api-key-38n987",
 	"jobType": {
 		"type": "ingest",
-		"host", true
+		"host": true,
 		"data" : {
 			"resourceType": {
 				"type": "shapefile"
@@ -78,7 +78,7 @@ Great for testing! This will upload some Text into Piazza and will be stored wit
 	"apiKey": "my-api-key-38n987",
 	"jobType": {
 		"type": "ingest",
-		"host", true
+		"host": true,
 		"data" : {
 			"resourceType": {
 				"type": "text",
