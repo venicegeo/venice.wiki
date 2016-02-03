@@ -19,7 +19,7 @@ The Ingest service listens to Kafka messages fired by the Gateway and Dispatcher
 	"apiKey": "my-api-key-38n987",
 	"jobType": {
 		"type": "ingest",
-                "host": true,
+        "host": true,
 		"data" : {
 			// Metadata fields here
 		}, "metadata": {}
