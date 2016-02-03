@@ -58,7 +58,6 @@ Job Status is queried through the ``get`` Job type. The ``jobId`` is then specif
 ```
 {
 	"type": "status",
-	"type": "job",
 	"jobId": "8504ceff-2af6-405b-bd8a-6804e7759676",
 	"ready": false,
 	"status": "Submitted",
@@ -91,15 +90,4 @@ Users who submit a Job that is currently running, can request that Job be cancel
 
 This is used for ingesting data into the Piazza Ingest component. This will spawn off a job to parse the appropriate data information from the JSON payload, and begin and Ingest Job. Since ingesting large datasets could take a long period of time, this request will synchronously return the Job ID which can then be queried for updates on the status of the Job. 
 
-```
-{
-	"apiKey": "my-api-key-38n987",
-	"jobType": {
-		"type": "ingest",
-		"data" : {
-			"key": "value"
-		}
-	}
-}
-
-```
+For examples of Ingest requests, see the documentation [here](https://github.com/venicegeo/venice/wiki/Pz-Ingest)
