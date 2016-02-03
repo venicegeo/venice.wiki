@@ -37,3 +37,57 @@ The Gateway will receive the Ingest Job request and then forward the request alo
 As the message is consumed by the Ingest component, the first thing is to parse out any available metadata from the user request. Additionally, any other available metadata is also automatically extracted based on File paths or resource URLs specified. This metadata information is stored in the Mongo Database in the Resources collection. This collection stores all information for each bit of data Ingested into Piazza.
 
 If the uploaded data was vector data that can be represented in PostGIS, then the Ingest process will also store this data in the Piazza PostGIS database.
+
+## Example Formats
+
+### Shapefile Ingest
+
+The POST body, sent to the Gateway, for file uploads must be multipart. It will contain the `body` field which will contain the following payload:
+
+```
+{
+	"apiKey": "my-api-key-38n987",
+	"jobType": {
+		"type": "ingest",
+		"host", true
+		"data" : {
+			"resourceType": {
+				"type": "shapefile"
+			},
+			"metadata": {
+				"name": "My Test Shapefile",
+				"description": "This is a test.",
+				"classType": "unclassified"
+			}
+		}
+	}
+}
+```
+
+It will also contain the `file` field will which contain the bytes for the file being uploaded.
+
+### Text Ingest
+
+Great for testing! This will upload some Text into Piazza and will be stored within the Resource database. The JSON Payload for this request takes on this form:
+
+```
+{
+	"apiKey": "my-api-key-38n987",
+	"jobType": {
+		"type": "ingest",
+		"host", true
+		"data" : {
+			"resourceType": {
+				"type": "text",
+				"mimeType": "application/text",
+				"content": "This text itself is the raw data to be ingested. In reality, it could be some GML, or GeoJSON, or whatever."
+			},
+			"metadata": {
+				"name": "Testing some Text Input",
+				"description": "This is a test.",
+				"classType": "unclassified"
+			}
+		}
+	}
+}
+```
