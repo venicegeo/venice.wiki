@@ -9,3 +9,6 @@ This page describes integration tests between different components of Piazza.
 * kafka-devbox
 
 ### Follow the instruction in the kafka-devbox to start kafka in a VM.
+### Download the latest version of mongo db, and run mongo
+### Use maven to build pz-gateway, pz-dispatcher and pz-jobmanager
+### Make sure the application.properties file for each pz application points to the localhost for kafka and mongo
