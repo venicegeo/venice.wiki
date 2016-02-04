@@ -7,4 +7,5 @@ This page describes integration tests between different components of Piazza.
 * pz-jobmanager
 * pz-servicecontroller
 * kafka-devbox
+
 ### Follow the instruction in the kafka-devbox to start kafka in a VM.
