@@ -12,6 +12,13 @@ Follow the instruction in the kafka-devbox to start kafka in a VM.
 
 Download the latest version of mongo db, and run mongo
 
-Use maven to build pz-gateway, pz-dispatcher and pz-jobmanager
+Use maven to build pz-gateway, pz-dispatcher, pz-jobmanager and pz-servicecontroller.
 
 Make sure the application.properties file for each pz application points to the localhost for kafka and mongo
+
+Start up the apps in the following order:
+
+1. pz-gateway
+2. pz-dispatcher
+3. pz-jobmanager
+4. pz-service
