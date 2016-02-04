@@ -16,6 +16,8 @@ Use maven to build pz-gateway, pz-dispatcher, pz-jobmanager and pz-servicecontro
 
 Make sure the application.properties file for each pz application points to the localhost for kafka and mongo
 
+The first line of each application.properties file specifies the port that is used by the app for its rest service.  Any unused port can be chosen.  But the dispatcher application properties file has to reference the jobmanager's port and the gateway application properties file has to reference the dispatcher's port.  **IMPORTANT** Note the gateway's port.  It will be used by test client to do all the test operations.
+
 Start up the apps in the following order:
 
 1. pz-gateway
