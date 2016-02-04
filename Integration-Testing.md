@@ -1,1 +1,1 @@
-What
+This page describes integration tests between different components of Piazza.
