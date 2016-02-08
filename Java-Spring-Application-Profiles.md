@@ -1,6 +1,6 @@
 ## Profiles
 
-For those creating core Piazza components using Java Spring application, this wiki describes the recommended approach for handling with different application settings for production vs. local development. Spring provides a very useful way for managing application profiles which lends itself perfectly to our needs. 
+For those creating core Piazza components as Java Spring applications, this wiki describes the recommended approach for handling with different application settings for production vs. local development. Spring provides a very useful way for managing application profiles which lends itself perfectly to our needs. 
 
 Browse over the following two Spring documentation pages which set up our scenario quite easily for us:
 
