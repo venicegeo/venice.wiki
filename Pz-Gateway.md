@@ -59,7 +59,6 @@ Job Status is queried through the ``get`` Job type. The ``jobId`` is then specif
 {
 	"type": "status",
 	"jobId": "8504ceff-2af6-405b-bd8a-6804e7759676",
-	"ready": false,
 	"status": "Submitted",
 	"progress": {
 		"percentComplete": null,
@@ -69,7 +68,7 @@ Job Status is queried through the ``get`` Job type. The ``jobId`` is then specif
 }
 ```
 
-The resulting JSON will contain the current status information for that Job. The ``ready`` attribute can be checked to determine if the Job's result is done yet. The ``status`` and ``progress`` objects contain information to the Job's current status. 
+The resulting JSON will contain the current status information for that Job. The ``status`` and ``progress`` objects contain information to the Job's current status. 
 
 
 #### Job Abort
