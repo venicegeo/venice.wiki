@@ -54,7 +54,7 @@ The POST body, sent to the Gateway, for file uploads must be multipart. It will 
 		"type": "ingest",
 		"host": true,
 		"data" : {
-			"resourceType": {
+			"dataType": {
 				"type": "shapefile"
 			},
 			"metadata": {
@@ -80,7 +80,7 @@ Great for testing! This will upload some Text into Piazza and will be stored wit
 		"type": "ingest",
 		"host": true,
 		"data" : {
-			"resourceType": {
+			"dataType": {
 				"type": "text",
 				"mimeType": "application/text",
 				"content": "This text itself is the raw data to be ingested. In reality, it could be some GML, or GeoJSON, or whatever."
