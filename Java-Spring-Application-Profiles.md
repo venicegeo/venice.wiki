@@ -9,7 +9,7 @@ Browse over the following two Spring documentation pages which set up our scenar
 
 ## The Setup
 
-* Your application should define the `src/main/java/resources` folder. Inside this folder should contain at least two files: 
+Your application should define the `src/main/java/resources` folder. Inside this folder should contain at least two files: 
    * `application.properties`: This defines your default application properties. This is useful for property values that will be unchanged throughout each environment. In this default properties file, you can also use this for your local development settings and insert in host names such as `localhost` for resources. 
    * `application-{profile name}.properties` such as `application-cf.properties`. This should define actual production instance host names and other production settings (such as setting flags to disable debugging). This file needs only to override properties defined in the default `application.properties` file that need to change. Properties that should not change do not need to be re-defined here.
 
