@@ -166,7 +166,7 @@ To register a service that uses the **POST** method requiring JSON as the Reques
   "url":"http://pz-servicecontroller.cf.piazzageo.io/jumpstart/convert",
   "method":"POST",
   "requestMimeType":"application/json",
-  "responseMimeType":application/json"
+  "responseMimeType":"application/json"
 }
 ````
 
