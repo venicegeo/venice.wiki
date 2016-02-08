@@ -43,4 +43,11 @@ mvn spring-boot:run --kafka.host=my.local.vagrant.box
 
 ## Connecting to Cloud Foundry
 
-Now that you have your profiles set up, you'll need to tell Cloud Foundry to load the appropriate profile. This is as simple as setting up an environment variable on the Cloud Foundry machine. This can be placed in your `scripts` folder, perhaps in your `cf-deliver.sh` script. You'll simply set the `spring.profiles.active` variable to `cf`. This will ensure that the `cf` properties file is loaded. *Important* that you set this environment variable before you start your application. 
+Now that you have your profiles set up, you'll need to tell Cloud Foundry to load the appropriate profile. This is as simple as setting up an environment variable on the Cloud Foundry machine. You'll simply set the `spring.profiles.active` variable to `cf`. This will ensure that the `cf` properties file is loaded. *Important* that you set this environment variable before you start your application. 
+
+If you're using the Cloud Foundry `manifest.yml` then this is easily set as:
+
+```
+  env:
+  	spring.profiles.active: cf
+```
