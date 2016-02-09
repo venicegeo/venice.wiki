@@ -18,6 +18,12 @@ If `debug` is specified, the service will generate fake UUID strings in the sequ
 
 ## HTTP API
 
+### `GET /`
+
+Requests a "health check" for the service.
+
+The returned status code is `200` and a body with a short, friendly text string.
+
 ### `POST /v1/uuids?count=$n`
 
 Requests `$n` UUIDs from the service.
