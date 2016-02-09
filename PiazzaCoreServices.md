@@ -10,3 +10,5 @@ The Core Services:
 * [[Ingest|Pz-Ingest]]
 * [[Access|Pz-Access]]
 * [[Java Common|Pz-Java-Common]]
+
+In all JSON payloads, we SHALL use RFC4122 for UUIDs and we SHALL use RFC8601 for time/date formatting.
