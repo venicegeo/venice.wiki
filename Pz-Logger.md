@@ -16,6 +16,12 @@ In local mode, the logger runs on `localhost:12340`.
 
 ## HTTP API
 
+### `GET /`
+
+Requests a "health check" for the service.
+
+The returned status code is `200` and a body with a short, friendly text string.
+
 ### POST /v1/messages
 
 Sends a message to be logged. The message is given in the POST body as a JSON object:
