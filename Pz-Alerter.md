@@ -10,9 +10,9 @@ The Alerter allows you to add Conditions, send Events, and receive Alerts.
 
 The service is started as a command line app:
 
-    $ pz-alerter [-server localghost:8080] [-discover columbus.piazza.com:1492] [-debug]
+    $ pz-alerter [-local]
 
-The default port is `12342` and the default hostname is `localhost`.
+In local mode, the logger runs on `localhost:12342`. It expects the logger to be running on `localhost:12340` and uuidgen to be running on `localhost:12341`. It also assumes pz-discover, zookeeper, kafka, and elasticsearch are all running too.
 
 
 ## HTTP API
