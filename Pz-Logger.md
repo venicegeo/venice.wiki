@@ -4,15 +4,15 @@
 
 The Logger provides a system-wide, common way to record log messages.
 
-The log messages are only stored in-memory today, but soon they will be sent to `logstash`.
+The log messages are only stored in-memory today, but eventually they will be sent to `logstash`.
 
 ## Command Line App
 
 The service is started as a command line app:
 
-    $ logger [-server localhost:8080] [-discover discover.piazza.com:314]
+    $ pz-logger [-local]
 
-The default port is `12340` and the default hostname is `localhost`.
+In local mode, the logger runs on `localhost:12340`.
 
 ## HTTP API
 
