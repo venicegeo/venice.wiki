@@ -10,9 +10,9 @@ UUIDs are represented as strings, as per [[RFC 4122|https://www.ietf.org/rfc/rfc
 
 The service is started as a command line app:
 
-    $ uuidgen [-server localghost:8080] [-discover columbus.piazza.com:1492] [-debug]
+    $ pz-uuidgen [-local]
 
-The default port is `12340` and the default hostname is `localhost`.
+In local mode, the logger runs on `localhost:12341`.
 
 If `debug` is specified, the service will generate fake UUID strings in the sequence "0", "1", "2", ...
 
