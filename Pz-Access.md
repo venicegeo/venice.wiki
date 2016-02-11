@@ -1,3 +1,93 @@
 # Access
 
 Handles the deployment of Resources currently held within the Piazza system.
+
+## Vagrant
+
+Run ``vagrant up`` to start the Access service locally. This will start up a GeoServer instance for Deployments, and the Access application. For Kafka messaging, the [Kafka Devbox](https://github.com/venicegeo/kafka-devbox) is also required to be running. This box will listen to Kafka messages fired by the [Dispatcher](https://github.com/venicegeo/pz-dispatcher).
+
+## Running Locally
+
+To run the Gateway service locally (without Vagrant), perhaps through Eclipse or through CLI, navigate to the project directory and run ``mvn clean install -U spring-boot:run``. 
+
+## Interface
+
+The Access service listens to Kafka messages fired by the Dispatcher component. The interfaces allow users to request Deployments of data currently loaded into Piazza, or more simply to just query the Data that is currently ingested into Piazza.
+
+### Querying Metadata
+
+After processing a Job through the `Ingest` component, a Data Resource will be added to the Piazza system. The Access component provides a `get-resource` Job which will allow users to query the metadata for the data that has been ingested into Piazza.
+
+The `get-resource` Job functions the same as the Job format for querying Job Status, but you specify the `get-resource` type and instead of querying for a `jobId`, you query for a `resourceId`. 
+
+```
+{
+	"apiKey": "my-api-key-dfaoji",
+	"jobType": {
+		"type": "get-resource",
+		"resourceId": "resource-id-here"
+	}
+}```
+
+The response for this request will be all of the metadata currently held in Piazza for this Resource:
+
+```
+{
+  "type": "job",
+  "data": {
+    "dataId": "03810dc8-82a8-4cbc-95c1-75699142f95c",
+    "dataType": {
+      "type": "text",
+      "content": "This text itself is the raw data to be ingested. In reality, it could be some GML, or GeoJSON, or whatever.",
+      "mimeType": "application/text"
+    },
+    "metadata": {
+      "name": "Testing some Text Input",
+      "description": "This is a test.",
+      "classType": "unclassified"
+    }
+  }
+}
+```
+
+The `dataId` field is the unique ID for this dataset. The `dataType` field describes all information required for describing the type of file, format, and location of the data. The `spatialMetadata` will include information such as Bounding Box and Coordinate Reference System. The `metadata` field will contain other metadata information such as `contact` or `classification`.
+
+The Access Component, internally, also contains a REST Endpoint used for querying the status. This is to prevent us from having to use asynchronous Kafka queues for fetching the metadata of Piazza data. It is recommended to use the above-mentioned Job, but if you wish, you can also use the REST Interface at `http://access/data/{dataid}` and the same JSON response will be returned. 
+
+### Accessing Data
+
+Currently, there are two ways to get data out of Piazza. The first is retrieving the raw file that was initially ingested. The second is to get a live GeoServer deployment of the ingested data.
+
+#### File Access
+
+Not implemented yet. This will simply retrieve the file for a Resource item. The Job takes on the form:
+
+```
+{
+	"apiKey": "my-api-key-38n987",
+	"jobType": {
+		"type": "access",
+		"dataId": "d42bfc70-0194-47bb-bb70-a16346eff42b",
+		"deploymentType": "file"
+	}
+}
+```
+
+The important flag here being the `deploymentType` parameter. This specifies that the user wishes to retrieve the file. The file returned may either be a byte stream download of the file, or perhaps a link to an S3 share that can be used to retrieve the file. This will be discussed.
+
+#### GeoServer Deployments
+
+A better way to Access data, instead of accessing the raw file, is to have Piazza stand up a GeoServer service that can be used to access vector data as Web Feature Services (WFS) or raster data as Web Coverage Services (WCS). This is handled by specifying the `deploymentType` parameter to `geoserver`.
+
+{
+	"apiKey": "my-api-key-38n987",
+	"jobType": {
+		"type": "access",
+		"dataId": "d42bfc70-0194-47bb-bb70-a16346eff42b",
+		"deploymentType": "geoserver"
+	}
+}
+
+#### Deployment Leases
+
+A Lease represents an amount of time that a Deployed resource is available in the system for. Deployments should be guaranteed to be available as long as they have an active Deployment lease. A Lease is considered active as long as its expiration date has not passed. If the Expiration date of a lease has passed, then the resource may still be available (perhaps it has not been subject to resource reaping yet) but it will not be guaranteed. Periodically expired leases will be undeployed in order to avoid overtaxing the system with outdated or unused deployments.
