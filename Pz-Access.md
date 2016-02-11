@@ -27,7 +27,8 @@ The `get-resource` Job functions the same as the Job format for querying Job Sta
 		"type": "get-resource",
 		"resourceId": "resource-id-here"
 	}
-}```
+}
+```
 
 The response for this request will be all of the metadata currently held in Piazza for this Resource:
 
