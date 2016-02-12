@@ -48,6 +48,6 @@ Jobs returned through REST Endpoints will follow the JSON Model defined in the [
 
 > Gets all of the Jobs in the Piazza system. 
 
-> *[optional;default=0] *page** : The start page for the query.
+> *[optional;default=0] _page_* : The start page for the query.
 
-> *[optional;default=10] *pageSize** : The number of results per page.
+> *[optional;default=10] _pageSize_* : The number of results per page.
