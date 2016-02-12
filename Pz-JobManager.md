@@ -43,10 +43,41 @@ Jobs returned through REST Endpoints will follow the JSON Model defined in the [
 
 #### REST Endpoints
 
+##### Getting Job Count
+> **/job/count**
+
+> Gets a count of the Jobs in the Piazza system. 
+
 ##### Getting Jobs
 > **/job**
 
 > Gets all of the Jobs in the Piazza system. 
+
+> *page* : The start page for the query. Optional, default 0.
+
+> *pageSize* : The number of results per page. Optional, default 10. 
+
+##### Get Specific Job
+> **/job/{jobId}**
+
+> Gets a specific Job.
+
+> *jobId* : The ID of the Job to retrieve.
+
+##### Get Job Statuses
+> **/job/status**
+
+> Gets a list of all possible Statuses to query.
+
+##### Get Jobs Status Counts
+> **/job/status/{status}/count**
+
+> *status* : The Status to get the count for.
+
+##### Get Job by Status
+> **/job/status/{status}**
+
+> *status* : The Status to get the Jobs for.
 
 > *page* : The start page for the query. Optional, default 0.
 
