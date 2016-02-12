@@ -16,11 +16,6 @@ In local mode, the logger runs on `localhost:12340`.
 
 ## HTTP API
 
-### `GET /`
-
-Requests a "health check" for the service.
-
-The returned status code is `200` and a body with a short, friendly text string.
 
 ### POST /v1/messages
 
@@ -51,47 +46,18 @@ Returns all log messages, one per line, formatted like this:
 
     [log-tester, 128.1.2.3, 2007-04-05T14:30Z, Info, The quick brown fox]
 
-### `GET /v1/admin/stats`
+### Common operations
 
-Requests the current metrics for the service.
+This service includes the common endpoints described in [[General Pz Service Operations]].
 
-The returned value is a JSON object:
+The `admin settings` supported are:
+
+    {
+        "debug": "true"
+    }
+
+The `admin stats` supported are:
 
     {
         "starttime": "....",
-        "logger": {
-            "num_messages": 13
-        }
-    }
-
-### `GET /v1/admin/settings`
-
-Requests the configurable settings of the service.
-
-The returned value is a JSON object:
-
-    {
-        "debug": "true"
-    }
-
-### `POST /v1/admin/settings`
-
-Sets the configurable settings of the service.
-
-The POST body is a JSON object:
-
-    {
-        "debug": "true"
-    }
-
-Only `debug` is supported and it must be string `true` or `false`.
-
-### `POST /v1/admin/shutdown`
-
-Requests the service to terminate itself.
-
-The POST body must be a JSON object with the reason for the shutdown:
-
-    {
-        "reason": "Because it's Friday."
     }
