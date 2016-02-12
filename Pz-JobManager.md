@@ -32,3 +32,14 @@ The MongoDB instance uses a database titled ``Piazza`` with a single ``Jobs`` co
 	}
 }
 ```
+
+## Administrative API
+
+The Job Manager provides a series of REST Endpoints that can be used to query the Job Manager for certain information useful to utilities like the Swiss-Army-Knife (SAK). The requests are as follows.
+
+#### Job Model
+
+Jobs returned through REST Endpoints will follow the JSON Model defined in the [model.job.Job](https://github.com/venicegeo/pz-jobcommon/blob/master/src/main/java/model/job/Job.java) class. 
+
+#### REST Endpoints
+
