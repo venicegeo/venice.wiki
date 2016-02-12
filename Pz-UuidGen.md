@@ -36,48 +36,18 @@ The returned value is a JSON object containing an array of UUIDs (as strings):
 
 Note that if `$n` is zero, the result will be `{ "data": [] }`
 
-### `GET /v1/admin/stats`
+### Common operations
 
-Requests the current metrics for the service.
+This service includes the common endpoints described in [[General Pz Service Operations]].
 
-The returned value is a JSON object:
+The `admin settings` supported are:
+
+    {
+        "debug": "true"
+    }
+
+The `admin stats` supported are:
 
     {
         "starttime": "....",
-        "uuidgen": {
-            "num_requests": 13
-            "num_uuids": 17
-        }
-    }
-
-### `GET /v1/admin/settings`
-
-Requests the configurable settings of the service.
-
-The returned value is a JSON object:
-
-    {
-        "debug": "true"
-    }
-
-### `POST /v1/admin/settings`
-
-Sets the configurable settings of the service.
-
-The POST body is a JSON object:
-
-    {
-        "debug": "true"
-    }
-
-Only `debug` is supported and it must be string `true` or `false`.
-
-### `POST /v1/admin/shutdown`
-
-Requests the service to terminate itself.
-
-The POST body must be a JSON object with the reason for the shutdown:
-
-    {
-        "reason": "Because it's Friday."
     }
