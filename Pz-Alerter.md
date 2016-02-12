@@ -138,6 +138,8 @@ The returned value is a JSON object:
 
 Whacks the condition specified by the id value.
 
+### Common operations
+
 This service includes the common endpoints described in [[General Pz Service Operations]].
 
 The `admin settings` supported are:
