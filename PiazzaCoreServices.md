@@ -1,7 +1,7 @@
 The Core Services:
 * [[UUID Generator|Pz-UuidGen]]
 * [[Logger|Pz-Logger]]
-* [[Alerter|Pz-Workflow]]
+* [[Workflow|Pz-Workflow]]
 * [[ServiceController|Pz-ServiceController]]
 * [[Discover|Pz-Discover]]
 * [[Gateway|Pz-Gateway]]
