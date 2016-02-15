@@ -82,14 +82,14 @@ The POST body is a JSON object:
 Requests all the Alerts.
 
 Two query parameters are NOT YET supported that will filter the returned list:
-* `trigger=id`: return only those Alerts with arising from the given Condition
+* `trigger=id`: return only those Alerts with arising from the given Trigger
 * `after=date` return only those Alerts that have happened since the given date
 
 The returned value is an array of `Alert` objects of the form:
 
     {
-        "alert-id": uuid string,
-        "condition-id": uuid string,
+        "id": uuid string,
+        "trigger-id": uuid string,
         "event-id": uuid string,
     }
 
