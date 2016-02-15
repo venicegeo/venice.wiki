@@ -103,7 +103,7 @@ Deletes the alert specified by the id value.
 
 ***
 
-### `POST /v1/trigger`
+### `POST /v1/triggers`
 
 Sends a Trigger to the alerter.
 
