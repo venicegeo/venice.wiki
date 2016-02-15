@@ -4,13 +4,13 @@
 
 ## Description
 
-The Alerter allows you to add Conditions, send Events, and receive Alerts.
+The Alerter allows you to add Triggers (a condition and an action), send Events, and receive Alerts.
 
-A _Condition_ is posted to Piazza by a client. Its payload describes the kind of event to be watched for, e.g. "whenever a TIFF is loaded" or "when filter Foo cries foul".
+A _Trigger_ is posted to Piazza by a client. Its payload describes the "condition" (kind of event to be watched for, e.g. "whenever a TIFF is loaded" or "when filter Foo cries foul") and the task (what job to perform when condition met, e.g. "ring bell" or "halt and catch fire").
 
 An _Event_ is posted to Piazza by a user or some service (internal or external). The payload describes the kind of event and data associated with that event, e.g. "Data Load Event: filename foo.tif, bbox x1,y1,x2,y2".
 
-An _Alert_ is added as a resource of the alerter whenever an Event is received that matches one of the Conditions. The payload is the Condition ID and the Event ID. For now, a user must poll the `/alerts` endpoint for new Alerts; the `?condition=id` and `?after=date` query params are provided to make this somewhat more palatable. (Eventually, the Alerts will be posted to a kafka endpoint.)
+An _Alert_ is added as a resource of the alerter whenever an Event is received that matches one of the Triggers. The payload is the Trigger ID and the Event ID. For now, a user must poll the `/alerts` endpoint for new Alerts; the `?trigger=id` and `?after=date` query params are provided to make this somewhat more palatable. (Eventually, the Alerts will be posted to a kafka endpoint.)
 
 ## Command Line App
 
@@ -29,6 +29,8 @@ Requests a "health check" for the service.
 
 The returned status code is `200` and a body with a short, friendly text string.
 
+***
+
 ### `POST /v1/events`
 
 Sends an Event to the alerter.
@@ -41,25 +43,38 @@ The POST body is a JSON object:
         "data": { ... }
     }
 
-The event types supported right now are "Foo" and "Bar". The data payload should be left empty.
+The event types supported right now are `Foo` and `Bar`. The data payload should be left empty.
 
 ### `GET /v1/events`
 
-Requests all the Events.
-
-The returned value is a JSON map, from event IDs to event data:
+Requests all the Events. Returns an array of `Event` objects of the form:
 
     {
-        "event-id": {
-            "event-id": uuid string,
-            "type": string for an event type,
-            "date": timestamp string,
-            "data": { ... }
-        },
-        "event-id": {
-            ...
-        },
-        ...
+        "event-id": uuid string,
+        "type": string for an event type,
+        "date": timestamp string,
+        "data": { ... }
+    }
+
+### `GET /v1/events:id`
+
+Requests a specific Event. Returns the `Event` object.
+
+### `DELETE /v1/events:id`
+
+Delete a specific Event.
+
+***
+
+### `POST /v1/alerts`
+
+Sends an Alert to the alerter.
+
+The POST body is a JSON object:
+
+    {
+        "trigger_id": string,
+        "event_id": string
     }
 
 ### `GET /v1/alerts`
@@ -67,26 +82,30 @@ The returned value is a JSON map, from event IDs to event data:
 Requests all the Alerts.
 
 Two query parameters are NOT YET supported that will filter the returned list:
-* `condition=id`: return only those Alerts with arising from the given Condition
+* `trigger=id`: return only those Alerts with arising from the given Condition
 * `after=date` return only those Alerts that have happened since the given date
 
-The returned value is a JSON map, from alert IDs to alert data:
+The returned value is an array of `Alert` objects of the form:
 
     {
-        "alert-id": {
-            "alert-id": uuid string,
-            "condition-id": uuid string,
-            "event-id": uuid string,
-        },
-        "alert-id": {
-            ...
-        },
-        ...
+        "alert-id": uuid string,
+        "condition-id": uuid string,
+        "event-id": uuid string,
     }
 
-### `POST /v1/conditions`
+### `GET /v1/alerts/:id`
 
-Sends a Condition to the alerter.
+Requests a specific Alert. Returns an `Alert` object.
+
+### `DELETE /v1/alerts/:id`
+
+Deletes the alert specified by the id value.
+
+***
+
+### `POST /v1/trigger`
+
+Sends a Trigger to the alerter.
 
 The POST body is a JSON object:
 
@@ -97,46 +116,32 @@ The POST body is a JSON object:
         "user id": just some string for now
     }
 
-### `GET /v1/conditions`
+### `GET /v1/triggers`
 
-Requests all the Conditions.
-
-The returned value is a JSON map, from condition IDs to condition data:
+Requests all the Triggers. Returns an array of `Trigger` objects of the form:
 
     {
-        "condition-id": {
-            "condition-id": uuid string,
-            "title": short string,
-            "description": long string,
-            "type": event type string,
-            "user id": just some string for now
-            "start_date": time stamp string
-        },
-        "condition-id": {
-            ...
-        },
-        ...
-    }
-
-
-### `GET /v1/conditions/:id`
-
-Requests a Condition by id.
-
-The returned value is a JSON object:
-
-    {
-        "condition-id": uuid string,
+        "id": uuid string,
         "title": short string,
-        "description": long string,
-        "type": event type string,
-        "user id": just some string for now
-        "start_date": time stamp string
+        "condition": {
+            "type": event type string,
+            "query": string
+        },
+        "job": {
+            "task": string
+        }
     }
 
-### `DELETE /v1/conditions/:id`
 
-Whacks the condition specified by the id value.
+### `GET /v1/triggers/:id`
+
+Requests a Trigger by id. Returns a `Trigger` object.
+
+### `DELETE /v1/triggers/:id`
+
+Whacks the trigger specified by the id value.
+
+***
 
 ### Common operations
 
