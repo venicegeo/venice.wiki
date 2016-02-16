@@ -296,3 +296,7 @@ The ServiceController will respond with a json message sent from the Fulcrum ser
 
 ### Submitting User Service Requests
 
+User Service requests can be submitted to Piazza via the [Pz Gateway](https://github.com/venicegeo/venice/wiki/Pz-Gateway).  Below are examples of how to submit requests.
+
+#### Registering a Service
+
