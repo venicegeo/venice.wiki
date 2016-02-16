@@ -300,3 +300,22 @@ User Service requests can be submitted to Piazza via the [Pz Gateway](https://gi
 
 #### Registering a Service
 
+````
+{     
+    "apiKey": "my-api-key-38n987",     
+    "jobType": {         
+                    "type": "register-service",        
+                    "data" :    {          
+                                    "name":"gdaldem",            
+                                    "description":"Gdaldem Service - Localhost", 
+                                    "url":"http://pzsvc-gdaldem.cf.piazzageo.io/gdaldem",     
+                                    "method":"POST",  
+                                    "params": [], 
+                                    "requestMimeType":"application/json", 
+                                    "responseMimeType":"application/json"
+                                }     
+                }  
+} 
+
+````
+
