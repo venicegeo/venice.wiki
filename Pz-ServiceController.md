@@ -319,3 +319,36 @@ To register a service, metadata about the user service needs to be sent.  User s
 
 ````
 
+The response provided back from the gateway is the jobId.  This jobId is used to track the status of the job.  Below is an example of what is returned.
+````
+{
+  "type": "job",
+  "jobId": "cb5ae6a1-2d90-48c4-bee4-4e620dd5dc0f"
+}
+````
+
+#### Getting a Status of a Job
+
+To get a status of a job, submit a GET request to the pz-gateway.  For example, to get the status of a registered user service, perform the following GET request.
+````
+{     
+    "apiKey": "my-api-key-38n987",     
+    "jobType": {          
+                   "type": "get",       
+                   "jobId": "cb5ae6a1-2d90-48c4-bee4-4e620dd5dc0f"     
+     }  
+}  
+````
+The job manager returns the status of the submitted job.  In this case, the result of the registered user service is returned with the resourceId of the registered service.  the resourceID is used to manage the registered user service.
+
+````
+{
+  "type": "job",  
+  "jobId": "cb5ae6a1-2d90-48c4-bee4-4e620dd5dc0f",  
+  "result": {  
+    "type": "text",  
+    "text": "{\"headers\":{},\"body\":[\"{\"resourceId\":\"123-345-456616245379562\"}\"],\"statusCode\":\"OK\"}"  
+  },  
+  "status": "Success"  
+}   
+````
