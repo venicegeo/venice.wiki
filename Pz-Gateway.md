@@ -90,3 +90,7 @@ Users who submit a Job that is currently running, can request that Job be cancel
 This is used for ingesting data into the Piazza Ingest component. This will spawn off a job to parse the appropriate data information from the JSON payload, and begin and Ingest Job. Since ingesting large datasets could take a long period of time, this request will synchronously return the Job ID which can then be queried for updates on the status of the Job. 
 
 For examples of Ingest requests, see the documentation [here](https://github.com/venicegeo/venice/wiki/Pz-Ingest)
+
+#### User Services
+
+Users can register, execute and manage web services external to the Piazza core using the Piazza Service Controller Component.  When User Service requests are made via Gateway as a job, the Service Controller will parse the JSON payload and will perform the user service request.  For examples on how to submit User Service requests, see details here on example payloads (https://github.com/venicegeo/venice/wiki/Pz-ServiceController#submitting-user-service-requests)
