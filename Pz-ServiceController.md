@@ -293,3 +293,6 @@ The ServiceController will respond with a json message sent from the Fulcrum ser
   "name": "Benghazi, Libya"
 }
 ````
+
+### Submitting User Service Requests
+
