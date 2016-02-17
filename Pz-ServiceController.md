@@ -242,8 +242,8 @@ http://pz-servicecontroller.cf.piazzageo.io/servicecontroller/executeService
     "dataInputs": {}
 }
 ````
-### Fulcrum Example
-Fulcrum is an external service which allows users to convert coordinates.  To call this service directly, users of the service would formulate requests as depicted below:
+### Coordinate Conversion Example
+A coordinate conversion is an external service which allows users to convert geospatial coordinates.  To call this service directly, users of the service would formulate requests as depicted below:
 ````
 http://pzsvc-coordinate-conversion.cf.piazzageo.io/location/convert?123456N 1234556W
 http://pzsvc-coordinate-conversion.cf.piazzageo.io/location/convert?Benghazi
