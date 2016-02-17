@@ -375,3 +375,33 @@ dataInput  : Used if there is a single parameter.  In this example, the input is
 }
 
 ````
+
+When the job is executed, then you will receive a job id to use to monitor the progress of the User Service.
+````
+{
+  "type": "job",
+  "jobId": "289b957f-6031-436c-be32-a1d39154c336"
+}
+````
+
+To obtain status of the job, perform another get.  
+````
+{     "apiKey": "my-api-key-38n987",     
+      "jobType": 
+      {         "type": "get",         
+                "jobId": "289b957f-6031-436c-be32-a1d39154c336"     
+      } 
+}
+`````
+If the User Service has finished executing, the results will be provided as a result.
+````
+{
+  "type": "job",
+  "jobId": "289b957f-6031-436c-be32-a1d39154c336",
+  "result": {
+    "type": "text",
+    "text": "{\"headers\":{},\"body\":[\"{\"started_at\":\"2016-02-17T21:27:36.964467123Z\",\"finished_at\":\"2016-02-17T21:27:37.489844583Z\",\"code\":200,\"message\":\"Success\"}\n\"],\"statusCode\":\"OK\"}"
+  },
+  "status": "Success"
+}
+````
