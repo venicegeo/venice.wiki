@@ -111,9 +111,13 @@ The POST body is a JSON object:
 
     {
         "title": short string,
-        "description": long string,
-        "type": event type string,
-        "user id": just some string for now
+        "condition": {
+            "type": event type string,
+            "query": the query string
+        },
+        "job": {
+            "task": the thing to do string
+        }
     }
 
 ### `GET /v1/triggers`
