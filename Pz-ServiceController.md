@@ -327,7 +327,7 @@ The response provided back from the gateway is the jobId.  This jobId is used to
 }
 ````
 
-#### Getting a Status of a Job
+##### Getting a Status of a Job
 
 To get a status of a job, submit a GET request to the pz-gateway.  For example, to get the status of a registered user service, perform the following GET request.
 ````
@@ -351,4 +351,24 @@ The job manager returns the status of the submitted job.  In this case, the resu
   },  
   "status": "Success"  
 }   
+````
+#### Executing a Service
+Once a user service is registered, it can be executed by sending in runtime values.  Below is an example on how to execute the service registered above.  The payload sent to the service controller is in the "data" section.  
+
+resourceID : The Id of the user service
+dataInputs : A list of parameters
+dataInput  : Used if there is a single parameter.  In this example, the input is sent as a JSON payload via POST (see how the service was registered).
+````
+{     
+    "apiKey": "my-api-key-38n987",     
+    "jobType": {         
+                    "type": "execute-service",         
+                    "data" : {         
+                                  "resourceId" : "123-345-456616245379562"  ,       
+                                  "dataInputs" : { }  ,    
+                                  "dataInput":"{\"source\" :{\"bucket\":\"venicegeo-sample-data\",\"key\": \"raster/elevation.tif\"},\"function\":\"hillshade\", \"destination\" : { \"bucket\":\"venicegeo-sample-data\", \"key\": \"temp/parrot.tif\"}}" 
+                             }  
+               } 
+}
+
 ````
