@@ -9,7 +9,8 @@
 [Getting Started With the REST API](#getting-started-with-the-rest-api)  
 [Registering a Service](#registering-a-service)  
 [Executing a Service](#executing-a-service)  
-[Another Example - Fulcrum](#fulcrum-example)  
+[Another Example - 
+Coordinate Conversion Example](#fulcrum-example)  
 [Submitting User Service requests via the Piazza Gateway](#submitting-user-service-requests)
 
 <a name="headers"/>
