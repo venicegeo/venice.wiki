@@ -10,6 +10,9 @@ Run ``vagrant up`` to start the Access service locally. This will start up a Geo
 
 To run the Gateway service locally (without Vagrant), perhaps through Eclipse or through CLI, navigate to the project directory and run ``mvn clean install -U spring-boot:run``. 
 
+## S3 Credentials
+
+The Access component deploys files uploaded to S3 by the Gateway. As such, the `pz-access` component is also dependent on the `s3.key.access` and `s3.key.private` ENV variables. For more information, see [Gateway S3 Credentials](https://github.com/venicegeo/venice/wiki/Pz-Gateway#s3-credentials) information.
 ## Interface
 
 The Access service listens to Kafka messages fired by the Dispatcher component. The interfaces allow users to request Deployments of data currently loaded into Piazza, or more simply to just query the Data that is currently ingested into Piazza.
