@@ -39,11 +39,11 @@ The typical response for submitting a Job to the Gateway will look like:
 }
 ```
 
-The `jobId` field can then be used to submit further `get` Jobs in order to get the Status or, if done, the Result of the job. 
+The `jobId` field can then be used to submit a separate Job in order to [Get the Status](https://github.com/venicegeo/venice/wiki/Pz-Gateway#job-status) of the first Job or, if done, the Result of that Job. 
 
 ### Job Types
 
-Below are the Job requests that can be sent to the Gateway. This list will be updated as new Job types become supported. 
+Below are the some of the Job requests that can be sent to the Gateway. This list will be updated as new Job types become supported. For a full list of the Job types, see the individual components that support Jobs such as [pz-access](https://github.com/venicegeo/venice/wiki/Pz-Access) or [pz-gateway](https://github.com/venicegeo/venice/wiki/Pz-Gateway).
 
 #### Job Status
 
@@ -67,7 +67,7 @@ Job Status is queried through the ``get`` Job type. The ``jobId`` is then specif
 	"jobId": "8504ceff-2af6-405b-bd8a-6804e7759676",
 	"status": "Submitted",
 	"progress": {
-		"percentComplete": null,
+		"percentComplete": 50,
 		"timeRemaining": null,
 		"timeSpent": null
 	}
@@ -76,6 +76,7 @@ Job Status is queried through the ``get`` Job type. The ``jobId`` is then specif
 
 The resulting JSON will contain the current status information for that Job. The ``status`` and ``progress`` objects contain information to the Job's current status. 
 
+If the Job has encountered an error, then this information will also be available in the resulting JSON.
 
 #### Job Abort
 
@@ -97,6 +98,14 @@ This is used for ingesting data into the Piazza Ingest component. This will spaw
 
 For examples of Ingest requests, see the documentation [here](https://github.com/venicegeo/venice/wiki/Pz-Ingest)
 
+#### Access
+
+This is used for accessing data that has been Ingested into the Piazza system. Deployments can be GeoServer layers, or simply requesting a copy of the Ingested file. Since deploying large datasets could take a long period of time, this request will synchronously return the Job ID which can then be queried for updates on the status of the Job. 
+
+For examples of Accessrequests, see the documentation [here](https://github.com/venicegeo/venice/wiki/Pz-Access)
+
 #### User Services
 
-Users can register, execute and manage web services external to the Piazza core using the Piazza Service Controller Component.  When User Service requests are made via Gateway as a job, the Service Controller will parse the JSON payload and will perform the user service request.  For examples on how to submit User Service requests, see details here on example payloads [here](https://github.com/venicegeo/venice/wiki/Pz-ServiceController#submitting-user-service-requests)
+Users can register, execute and manage web services external to the Piazza core using the Piazza Service Controller Component.  When User Service requests are made via Gateway as a job, the Service Controller will parse the JSON payload and will perform the user service request.  
+
+For examples on how to submit User Service requests, see details here on example payloads [here](https://github.com/venicegeo/venice/wiki/Pz-ServiceController#submitting-user-service-requests)
