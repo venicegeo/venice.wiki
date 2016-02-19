@@ -83,6 +83,7 @@ The important flag here being the `deploymentType` parameter. This specifies tha
 
 A better way to Access data, instead of accessing the raw file, is to have Piazza stand up a GeoServer service that can be used to access vector data as Web Feature Services (WFS) or raster data as Web Coverage Services (WCS). This is handled by specifying the `deploymentType` parameter to `geoserver`.
 
+```
 {
 	"apiKey": "my-api-key-38n987",
 	"jobType": {
@@ -91,6 +92,7 @@ A better way to Access data, instead of accessing the raw file, is to have Piazz
 		"deploymentType": "geoserver"
 	}
 }
+```
 
 #### Deployment Leases
 
