@@ -45,6 +45,10 @@ The Gateway will receive the Ingest Job request and then forward the request alo
 
 As the message is consumed by the Ingest component, the first thing is to parse out any available metadata from the user request. Additionally, any other available metadata is also automatically extracted based on File paths or resource URLs specified. This metadata information is stored in the Mongo Database in the Resources collection. This collection stores all information for each bit of data Ingested into Piazza.
 
+The following diagram describes the process for Ingesting Data:
+
+![Ingest Sequence Diagram](https://raw.githubusercontent.com/venicegeo/venice/master/docs/img/uml-ingest.png)
+
 ## Example Ingest Requests
 
 ### Shapefile Ingest
