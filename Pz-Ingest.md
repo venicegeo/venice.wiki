@@ -10,6 +10,10 @@ Run ``vagrant up`` to start the Ingest service. For Kafka messaging, the [Kafka 
 
 To run the Gateway service locally (without Vagrant), perhaps through Eclipse or through CLI, navigate to the project directory and run ``mvn clean install -U spring-boot:run``. 
 
+## S3 Credentials
+
+The Ingest component inspects files uploaded to S3 by the Gateway. As such, the `pz-ingest` component is also dependent on the `s3.key.access` and `s3.key.private` ENV variables. For more information, see [Gateway S3 Credentials](https://github.com/venicegeo/venice/wiki/Pz-Gateway#s3-credentials) information.
+
 ## Interface
 
 The Ingest service listens to Kafka messages fired by the Gateway and Dispatcher components. It does not contain a direct REST interface for interactions. In order to Ingest data, a message will be posted to the Gateway to create an Ingest job. The JSON payload shell for an Ingest Job takes on the form:
