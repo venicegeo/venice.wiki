@@ -12,7 +12,7 @@ To run the Dispatcher service locally (without Vagrant), perhaps through Eclipse
 
 ## Interface
 
-The Gateway contains a REST interface for the submission and polling of Jobs. However, the Dispatcher does not contain such a REST Endpoint. The interaction with the Dispatcher amongst internal components is done purely through Kafka messaging - with the single exception of fetching Job status, which is done synchronously through REST. 
+The Gateway contains a REST interface for the submission and polling of Jobs. However, the Dispatcher does not contain such a REST Endpoint. The interaction with the Dispatcher amongst internal components is done purely through Kafka messaging - with the exception of synchronous requests, such as fetching the Job Status or fetching Resource Metadata. For these synchronous requests, the Dispatcher *does* contain REST endpoints that will be called by the Gateway. These Dispatcher REST endpoints are *NOT* intended to be called by any entity other than the Gateway, and will likely be locked down as such in production scenarios.
 
 ### Kafka Messages
 
