@@ -97,3 +97,34 @@ A better way to Access data, instead of accessing the raw file, is to have Piazz
 #### Deployment Leases
 
 A Lease represents an amount of time that a Deployed resource is available in the system for. Deployments should be guaranteed to be available as long as they have an active Deployment lease. A Lease is considered active as long as its expiration date has not passed. If the Expiration date of a lease has passed, then the resource may still be available (perhaps it has not been subject to resource reaping yet) but it will not be guaranteed. Periodically expired leases will be undeployed in order to avoid overtaxing the system with outdated or unused deployments.
+
+## Administrative API
+
+The Access component provides a series of REST Endpoints that can be used to query the Data held by Piazza. This is provided for certain information useful to utilities like the Swiss-Army-Knife (SAK). It provides nothing more than a debug look into the system. These endpoints would most likely be locked down in production. The requests are as follows.
+
+#### Data Resource Model
+
+Jobs returned through REST Endpoints will follow the JSON Model defined in the [model.job.Job](https://github.com/venicegeo/pz-jobcommon/blob/master/src/main/java/model/data/DataResource.java) class. 
+
+#### REST Endpoints
+
+##### Getting Data Count
+> **/data/count**
+
+> Gets a count of the Resources held in the Piazza system. 
+
+##### Getting Data 
+> **/data**
+
+> Gets all of the Resources in the Piazza system. 
+
+> *page* : The start page for the query. Optional, default 0.
+
+> *pageSize* : The number of results per page. Optional, default 10. 
+
+##### Getting Specific Data
+> **/data/{dataId}**
+
+> Gets the Resource for the specified Resource ID
+
+> *dataId* : The ID of the Resource to fetch. 
