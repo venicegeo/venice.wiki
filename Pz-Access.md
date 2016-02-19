@@ -104,7 +104,7 @@ The Access component provides a series of REST Endpoints that can be used to que
 
 #### Data Resource Model
 
-Jobs returned through REST Endpoints will follow the JSON Model defined in the [model.job.Job](https://github.com/venicegeo/pz-jobcommon/blob/master/src/main/java/model/data/DataResource.java) class. 
+Resources returned through REST Endpoints will follow the JSON Model defined in the [model.data.DataResource](https://github.com/venicegeo/pz-jobcommon/blob/master/src/main/java/model/data/DataResource.java) class. 
 
 #### REST Endpoints
 
