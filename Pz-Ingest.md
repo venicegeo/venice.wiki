@@ -73,7 +73,7 @@ The POST body, sent to the Gateway, for file uploads must be multipart. It will 
 
 It will also contain the `file` field will which contain the bytes for the file being uploaded. When uploading Shapefiles, the contents of the shapefile (.shp, .dbf, .prj, etc) must be zipped up. This `.zip` file is what should be uploaded through the `file` form parameter. 
 
-### GeoTIFF Raster Files
+### GeoTIFF Ingest
 
 GeoTIFF Raster files can be ingested. 
 
