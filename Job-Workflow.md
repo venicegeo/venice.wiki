@@ -17,3 +17,4 @@ The Sequence for Jobs is as follows:
 
 The above process is described in the UML Diagram below:
 
+![Job Sequence Diagram](https://raw.githubusercontent.com/venicegeo/venice/master/docs/img/uml-job.png)
