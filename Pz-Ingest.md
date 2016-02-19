@@ -25,15 +25,15 @@ The Ingest service listens to Kafka messages fired by the Gateway and Dispatcher
 		"type": "ingest",
         "host": true,
 		"data" : {
-			// Metadata fields here
+			// Description of the Data Here
 		}, "metadata": {}
 	}
 }
 ```
 
-The metadata fields under the `data` tag are defined in the [DataResource](https://github.com/venicegeo/pz-jobcommon/blob/master/src/main/java/model/data/DataResource.java) POJO object. This object contains the `ResourceType` interface, which is listed in the `model.data.type` package. This package defines format types for each type of Data that Piazza currently supports: Shapefiles, Text, PostGIS Tables, etc. 
+The metadata fields under the `jobType.data` tag are defined in the [DataResource](https://github.com/venicegeo/pz-jobcommon/blob/master/src/main/java/model/data/DataResource.java) POJO object. This object contains the `ResourceType` interface, which is listed in the `model.data.type` package. This package defines format types for each type of Data that Piazza currently supports: Shapefiles, Text, PostGIS Tables, etc. 
 
-The `host` parameter is set to true if Piazza should host the data internally. This should be the default behavior for testing. If this is set to false, then Piazza will not ingest the data. It will merely provide a link to wherever this external data resides. If you specify a `file` in the Multipart POST, and set the ingest flag `host` to `false`, then the file will be ignored - this is because setting `host` to `false` is explicitly stating to the Ingest component that no data should be stored - only metadata. 
+The `host` parameter is set to true if Piazza should host the data internally. This should be the default behavior. If this is set to false, then Piazza will not store the data in its internal storage. It will merely provide a link to wherever this external data resides, and attempt to read whatever metadata it can. If you specify a `file` in the Multipart POST, and set the ingest flag `host` to `false`, then an error will be raised - this is because setting `host` to `false` is explicitly stating to the Ingest component that no data should be stored - only metadata. 
 
 When ingesting data, users will be encouraged to fill out as much `metadata` as possible, which follows the form of the [ResourceMetadata](https://github.com/venicegeo/pz-jobcommon/blob/master/src/main/java/model/job/metadata/ResourceMetadata.java) POJO.
 
@@ -45,7 +45,7 @@ The Gateway will receive the Ingest Job request and then forward the request alo
 
 As the message is consumed by the Ingest component, the first thing is to parse out any available metadata from the user request. Additionally, any other available metadata is also automatically extracted based on File paths or resource URLs specified. This metadata information is stored in the Mongo Database in the Resources collection. This collection stores all information for each bit of data Ingested into Piazza.
 
-## Example Formats
+## Example Ingest Requests
 
 ### Shapefile Ingest
 
@@ -71,7 +71,60 @@ The POST body, sent to the Gateway, for file uploads must be multipart. It will 
 }
 ```
 
-It will also contain the `file` field will which contain the bytes for the file being uploaded.
+It will also contain the `file` field will which contain the bytes for the file being uploaded. When uploading Shapefiles, the contents of the shapefile (.shp, .dbf, .prj, etc) must be zipped up. This `.zip` file is what should be uploaded through the `file` form parameter. 
+
+### GeoTIFF Raster Files
+
+GeoTIFF Raster files can be ingested. 
+
+```
+{
+	"apiKey": "my-api-key-38n987",
+	"jobType": {
+		"type": "ingest",
+		"host": "true",
+		"data" : {
+			"dataType": {
+				"type": "raster"
+			},
+			"metadata": {
+				"name": "My Test Raster",
+				"description": "This is a test.",
+				"classType": "unclassified"
+			}
+		}
+	}
+}
+```
+
+It will also contain the `file` field will which contain the bytes for the file being uploaded. This should be the `.tif` or `.tiff` file. 
+
+### Web Feature Service (WFS) Ingest
+
+Web Feature Services can be ingested and hosted within Piazza. If `host` is set to true, then Piazza will store the WFS data pulled from the provided endpoint into the Piazza PostGIS database. If the WFS is not able to be parsed, then an error will be thrown. All WFS URLs provided to Piazza must be accessible to the Ingest component. If advanced credentials or authentication is required, then it must be specified or else the request will fail (currently, WFS credentials are not implemented).
+
+```
+{
+	"apiKey": "my-api-key-38n987",
+	"jobType": {
+		"type": "ingest",
+		"host": "true",
+		"data" : {
+			"dataType": {
+				"type": "wfs",
+				"url": "http://geoserver.dev:8080/geoserver/wfs",
+				"featureType": "piazza:shelters",
+				"version": "1.0.0"
+			},
+			"metadata": {
+				"name": "My Test WFS",
+				"description": "This is a test.",
+				"classType": "unclassified"
+			}
+		}
+	}
+}
+```
 
 ### Text Ingest
 
