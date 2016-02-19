@@ -102,7 +102,7 @@ For examples of Ingest requests, see the documentation [here](https://github.com
 
 This is used for accessing data that has been Ingested into the Piazza system. Deployments can be GeoServer layers, or simply requesting a copy of the Ingested file. Since deploying large datasets could take a long period of time, this request will synchronously return the Job ID which can then be queried for updates on the status of the Job. 
 
-For examples of Accessrequests, see the documentation [here](https://github.com/venicegeo/venice/wiki/Pz-Access)
+For examples of Access requests, see the documentation [here](https://github.com/venicegeo/venice/wiki/Pz-Access)
 
 #### User Services
 
