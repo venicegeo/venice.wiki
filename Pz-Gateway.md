@@ -18,19 +18,19 @@ The Gateway is responsible for pushing uploaded files (such as for Ingest jobs) 
 
 ## Interface
 
-Once running, the Job service will be accessible via the http://gateway.dev:8081/job address. Requests take on the form of a JSON Payload that is POSTED to this endpoint.
+Once running in Cloud Foundry, the Job service will be accessible via the `pz-gateway.cf.piazzageo.io/job` endpoint. Requests take on the form of a JSON Payload that is POSTED to this endpoint.
 
 ## Authentication and Authorization
 
 Each request will contain the API Key of the submitting user. This API Key will be used to authenticate the users permission to access the Piazza system, and authorize their access to the requested resources. Every request that is sent to the Gateway, without exception, must contain an API key. 
 
-### Job Submission
+### Job Request
 
-Each Job sent to the Piazza system through the Gateway is assigned a UUID. This UUID is then used to uniquely identify the Job within the system.
+Each Job sent to the Piazza system through the Gateway is assigned a UUID. This UUID is then used to uniquely identify the Job within the system. 
 
-In every case, the bare minimum of the response from the Job Endpoint will be a JSON object containing the Job ID of the submnitted request. Since many of the Jobs requested will be long-running processes, the service will immediately return a Job ID. This Job ID can then be used to check the status of the long-running Job process in order to get information such as status, progress, or time remaining. 
+In every case, the bare minimum of the response from the `/job` Endpoint will be a JSON object containing the Job ID of the submitted request. Since many of the Jobs requested will be long-running processes, the service will immediately return a Job ID. This Job ID can then be used to check the status of the long-running Job process in order to get information such as status, progress, or time remaining. 
 
-For instance 
+The typical response for submitting a Job to the Gateway will look like:
 
 ```
 {
@@ -38,6 +38,8 @@ For instance
 	"jobId": "784c11b2-0426-490c-9fde-986f16fc2bfb"
 }
 ```
+
+The `jobId` field can then be used to submit further `get` Jobs in order to get the Status or, if done, the Result of the job. 
 
 ### Job Types
 
