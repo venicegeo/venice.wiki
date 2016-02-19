@@ -12,6 +12,10 @@ Run ``vagrant up`` to start the Gateway REST service. The service will be access
 
 To run the Gateway service locally (without Vagrant), perhaps through Eclipse or through CLI, navigate to the project directory and run ``mvn clean install -U spring-boot:run``. This will run a Tomcat server locally with the Gateway service running on port 8081. If you are also running the Dispatcher locally (and not through Vagrant) you will also have to override the host name parameter ``dispatcher.host`` as ``localhost``. 
 
+## S3 Credentials
+
+The Gateway is responsible for pushing uploaded files (such as for Ingest jobs) to the Piazza S3 instance. As such, the Gateway containers will require environment variables to be established for passing in the values for the S3 Access key and the S3 Private Access key to be used. These values are referenced in the ENV variables `s3.key.access` and `s3.key.private`. If you are a developer and you do not have these files on your host, you will not be able to Ingest files into the Gateway.
+
 ## Interface
 
 Once running, the Job service will be accessible via the http://gateway.dev:8081/job address. Requests take on the form of a JSON Payload that is POSTED to this endpoint.
