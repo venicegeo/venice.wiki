@@ -37,6 +37,8 @@ pz.logger.name=COMPONENT_NAME
 
 The `pz.logger.url` represents the Pz-Logger endpoint that will receive Log messages. The `pz.logger.name` component will correspond to the name of your individual component (such as `Gateway`) and will be associated with each Log message.
 
+*IMPORTANT!* Your local, debug instances of your components probably don't need to log to `pz-logger`. Why bother cluttering up the live version of the pz-logger component with your debug code? In this case, just leave the `pz.logger.url` blank, or give it a junk value. The `PiazzaLogger` component will fail gracefully and no junk messages will ever get published to the real `Pz-Logger`. The recommended approach is to leave this value outside your `application.properties` file, and instead place it only in your `application-cloud.properties` file.
+
 Incorporating the `PiazzaLogger` class as a Component is simple.
 
 ```
