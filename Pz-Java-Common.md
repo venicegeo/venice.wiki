@@ -55,10 +55,10 @@ Logs can then be sent using the `.log(message, severity)` method. The `message` 
 Please reference these static variables when sending your Logs. For example:
 
 ```
-  @Autowired
-  private PiazzaLogger logger;
-...
-  logger.log("Something went wrong!", PiazzaLogger.ERROR);
+	@Autowired
+	private PiazzaLogger logger;
+
+	logger.log("Something went wrong!", PiazzaLogger.ERROR);
 ```
 
 #### UUID Gen
