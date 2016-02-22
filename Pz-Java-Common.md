@@ -22,8 +22,44 @@ In the above syntax, the `@ComponentScan()` annotation was added. This is requir
 
 The above lines are required because, if not specified, Spring would only look for Components in the default project namespaces (represented by the placeholder `MY_NAMESPACE`) and would not find the components located in the `util` package, and thus you would receive errors when attempting to Autowire something like the `PiazzaLogger`.
 
+If you do not wish to use the `PiazzaLogger` or `UUIDFactory` classes as Autowired Components in your application (which is highly recommended!) then you are free to instantiate them as normal using the provided constructors. However, this is discouraged because you will have to inject the `url` values for each component directly from the constructor in order for these classes to function. It is much preferred to Autowire these components with appropriate `url` values (described in the below sections for each component) and letting Spring instantiate this for you. 
+
 #### PiazzaLogger
 
+The PiazzaLogger Bean has two required property values. These must be placed in your `application.properties` or `application-cloud.properties` file in order for these components to work when Autowired.
+
+```
+pz.logger.url=pz-logger.cf.piazzageo.io/v1/messages
+pz.logger.name=COMPONENT_NAME
+```
+
+The `pz.logger.url` represents the Pz-Logger endpoint that will receive Log messages. The `pz.logger.name` component will correspond to the name of your individual component (such as `Gateway`) and will be associated with each Log message.
+
+Incorporating the `PiazzaLogger` class as a Component is simple.
+
+```
+	@Autowired
+	private PiazzaLogger logger;
+```
+
+Logs can then be sent using the `.log(message, severity)` method. The `message` is simply the message you wish to Log. The `severity` is a list of acceptable severity levels defined in the `PiazzaLogger` class. 
+
+```
+	public static final String DEBUG = "Debug";
+	public static final String ERROR = "Error";
+	public static final String FATAL = "Fatal";
+	public static final String INFO = "Info";
+	public static final String WARNING = "Warning";
+```
+
+Please reference these static variables when sending your Logs. For example:
+
+```
+  @Autowired
+  private PiazzaLogger logger;
+...
+  logger.log("Something went wrong!", PiazzaLogger.ERROR);
+```
 
 #### UUID Gen
 
