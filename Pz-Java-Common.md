@@ -26,6 +26,8 @@ If you do not wish to use the `PiazzaLogger` or `UUIDFactory` classes as Autowir
 
 #### PiazzaLogger
 
+Provides a Java API to the [pz-logger](https://github.com/venicegeo/venice/wiki/Pz-Logger) component.
+
 The PiazzaLogger Bean has two required property values. These must be placed in your `application.properties` or `application-cloud.properties` file in order for these components to work when Autowired.
 
 ```
