@@ -63,7 +63,37 @@ Please reference these static variables when sending your Logs. For example:
 	logger.log("Something went wrong!", PiazzaLogger.ERROR);
 ```
 
-#### UUID Gen
+#### UUID Gen (UUIDFactory)
+
+Provides a Java API to the [pz-uuidgen](https://github.com/venicegeo/venice/wiki/Pz-UuidGen) component.
+
+The UUIDFactory Bean has one required property value. This must be placed in your `application.properties` or `application-cloud.properties` file in order for this component to work when Autowired.
+
+```
+pz.uuid.url=pz-uuidgen.cf.piazzageo.io/v1/uuids
+```
+
+This `pz.uuid.url` should point to the UUIDGen endpoint that hosts this service.
+
+Incorporating the `UUIDFactory` class as a Component is simple.
+
+```
+	@Autowired
+	private UUIDFactory uuidFactory;
+```
+
+This class supports two methods for obtaining UUIDs. One method for getting a single UUID, another for generating a list.
+
+```
+// Getting a single UUID
+String uuid = uuidFactory.getUUID();
+// Getting a list of 5 UUIDs
+List<String> uuids = uuidFactory.getUUID(5);
+```
+
+Each of these methods throw a `RestClientException` which occurs when the REST Endpoint for the UUIDGen service is not able to be found.
+
+*IMPORTANT*: Currently, if the `UUIDGen` REST Endpoint is not found or contains an error, a UUID will be generated locally using the `java.util.UUID` class. This is temporary behavior and should NOT be relied upon. Error messages will be logged to your console output if this happens - it is not silent.
 
 ### Other Utilities/Factories
 
