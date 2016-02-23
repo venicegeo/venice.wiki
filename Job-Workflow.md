@@ -18,3 +18,14 @@ The Sequence for Jobs is as follows:
 The above process is described in the UML Diagram below:
 
 ![Job Sequence Diagram](https://raw.githubusercontent.com/venicegeo/venice/master/docs/img/uml-job.png)
+
+### Cancelling Jobs: Kafka and Worker Components
+
+Each Worker component (defined as a Component capable of processing Jobs), such as [Service Controller](https://github.com/venicegeo/venice/wiki/Pz-ServiceController) or [Ingest](https://github.com/venicegeo/venice/wiki/Pz-Ingest), will join a single Kafka consumer group together. By joining the same Kafka consumer group, this ensures that as each component scales out towards N-number of instances, only one instance of that component will receive an incoming Job. In this way, Jobs are spread out among all instances automatically by Kafka. This group name is often named based on the component itself, for readability: For example, the `pz-ingest` component Consumer group is called `ingest`.
+
+However, there is the scenario where Jobs currently being processed by a Worker Component will need to be cancelled. If there are N-number of instances of a Worker component, then we'll need to be able to ensure that the Worker component handling a specific Job that is to be cancelled is able to receive the Kafka message requesting the cancellation. Because of this, the message cannot be consumed by the general Kafka consumer group mentioned in the above paragraph: this is due to the fact that in this case, if there are 5 instances of a Component running, we cannot guarantee that the 1 Component instance handling the job will be delivered that message by Kafka. 
+
+To solve this problem, each Component instance will define *two* Kafka groups. One group will be the general component Kafka group. This is a group that all instances of the Component will share, and this is the group that will consume the messages that relate to Job processing. Each Component will define a *second* Kafka group that is uniquely named. Thus, for any specific Component, it may have two groups: One named `ingest` used for general Job messaging and one uniquely named `ingest-SOJ87asd68JDS` that will have the ability to react on each and every message that comes in, and can be used to handle messages such as Cancelling Jobs. 
+
+
+
