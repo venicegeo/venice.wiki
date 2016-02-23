@@ -33,6 +33,38 @@ The MongoDB instance uses a database titled ``Piazza`` with a single ``Jobs`` co
 }
 ```
 
+## Repeatping Jobs
+
+The Job Manager, for the most part, acts like a metadata store that simply marks the statuses of Jobs in the Mongo database. However, the Job Manager does handle one specific Job type: Repeating Jobs. Jobs that have been previously processed into the Piazza system (including Jobs that have previously failed) can be re-run using the `repeat` Job Type. 
+
+```
+{
+	"apiKey": "my-api-key-38n987",
+	"jobType": {
+		"type": "repeat",
+		"jobId": "d42bfc70-0194-47bb-bb70-a16346eff42b"
+	}
+}
+```
+
+The Repeat job takes in a single parameter `jobId` which is used to find the Job to repeat. The Job will then be repeated based on the initial request parameters of that Job (all stored in the Job Table). The Job will be re-run with identical parameters to its initial request, except for one difference: the API Key of the user who requested the Repeat Job will be attached to the new Job being repeated. This ensures that users who do not have permissions to create the initial Job, also do not have permissions to Repeat someone else's Job.
+
+The response for a Repeat Job is simply the ID of the new Job that has been created for the Repeating Job.
+
+```
+{
+  "type": "job",
+  "jobId": "6077d80e-6d81-4cc4-8b11-672493e161b8",
+  "result": {
+    "type": "job",
+    "jobId": "ac873b2e-4503-4a92-bed5-9c0d9f412a41"
+  },
+  "status": "Success"
+}
+```
+
+The Job ID can be extracted from the Result and can then be queried for Status as usual. 
+
 ## Administrative API
 
 The Job Manager provides a series of REST Endpoints that can be used to query the Job Manager for certain information useful to utilities like the Swiss-Army-Knife (SAK). The requests are as follows.
