@@ -33,7 +33,7 @@ The MongoDB instance uses a database titled ``Piazza`` with a single ``Jobs`` co
 }
 ```
 
-## Repeatping Jobs
+## Repeating Jobs
 
 The Job Manager, for the most part, acts like a metadata store that simply marks the statuses of Jobs in the Mongo database. However, the Job Manager does handle one specific Job type: Repeating Jobs. Jobs that have been previously processed into the Piazza system (including Jobs that have previously failed) can be re-run using the `repeat` Job Type. 
 
