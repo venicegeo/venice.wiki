@@ -10,7 +10,7 @@
 [Registering a Service](#registering-a-service)  
 [Executing a Service](#executing-a-service)  
 [Another Example - 
-Coordinate Conversion Example](#fulcrum-example)  
+Coordinate Conversion Service Example](#coordinate-conversion-example)  
 [Submitting User Service requests via the Piazza Gateway](#submitting-user-service-requests)
 
 <a name="headers"/>
@@ -249,7 +249,7 @@ A coordinate conversion is an external service which allows users to convert geo
 http://pzsvc-coordinate-conversion.cf.piazzageo.io/location/convert?123456N 1234556W
 http://pzsvc-coordinate-conversion.cf.piazzageo.io/location/convert?Benghazi
 ````
-To register the Fulcrum service using the ServiceController API, send the following JSON:
+To register this service using the ServiceController API, send the following JSON:
 
 ````
 http://pz-servicecontroller.cf.piazzageo.io/servicecontroller/registerService  
@@ -267,7 +267,7 @@ A response should be sent back with the resourceId.
 ````
 {"resourceId":"2cef8efc-a142-4426-9560-ba52d7c393cf"}
 ````
-Once registered, to execute the Fulcrum service, perform the following specifying a Lat/Lon or Country:
+Once registered, to execute this service, perform the following specifying a Lat/Lon or Country:
 ````
 http://pz-servicecontroller.cf.piazzageo.io/servicecontroller/executeService
 {
@@ -282,7 +282,7 @@ or
     "dataInputs": {}
 }
 ````
-The ServiceController will respond with a json message sent from the Fulcrum service:
+The ServiceController will respond with a json message sent from the service:
 ````
 {
   "format": "geo-location",
