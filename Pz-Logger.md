@@ -24,7 +24,7 @@ Sends a message to be logged. The message is given in the POST body as a JSON ob
     {
         "service": "log-tester",
         "address": "128.1.2.3",
-        "time": "2007-04-05T14:30Z",
+        "time": "2007-04-05T14:30:00Z",
         "severity": "Info",
         "message": "The quick brown fox" 
     }
