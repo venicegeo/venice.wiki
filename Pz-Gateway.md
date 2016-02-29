@@ -20,6 +20,14 @@ The Gateway is responsible for pushing uploaded files (such as for Ingest jobs) 
 
 Once running in Cloud Foundry, the Job service will be accessible via the `pz-gateway.cf.piazzageo.io/job` endpoint. Requests take on the form of a JSON Payload that is POSTED to this endpoint.
 
+The following Status Codes are possible responses from the `/job` endpoint:
+
+* **201 CREATED** The Job has been successfully created. Query back for the [Job Status](https://github.com/venicegeo/venice/wiki/Pz-Gateway#job-status). 
+* **400 BAD REQUEST** The JSON payload is incorrectly formatted. Details will be included in the response.
+* **401 UNAUTHORIZED** The ApiKey associated with the Job does not have permission to execute that Job Type.
+* **500 INTERNAL ERROR** Some internal (non-Gateway) component has failed, such as the Dispatcher or Job Manager. Details should be included with the response.
+* **503 SERVICE UNAVAILABLE** Internal Piazza components are unavailable. This may occur if Kafka or the UUIDGen service are down.
+
 ## Authentication and Authorization
 
 Each request will contain the API Key of the submitting user. This API Key will be used to authenticate the users permission to access the Piazza system, and authorize their access to the requested resources. Every request that is sent to the Gateway, without exception, must contain an API key. 
