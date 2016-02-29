@@ -301,7 +301,7 @@ User Service requests can be submitted to Piazza via the [Pz Gateway](https://gi
 
 Below are examples of how to submit requests.
 
-#### Registering a Service
+#### Registering a Service via the Gateway
 To register a service, metadata about the user service needs to be sent.  User service metadata is represented as JSON and maps to the ResourceMetadata object once the user service request is submitted.  For details on the metadata associated with User Services, see [ResourceMetadata object](https://github.com/venicegeo/pz-jobcommon/blob/master/src/main/java/model/job/metadata/ResourceMetadata.java) for details.  Below is an example of the minimum data parameters that should be specified when registering a service.
 
 ````
