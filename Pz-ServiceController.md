@@ -12,6 +12,7 @@
 [Another Example - 
 Coordinate Conversion Service Example](#coordinate-conversion-example)  
 [Submitting User Service requests via the Piazza Gateway](#submitting-user-service-requests)
+[Registering a Service via the Gateway](#registering-a-service-via-the-gateway)
 
 <a name="headers"/>
 # Overview
