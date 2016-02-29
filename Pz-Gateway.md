@@ -20,7 +20,7 @@ The Gateway is responsible for pushing uploaded files (such as for Ingest jobs) 
 
 Once running in Cloud Foundry, the Job service will be accessible via the `pz-gateway.cf.piazzageo.io/job` endpoint. Requests take on the form of a JSON Payload that is POSTED to this endpoint.
 
-The following Status Codes are possible responses from the `/job` endpoint:
+The following Status Codes are possible response codes from the `/job` endpoint:
 
 * **200 OK** Successful retrieval of Job Statuses or Resource information.
 * **201 CREATED** The Job has been successfully created. Query back for the [Job Status](https://github.com/venicegeo/venice/wiki/Pz-Gateway#job-status). 
