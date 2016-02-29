@@ -22,6 +22,7 @@ Once running in Cloud Foundry, the Job service will be accessible via the `pz-ga
 
 The following Status Codes are possible responses from the `/job` endpoint:
 
+* **200 OK** Successful retrieval of Job Statuses or Resource information.
 * **201 CREATED** The Job has been successfully created. Query back for the [Job Status](https://github.com/venicegeo/venice/wiki/Pz-Gateway#job-status). 
 * **400 BAD REQUEST** The JSON payload is incorrectly formatted. Details will be included in the response.
 * **401 UNAUTHORIZED** The ApiKey associated with the Job does not have permission to execute that Job Type.
