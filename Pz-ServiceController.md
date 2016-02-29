@@ -300,6 +300,11 @@ The ServiceController will respond with a json message sent from the service:
 
 User Service requests can be submitted to Piazza via the [Pz Gateway](https://github.com/venicegeo/venice/wiki/Pz-Gateway).  All User Service requests are submitted using **POST /job**
 
+For details on how to submit user service requests via the gateway, see [User Service Requests via the Gateway](https://github.com/venicegeo/venice/wiki/User-Service-Requests-via-the-Gateway)
+
+
+User Service requests can be submitted to Piazza via the [Pz Gateway](https://github.com/venicegeo/venice/wiki/Pz-Gateway).  All User Service requests are submitted using **POST /job**
+
 Below are examples of how to submit requests.
 
 #### Registering a Service via the Gateway
