@@ -385,7 +385,7 @@ When the job is executed, then you will receive a job id to use to monitor the p
 }
 ````
 
-To obtain status of the job, perform another get.  
+To obtain status of the job (executing a service), perform another get using the provided job id.  
 ````
 {     "apiKey": "my-api-key-38n987",     
       "jobType": 
@@ -393,16 +393,31 @@ To obtain status of the job, perform another get.
                 "jobId": "289b957f-6031-436c-be32-a1d39154c336"     
       } 
 }
+##### Getting the Resource Data
 `````
-If the User Service has finished executing, the results will be provided as a result.
+If the User service has finished executing, a _dataId_ is provided in the response.  The dataId is used to retrieve the data from the executed User service.
+
 ````
+Response
 {
-  "type": "job",
+  "type": "status",
   "jobId": "289b957f-6031-436c-be32-a1d39154c336",
   "result": {
-    "type": "text",
-    "text": "{\"headers\":{},\"body\":[\"{\"started_at\":\"2016-02-17T21:27:36.964467123Z\",\"finished_at\":\"2016-02-17T21:27:37.489844583Z\",\"code\":200,\"message\":\"Success\"}\n\"],\"statusCode\":\"OK\"}"
+    "type": "data",
+    "dataId": "0ae3a522-08a2-4e4b-9bac-fa37803001d6"
   },
   "status": "Success"
 }
+````
+With this _dataId_, a call to get the resource data can be made to retrieve the data.
+
+````
+{   
+    "apiKey": "my-api-key-38n987", 
+    "jobType":  
+    {         
+        "type": "get-resource",           
+        "resourceId": "0ae3a522-08a2-4e4b-9bac-fa37803001d6"     
+    }   
+}  
 ````
