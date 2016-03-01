@@ -4,6 +4,7 @@
  [Getting the Status of the Execute Service Job](#getting-execute-service-status)  
  [Getting the Resource Data](#getting-the-resource-data)  
  [Listing User Services](#listing-user-services)
+ [Search User Services](#search-user-services)
 
 
 User Service requests can be submitted to Piazza via the [Pz Gateway](https://github.com/venicegeo/venice/wiki/Pz-Gateway).  
@@ -194,4 +195,52 @@ The **Response** will contain a listing of all the user services within Piazza
   },  
   "status": "Success"  
 }
+````
+#### Search User Services
+To search for services within Piazza, the search-service job can be used.  To obtain this search, **POST /job** specifying the field and search regular expression in the form-data body payload.
+
+````
+{     
+     "apiKey": "my-api-key-38n987",     
+     "jobType": {  
+                    "type": "search-service",  
+                    "data" :  {  
+                                  "field": "name" , 
+                                  "pattern": "to" 
+                     }   
+      } 
+}
+````
+The response will contain the job id associated with the search
+
+````
+{   
+   "type":"job",   
+   "type":"job",   
+   "jobId":"cca8654a-ae20-488c-a85c-992879030049"  
+} 
+````
+To get the search results, submit a get job request using the provided jobId.  
+
+````
+{     
+    "apiKey": "my-api-key-38n987",     
+    "jobType": {         
+                   "type": "get",        
+                   "jobId": "99c0a4ec-5e90-4901-8b03-477f239987de"    
+     }   
+}   
+````
+
+The response will contain the results of the search.  
+````
+
+{
+  "type": "status",
+  "jobId": "115db407-e269-413f-82e3-4b77cfe6aec6",
+  "result": {   
+    "type": "text",
+    "text": "[{\"name\":\"The toLower Service\",\"id\":\"123-345-456725016366712\",\"description\":\"Service to convert string to lower case\",\"url\":\"http://pz-servicecontroller.cf.piazzageo.io/servicecontroller/jumpstart/string/toLower\",\"method\":\"POST\",\"responseMimeType\":\"application/json\",\"params\":[\"aString\"]},{\"name\":\"The toLower Service\",\"id\":\"123-345-456335677235732\",\"description\":\"Service to convert string to lower case\",\"url\":\"http://pz-servicecontroller.cf.piazzageo.io/servicecontroller/jumpstart/string/toLower\",\"method\":\"POST\",\"responseMimeType\":\"application/json\",\"params\":[\"aString\"]},{\"name\":\"The toLower Service\",\"id\":\"123-345-456464336273332\",\"description\":\"Service to convert string to lower case\",\"url\":\"http://pz-servicecontroller.cf.piazzageo.io/servicecontroller/jumpstart/string/toLower\",\"method\":\"POST\",\"responseMimeType\":\"application/json\",\"params\":[\"aString\"]},{\"name\":\"The toLower Service\",\"id\":\"123-345-456214314703932\",\"description\":\"Service to convert string to lower case\",\"url\":\"http://pz-servicecontroller.cf.piazzageo.io/servicecontroller/jumpstart/string/toLower\",\"method\":\"POST\",\"responseMimeType\":\"application/json\",\"params\":[\"aString\"]},{\"name\":\"The toLower Service\",\"id\":\"123-345-4569278837882\",\"description\":\"Service to convert string to lower case\",\"url\":\"http://pz-servicecontroller.cf.piazzageo.io/servicecontroller/jumpstart/string/toLower\",\"method\":\"POST\",\"responseMimeType\":\"application/json\",\"params\":[\"aString\"]}    
+    }    
+}    
 ````
