@@ -3,6 +3,7 @@
  [Executing a Service](#executing-a-service)  
  [Getting the Status of the Execute Service Job](#getting-execute-service-status)  
  [Getting the Resource Data](#getting-the-resource-data)  
+ [Listing User Services](#listing-user-services)
 
 
 User Service requests can be submitted to Piazza via the [Pz Gateway](https://github.com/venicegeo/venice/wiki/Pz-Gateway).  
@@ -143,5 +144,54 @@ A call to get the resource data will respond with the data from the execute serv
                             "content":"[\"{\\\"format\\\":\\\"dms\\\",\\\"dd\\\":\\\"12.582222, -123.765556\\\",\\\"dms\\\":\\\"123456.0N 1234556.0W\\\",\\\"latitude\\\":12.582222222255556,\\\"longitude\\\":-123.76555555555555,\\\"mgrs\\\":\\\"10PDU1684391057\\\"}\"]",   
                }   
       }  
+}
+````
+
+#### Listing User Services
+To get a list of all the user services that exist in Piazza, the list-service job can be used.  To obtain this list, post the following form-data to the **POST /job**
+
+````
+{     
+     "apiKey": "my-api-key-38n987",     
+     "jobType":   
+      {         
+          "type": "list-service"
+      }
+}
+````
+
+The response to this list service request is a job id.  
+**Response**
+````
+{    
+  "type": "job",    
+  "jobId": "7996671b-8d78-412b-8df5-643f9a5c20dc"    
+}    
+````
+With the job id, the list of user services can retrieved using the **get** job type.
+
+````
+{     
+    "apiKey": "my-api-key-38n987",     
+    "jobType":    {         
+                     "type": "get",         
+                     "jobId": "7996671b-8d78-412b-8df5-643f9a5c20dc"     
+                  }  
+}
+````
+
+The **Response** will contain a listing of all the user services within Piazza
+````
+{  
+  "type": "status",  
+  "jobId": "7996671b-8d78-412b-8df5-643f9a5c20dc",  
+  "result": {  
+    "type": "text",  
+    "text": "[{\"name\":\"Coordinate Conversion\",\"id\":\"436acee3-7c73-4735-a4ad-45e59a5ff4cc\",\"description\":\"Read and convert various types of geospatial location formats.\",\"url\":\"http://pzsvc-coordinate-conversion.cf.piazzageo.io/location/convert\",\"method\":\"GET\",\"responseMimeType\":\"application/json\",\"params\":[]},   
+              {\"name\":\"Coordinate Conversion\",\"id\":\"c0499338-5f68-4f46-a407-ec47c0604a62\",\"description\":\"Read and convert various types of geospatial location formats.\",\"url\":\"http://pzsvc-coordinate-conversion.cf.piazzageo.io/location/convert\",\"method\":\"GET\",\"responseMimeType\":\"application/json\",\"params\":[]},   
+             {\"name\":\"Coordinate Conversion\",\"id\":\"db71afbf-0681-4616-9ccf-496b7039a39d\",\"description\":\"Read and convert various types of geospatial location formats.\",\"url\":\"http://pzsvc-coordinate-conversion.cf.piazzageo.io/location/convert\",\"method\":\"GET\",\"responseMimeType\":\"application/json\",\"params\":[]},   
+            {\"name\":\"Coordinate Conversion\",\"id\":\"38b97ebc-aeac-430b-a203-bcdb913d1b2a\",\"description\":\"Read and convert various types of geospatial location formats.\",\"url\":\"http://pzsvc-coordinate-conversion.cf.piazzageo.io/location/convert\",\"method\":\"GET\",\"responseMimeType\":\"application/json\",\"params\":[]}]"   
+  },  
+  "status": "Success"  
 }
 ````
