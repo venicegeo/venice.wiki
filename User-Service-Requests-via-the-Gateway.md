@@ -1,4 +1,5 @@
  [Registering a Service](#registering-a-service)  
+ [Getting the Status of the Registering Job](#getting-register-service-status)
 
 User Service requests can be submitted to Piazza via the [Pz Gateway](https://github.com/venicegeo/venice/wiki/Pz-Gateway).  All User Service requests are submitted using **POST /job**
 
@@ -33,7 +34,7 @@ The response provided back from the gateway is the jobId.  This jobId is used to
 }
 ````
 
-##### Getting a Status of a Job
+##### Getting Register Service Status
 
 To get a status of a job, submit a GET request to the pz-gateway.  For example, to get the status of a registered user service, perform the following GET request.
 ````
