@@ -1,8 +1,16 @@
- [Registering a Service](#registering-a-service)  
- [Getting the Status of the Register Service Job](#getting-register-service-status)
+ [Registering a Service](#registering-a-service)    
+ [Getting the Status of the Register Service Job](#getting-register-service-status)  
+ [Executing a Service](#executing-a-service)  
+ [Getting the Status of the Execute Service Job](#getting-execute-service-status)  
+ [Getting the Resource Data](#getting-the-resource-data)  
 
-User Service requests can be submitted to Piazza via the [Pz Gateway](https://github.com/venicegeo/venice/wiki/Pz-Gateway).  All User Service requests are submitted using **POST /job**
 
+User Service requests can be submitted to Piazza via the [Pz Gateway](https://github.com/venicegeo/venice/wiki/Pz-Gateway).  
+
+All User Service requests are submitted using **POST /job**
+The payload for this job is sent in the **form-data** body of the HTTP Request with a content type **Content-Type: multipart/form-data**.
+
+The following examples for registering and executing a service use the  [pzsvc-coordinate-conversion](https://github.com/venicegeo/pzsvc-coordinate-conversion) as an example.
 
 #### Registering a Service
 To register a service, metadata about the user service needs to be sent.  User service metadata is represented as JSON and maps to the ResourceMetadata object once the user service request is submitted.  For details on the metadata associated with User Services, see [ResourceMetadata object](https://github.com/venicegeo/pz-jobcommon/blob/master/src/main/java/model/job/metadata/ResourceMetadata.java) for details.  Below is an example of the minimum data parameters that should be specified when registering a service.
@@ -13,13 +21,12 @@ To register a service, metadata about the user service needs to be sent.  User s
     "jobType": {         
                     "type": "register-service",        
                     "data" :    {          
-                                    "name":"gdaldem",            
-                                    "description":"Gdaldem Service - Localhost", 
-                                    "url":"http://pzsvc-gdaldem.cf.piazzageo.io/gdaldem",     
-                                    "method":"POST",  
-                                    "params": [], 
-                                    "requestMimeType":"application/json", 
-                                    "responseMimeType":"application/json"
+                                    "name":"Coordinate Conversion",   
+                                    "description":"Read and convert various types of geospatial location formats.",     
+                                    "url":"http://pzsvc-coordinate-conversion.cf.piazzageo.io/location/convert",     
+                                    "method":"GET",     
+                                    "params": [],     
+                                    "responseMimeType":"application/json" 
                                 }     
                 }  
 } 
@@ -54,7 +61,7 @@ The job manager returns the status of the submitted job.  In this case, the resu
   "jobId": "cb5ae6a1-2d90-48c4-bee4-4e620dd5dc0f",  
   "result": {  
     "type": "text",  
-    "text": "{\"headers\":{},\"body\":[\"{\"resourceId\":\"123-345-456616245379562\"}\"],\"statusCode\":\"OK\"}"  
+    "text": "{\"headers\":{},\"body\":[\"{\"resourceId\":\"436acee3-7c73-4735-a4ad-45e59a5ff4cc\"}\"],\"statusCode\":\"OK\"}"  
   },  
   "status": "Success"  
 }   
@@ -71,23 +78,23 @@ dataInput  : Used if there is a single parameter.  In this example, the input is
     "jobType": {         
                     "type": "execute-service",         
                     "data" : {         
-                                  "resourceId" : "123-345-456616245379562"  ,       
-                                  "dataInputs" : { }  ,    
-                                  "dataInput":"{\"source\" :{\"bucket\":\"venicegeo-sample-data\",\"key\": \"raster/elevation.tif\"},\"function\":\"hillshade\", \"destination\" : { \"bucket\":\"venicegeo-sample-data\", \"key\": \"temp/parrot.tif\"}}" 
+                                  "resourceId":"436acee3-7c73-4735-a4ad-45e59a5ff4cc",    
+                                  "dataInput":"123456N 1234556W",     
+                                  "dataInputs": {}
                              }  
                } 
 }
 
 ````
 
-When the job is executed, then you will receive a job id to use to monitor the progress of the User Service.
+When the job is executed, your response will be the job id which is used to monitor the progress of the User Service.
 ````
 {
   "type": "job",
   "jobId": "289b957f-6031-436c-be32-a1d39154c336"
 }
 ````
-
+##### Getting Execute Service Status
 To obtain status of the job (executing a service), perform another get using the provided job id.  
 ````
 {     "apiKey": "my-api-key-38n987",     
@@ -98,10 +105,9 @@ To obtain status of the job (executing a service), perform another get using the
 }
 ##### Getting the Resource Data
 `````
-If the User service has finished executing, a _dataId_ is provided in the response.  The dataId is used to retrieve the data from the executed User service.
-
+If the User service has finished executing, a **dataId** is provided in the response.  The dataId is used to retrieve the data from the executed User service.  
+**Response**
 ````
-Response
 {
   "type": "status",
   "jobId": "289b957f-6031-436c-be32-a1d39154c336",
@@ -120,7 +126,22 @@ With this _dataId_, a call to get the resource data can be made to retrieve the 
     "jobType":  
     {         
         "type": "get-resource",           
-        "resourceId": "0ae3a522-08a2-4e4b-9bac-fa37803001d6"     
+        "resourceId": "ef5ab5d2-bb5a-415b-adca-4abc36d96e89"     
     }   
 }  
+````
+A call to get the resource data will respond with the data from the execute service.
+
+````
+{
+     "type":"data",  
+     "type":"job",    
+     "data":{   
+              "dataId":"ef5ab5d2-bb5a-415b-adca-4abc36d96e89",    
+              "dataType":{    
+                            "type":"text",   
+                            "content":"[\"{\\\"format\\\":\\\"dms\\\",\\\"dd\\\":\\\"12.582222, -123.765556\\\",\\\"dms\\\":\\\"123456.0N 1234556.0W\\\",\\\"latitude\\\":12.582222222255556,\\\"longitude\\\":-123.76555555555555,\\\"mgrs\\\":\\\"10PDU1684391057\\\"}\"]",   
+               }   
+      }  
+}
 ````
