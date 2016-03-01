@@ -12,7 +12,6 @@
 [Another Example - 
 Coordinate Conversion Service Example](#coordinate-conversion-example)  
 [The PZ-Gateway - Submitting User Service requests](#submitting-user-service-requests)  
-[PZ-Gateway - Registering a Service](#registering-a-service-via-the-gateway)
 
 <a name="headers"/>
 # Overview
