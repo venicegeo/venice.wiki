@@ -261,6 +261,7 @@ To delete a user service, submit the following form-data body payload:
        "reason":"This is a test" 
     }  
 }  
+````
 
 The response will consist of a jobId.  To get the status of the deletion, using the jobId, submit a get job to the Gateway.  The response will provide the status of the deletion:
 
