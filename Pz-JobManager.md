@@ -114,3 +114,12 @@ Jobs returned through REST Endpoints will follow the JSON Model defined in the [
 > *page* : The start page for the query. Optional, default 0.
 
 > *pageSize* : The number of results per page. Optional, default 10. 
+
+##### Get Jobs by User ID
+> **/job/apikey/{apiKey}**
+
+> *apiKey* : The API Key of the user to query for Jobs submitted by.
+
+> *page* : The start page for the query. Optional, default 0.
+
+> *pageSize* : The number of results per page. Optional, default 10. 
