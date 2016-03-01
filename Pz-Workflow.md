@@ -14,7 +14,7 @@ The user (or some service) first defines an `EventType` which is the "schema" fo
 
     {
         "id": "17de4",
-        "name": "US data found",
+        "name": "USDataFound",  # short, id-like string
         "mapping": {
             "itemId":   "string",   # the uuid of the bad data
             "severity": "integer",  # level of offense, 1..5
@@ -48,7 +48,7 @@ The user then defines a `Trigger` which defines what action is to be taken when 
         "title": "my found-a-bad-telephone-number trigger",
         "condition": {
             "type": "17de4",   # the id of the event type
-            "query: {   
+            "query": {   
                 "query" : {    # the Elasticsearch query string
 	            "bool": {
                         "must": [
@@ -151,9 +151,9 @@ Deletes the event type with id `:id`. and returns 200 with no payload.
 
 *** 
 
-### `POST /v1/events`
+### `POST /v1/events/:eventtypename`
 
-Sends an Event to the workflow service.
+Sends an Event to the workflow service, with eventtypename taken from the `name` string the EventType object. (note: this is a bug, shouldn't be needed.) 
 
 The POST body is a JSON object:
 
