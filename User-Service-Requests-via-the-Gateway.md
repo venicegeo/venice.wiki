@@ -1,5 +1,5 @@
  [Registering a Service](#registering-a-service)  
- [Getting the Status of the Registering Job](#getting-register-service-status)
+ [Getting the Status of the Register Service Job](#getting-register-service-status)
 
 User Service requests can be submitted to Piazza via the [Pz Gateway](https://github.com/venicegeo/venice/wiki/Pz-Gateway).  All User Service requests are submitted using **POST /job**
 
