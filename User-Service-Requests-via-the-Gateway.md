@@ -270,7 +270,8 @@ The response will consist of a jobId.  To get the status of the deletion, using 
 }
 ````
 
-#### Describe User Services
+#### Describe User Service  
+
 The describe-service job allows users to get details on a specific User Service.  To get the details on a specific User Service, submit the resourceId of the service.
 ````
 {     
