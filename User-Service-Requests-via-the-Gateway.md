@@ -5,8 +5,8 @@
  [Getting the Resource Data](#getting-the-resource-data)  
  [Listing User Services](#listing-user-services)  
  [Search User Services](#search-user-services)  
- [Delete User Services](#delete-user-services)  
- [Describe User Services](#desribe-user-services)  
+ [Delete User Services](#delete-user-service)  
+ [Describe User Services](#describe-user-service)  
 
 
 User Service requests can be submitted to Piazza via the [Pz Gateway](https://github.com/venicegeo/venice/wiki/Pz-Gateway).  
