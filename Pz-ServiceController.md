@@ -8,9 +8,10 @@
 [Debugging](#debugging)  
 [Getting Started With the REST API](#getting-started-with-the-rest-api)  
 [Registering a Service](#registering-a-service)  
-[Executing a Service](#executing-a-service)  
+[Executing a Service](#executing-a-service)    
 [Another Example - 
 Coordinate Conversion Service Example](#coordinate-conversion-example)  
+[General Pz Service Operations](#general-pz-service-operations) 
 [The PZ-Gateway - Submitting User Service requests](#submitting-user-service-requests)  
 
 <a name="headers"/>
@@ -294,6 +295,29 @@ The ServiceController will respond with a json message sent from the service:
   "name": "Benghazi, Libya"
 }
 ````
+
+### General Pz Service Operations  
+The Pz ServiceController supports other Pz Service Operations..
+
+**GET /**  on http://pz-servicecontroller.cf.piazzageo.io/   
+Provides a health check on Pz-ServiceController.
+If the Pz-ServiceController is running you should see the following response:
+
+````
+
+Welcome from the Piazza Service Controller.
+For details on running and using the ServiceController,
+see Pz Service Controller for details.
+````
+
+** GET /admin/stats **   on http://pz-servicecontroller.cf.piazzageo.io/    
+Provides statistics on the Pz-ServiceController.
+
+````
+{"mem":382464,"mem.free":159813,"processors":2,"instance.uptime":18151962,"uptime":18166991,"systemload.average":1.05,"heap.committed":382464,"heap.init":382976,"heap.used":222650,"heap":382464,"threads.peak":31,"threads.daemon":27,"threads.totalStarted":37,"threads":31,"classes":11529,"classes.loaded":11529,"classes.unloaded":0,"gc.ps_scavenge.count":4900,"gc.ps_scavenge.time":13789,"gc.ps_marksweep.count":0,"gc.ps_marksweep.time":0,"httpsessions.max":-1,"httpsessions.active":0,"gauge.response.admin.stats":7.0,"gauge.response.root":102.0,"counter.status.200.root":1,"counter.status.302.admin.stats":1}
+````
+
+
 
 ### Submitting User Service Requests
 
