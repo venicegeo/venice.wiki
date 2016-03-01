@@ -3,7 +3,7 @@
  [Executing a Service](#executing-a-service)  
  [Getting the Status of the Execute Service Job](#getting-execute-service-status)  
  [Getting the Resource Data](#getting-the-resource-data)  
- [Listing User Services](#listing-user-services)
+ [Listing User Services](#listing-user-services)  
  [Search User Services](#search-user-services)
 
 
