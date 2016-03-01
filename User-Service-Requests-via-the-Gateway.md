@@ -4,7 +4,9 @@
  [Getting the Status of the Execute Service Job](#getting-execute-service-status)  
  [Getting the Resource Data](#getting-the-resource-data)  
  [Listing User Services](#listing-user-services)  
- [Search User Services](#search-user-services)
+ [Search User Services](#search-user-services)  
+ [Delete User Services](#delete-user-services)  
+ [Describe User Services](#desribe-user-services)  
 
 
 User Service requests can be submitted to Piazza via the [Pz Gateway](https://github.com/venicegeo/venice/wiki/Pz-Gateway).  
@@ -244,3 +246,57 @@ The response will contain the results of the search.
     }    
 }    
 ````
+  
+#### Delete User Service
+To delete a user service, the **delete-service** needs to be submitted to the PZ-Gateway.  When a User Service is deleted, it is not removed from Piazza but is set to a status of **OUT OF SERVICE**.  
+
+To delete a user service, submit the following form-data body payload:
+
+````
+{     
+    "apiKey": "my-api-key-38n987",    
+        "jobType": {         
+        "type": "delete-service",       
+        "serviceID":    "db71afbf-0681-4616-9ccf-496b7039a39d" , 
+       "reason":"This is a test" 
+    }  
+}  
+
+The response will consist of a jobId.  To get the status of the deletion, using the jobId, submit a get job to the Gateway.  The response will provide the status of the deletion:
+
+````
+{ "_id" : ObjectId("56be3dfebee8a233c5cc7c11"), "name" : "gdaldem", "id" : "1db71afbf-0681-4616-9ccf-496b7039a39d", "description" : "Gdaldem Service - Localhost", "url" : "http://pzsvc-gdaldem.cf.piazzageo.io/gdaldem", "method" : "POST", "requestMimeType" : "application/json", "responseMimeType" : "application/json", "params" : [ ], "availability" : "OUT OF SERVICE" }  
+
+}
+````
+
+#### Describe User Services
+The describe-service job allows users to get details on a specific User Service.  To get the details on a specific User Service, submit the resourceId of the service.
+````
+{     
+    "apiKey": "my-api-key-38n987",     
+    "jobType": {         
+        "type": "read-service",      
+        "serviceID":   
+        "07aeb7de-e55a-4a78-b585-7a76fab1cd68" 
+    }  
+}
+````  
+The response will consist of a jobId.  To get the results of the describe request, using the jobId, submit a get job to the Gateway.  The response will contain the detailed metadata on the User Service.
+
+````   
+{
+  "type": "status",  
+  "jobId": "07aeb7de-e55a-4a78-b585-7a76fab1cd68",  
+  "result": {  
+    "type": "text",  
+    "text": "{\"name\":\"gdaldem\",\"id\":\"123-345-456662897974432\",\"description\":\"Gdaldem Service - Localhost\",\"url\":\"http://pzsvc-gdaldem.cf.piazzageo.io/gdaldem\",\"availability\":\"OUT OF SERVICE\",\"method\":\"POST\",\"requestMimeType\":\"application/json\",\"responseMimeType\":\"application/json\",\"params\":[]}"
+  },
+  "status": "Success"
+}
+````  
+
+
+ 
+
+
