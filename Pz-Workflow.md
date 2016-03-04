@@ -170,6 +170,10 @@ The return will be a 201 with the payload `{"id": STRING}`.
 
 Requests all the Events. Returns an array of `Event` objects of the form used in POST above.
 
+### `GET /v1/events/:eventname
+
+Requests all the events of event type `:eventtype`. Returns 200 with an array of `Event` objects.
+
 ### `GET /v1/events/:eventname/:id`
 
 Requests a specific Event with id of `:id` and event type `:eventtype`. Returns 200 with the `Event` object.
