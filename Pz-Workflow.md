@@ -170,11 +170,11 @@ The return will be a 201 with the payload `{"id": STRING}`.
 
 Requests all the Events. Returns an array of `Event` objects of the form used in POST above.
 
-### `GET /v1/events/:id`
+### `GET /v1/events/:eventname/:id`
 
-Requests a specific Event with id of `:id`. Returns 200 with the `Event` object.
+Requests a specific Event with id of `:id` and event type `:eventtype`. Returns 200 with the `Event` object.
 
-### `DELETE /v1/events:id`
+### `DELETE /v1/events/:eventname/:id`
 
 Delete a specific Event and returns 200 with no payload.
 
@@ -225,7 +225,9 @@ The POST body is a JSON object:
         "title": short string,
         "condition": {
             "type": event type id string,
-            "query": the Elasticsearch query string
+            "query": {
+                # Elasticsearch JSON query expression
+            }
         },
         "job": {
             "task": the thing-to-do string
