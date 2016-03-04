@@ -1,15 +1,15 @@
 The Core Services:
-* [[UUID Generator|Pz-UuidGen]]
-* [[Logger|Pz-Logger]]
-* [[Workflow|Pz-Workflow]]
-* [[ServiceController|Pz-ServiceController]]
-* [[Discover|Pz-Discover]]
-* [[Gateway|Pz-Gateway]]
-* [[Dispatcher|Pz-Dispatcher]]
-* [[Job Manager|Pz-JobManager]]
-* [[Ingest|Pz-Ingest]]
 * [[Access|Pz-Access]]
+* [[Discover|Pz-Discover]]
+* [[Dispatcher|Pz-Dispatcher]]
+* [[Gateway|Pz-Gateway]]
+* [[Ingest|Pz-Ingest]]
 * [[Java Common|Pz-Java-Common]]
+* [[Job Manager|Pz-JobManager]]
+* [[Logger|Pz-Logger]]
+* [[ServiceController|Pz-ServiceController]]
+* [[UUID Generator|Pz-UuidGen]]
+* [[Workflow|Pz-Workflow]]
 
 General notes:
 * Piazza APIs SHALL use [RFC 4122](https://www.ietf.org/rfc/rfc4122.txt) for UUIDs.
