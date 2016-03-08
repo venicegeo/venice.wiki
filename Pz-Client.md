@@ -16,13 +16,13 @@ SAK will be used by developers as an easy way to test the functionality of the s
 ### Steps
 
 1. Copy pzclient-sak/conf/nginx.conf to nginx-1.8.1/conf
-1. Modify nginx.conf to point root to your local copy of the repos /public directory
+1. Modify nginx.conf to point root to your local copy of the repos /public directory (line 50)
 1. From a command line run `start nginx.exe`
 1. Go to http://localhost
 
 ## Design
 
-SAK uses AngularJS and Bootstrap to create a simple UI for accessing REST endpoints exposed through Piazza services.
+SAK uses AngularJS and Bootstrap to create a simple UI for accessing REST endpoints exposed through Piazza services. Each Piazza service will be listed in the left tree pane.  When selecting a service any functions associated will be listed on the page that appears, and some services will have more functions than others.
 
 ### UI mockups
 
