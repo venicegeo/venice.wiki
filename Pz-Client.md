@@ -20,6 +20,10 @@ SAK will be used by developers as an easy way to test the functionality of the s
 1. From a command line run `start nginx.exe`
 1. Go to http://localhost
 
+Note: The following commands are helpful as well:
+`nginx -s reload` - Updates changes to the conf
+`nginx -s quit` - Shuts down nginx
+
 ## Design
 
 SAK uses AngularJS and Bootstrap to create a simple UI for accessing REST endpoints exposed through Piazza services. Each Piazza service will be listed in the left tree pane.  When selecting a service any functions associated will be listed on the page that appears, and some services will have more functions than others.
