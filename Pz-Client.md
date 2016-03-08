@@ -26,4 +26,4 @@ SAK uses AngularJS and Bootstrap to create a simple UI for accessing REST endpoi
 
 ### UI mockups
 
-[TBA]
+![](https://github.com/venicegeo/venice/blob/master/docs/img/sak-tree-branches.png)
