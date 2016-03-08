@@ -20,9 +20,9 @@ SAK will be used by developers as an easy way to test the functionality of the s
 1. From a command line run `start nginx.exe`
 1. Go to http://localhost
 
-Note: The following commands are helpful as well:
-`nginx -s reload` - Updates changes to the conf
-`nginx -s quit` - Shuts down nginx
+Note: The following commands are helpful as well:  
+`nginx -s reload` - Updates changes to the conf  
+`nginx -s quit` - Shuts down nginx  
 
 ## Design
 
