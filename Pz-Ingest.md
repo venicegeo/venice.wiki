@@ -155,3 +155,27 @@ Great for testing! This will upload some Text into Piazza and will be stored wit
 	}
 }
 ```
+
+## Workflow Events
+
+In support of the [Workflow](https://github.com/venicegeo/venice/wiki/Pz-Workflow) service, the Ingest component is capable of firing events, consumed by the Workflow, in order to let other Piazza components become aware of when new Data has been Ingested into Piazza.
+
+### Event Type
+
+Upon the successful Ingest of any type of Data into Piazza (internal or external), the Ingest component will fire an Event. The Event is defined with the Workflow using the following template:
+
+```
+{
+	"name": "Ingest",
+	"mapping": {
+		"dataId": "string",
+		"dataType": "string",
+		"epsg": "short",
+		"minX": "long",
+		"minY": "long",
+		"maxX": "long",
+		"maxY": "long",
+		"hosted": "boolean"
+	}
+}
+```
