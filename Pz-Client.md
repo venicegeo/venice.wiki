@@ -10,7 +10,7 @@ SAK will be used by developers as an easy way to test the functionality of the s
 
 ### Requirements
 
-* Code checked out from https://github.com/venicegeo/pzclient-sak.git
+* Code cloned from https://github.com/venicegeo/pzclient-sak.git
 * Nginx 1.8.1 http://nginx.org/en/download.html
 
 ### Steps
