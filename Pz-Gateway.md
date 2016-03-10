@@ -121,6 +121,8 @@ For examples on how to submit User Service requests, see details here on example
 
 ## REST Endpoints
 
+Gateway component provides a set of REST endpoints that are used to interact with the internal Piazza system. 
+
 ### Public Endpoints
 
 ##### Job Submission
