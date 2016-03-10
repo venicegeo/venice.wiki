@@ -180,7 +180,9 @@ Upon the successful Ingest of any type of Data into Piazza (internal or external
 }
 ```
 
-## REST Endpoints
+## Administrative API
+
+The Ingest Component contains various REST Endpoints that can be used for query for run-time information on specific instances of this component. 
 
 ### Administrative Statistics
 > GET **/admin/stats**
