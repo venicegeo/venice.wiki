@@ -127,3 +127,15 @@ Jobs returned through REST Endpoints will follow the JSON Model defined in the [
 ##### Administrative Statistics
 > **/admin/stats**
 
+> Return object containing information regarding the running instance of this component.
+
+> ```{
+  "running": 2,
+  "fail": 0,
+  "total": 19,
+  "submitted": 0,
+  "success": 16,
+  "pending": 0,
+  "cancelled": 0,
+  "error": 1
+}```
