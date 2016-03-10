@@ -86,7 +86,7 @@ This will simply retrieve the file for a Resource item. The Job takes on the for
 
 The important flag here being the `deploymentType` parameter. This specifies that the user wishes to retrieve the file. The file returned may either be a byte stream download of the file, or perhaps a link to an S3 share that can be used to retrieve the file. This will be discussed.
 
-Currently, the Result for the above Access File Job will be the Data ID that is used to then request the actual download of the file. This is done by performing another request that is POSTed to the `http://gateway/file` endpoint. The payload for this request is as follows:
+Currently, the Result for the above Access File Job will be the Data ID that is used to then request the actual download of the file. This is done by performing another request that is POSTed to the [Gateway /file](https://github.com/venicegeo/venice/wiki/Pz-Gateway#access-file) endpoint. The payload for this request is as follows:
 
 ```
 {
