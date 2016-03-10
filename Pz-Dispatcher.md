@@ -37,8 +37,8 @@ In summary, if you are the owner of an internal Piazza component, and you wish t
 
 Because all Jobs are asynchronous, then they are relayed through Kafka messaging. However, external users who query the Gateway for Job Status will expect for a response to be returned immediately without the spawning of a new Job. For this single case where synchronous behavior is desired, the Dispatcher also exposed a single REST endpoint for the querying of Job status. This follows the URL pattern of http://dispatcher.dev:8082/job/JOB_ID. Requests to the Gateway for Job Status will route to this REST endpoint. In turn, the Dispatcher will then relay that message to the REST Endpoint of the [Job Manager](https://github.com/venicegeo/pz-jobmanager) in order to synchronously get the status of that Job from the database.
 
-#### REST Endpoints
-##### Administrative Statistics
+## REST Endpoints
+### Administrative Statistics
 > GET **/admin/stats**
 
 > Return object containing information regarding the running instance of this component. 
