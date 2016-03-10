@@ -179,3 +179,14 @@ Upon the successful Ingest of any type of Data into Piazza (internal or external
 	}
 }
 ```
+
+## REST Endpoints
+
+### Administrative Statistics
+> GET **/admin/stats**
+
+> Return object containing information regarding the running instance of this component. This will return the list of Job IDs of currently processing Jobs owned by this component.
+
+> ```{
+  "jobs": ["job-id-1", "job-id-2"]
+}```
