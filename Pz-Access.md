@@ -146,3 +146,12 @@ Resources returned through REST Endpoints will follow the JSON Model defined in 
 > Gets the Resource for the specified Resource ID
 
 > *dataId* : The ID of the Resource to fetch. 
+
+##### Administrative Statistics
+> GET **/admin/stats**
+
+> Return object containing information regarding the running instance of this component. This will return the list of Job IDs of currently processing Jobs owned by this component.
+
+> ```{
+  "jobs": ["job-id-1", "job-id-2"]
+}```
