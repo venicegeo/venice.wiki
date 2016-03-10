@@ -124,7 +124,14 @@ For examples on how to submit User Service requests, see details here on example
 ##### Job Submission
 > POST **/job**
 
-> Posts a Job Payload to the Piazza System. 
+> Posts a Job Payload to the Piazza System. For information on the POST body to this request, see [Job Request](https://github.com/venicegeo/venice/wiki/Pz-Gateway#job-request).
+
+##### Access File
+> POST **/file**
+
+> Posts a file access payload to the Piazza Access component. See Access wiki for details.
+
+> Sample POST Body: ```{ 	"apiKey": "api-key-sdfoij", 	"dataId": "8501e6f5-b6c9-4e52-a853-658a335a5787" }```
 
 ##### Administrative Statistics
 > GET **/admin/stats**
