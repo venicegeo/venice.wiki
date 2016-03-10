@@ -126,7 +126,7 @@ For examples on how to submit User Service requests, see details here on example
 ##### Job Submission
 > POST **/job**
 
-> Posts a Job Payload to the Piazza System. For information on the POST body to this request, see [Job Request](https://github.com/venicegeo/venice/wiki/Pz-Gateway#job-request).
+> Posts a Job Payload to the Piazza System. For information on the POST body to this request, see [Job Request](https://github.com/venicegeo/venice/wiki/Pz-Gateway#job-request). The Access Job must be submitted first to ensure the bytes are ready to be streamed. 
 
 ##### Access File
 > POST **/file**
