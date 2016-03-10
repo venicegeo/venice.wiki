@@ -127,7 +127,7 @@ Jobs returned through REST Endpoints will follow the JSON Model defined in the [
 ##### Administrative Statistics
 > **/admin/stats**
 
-> Return object containing information regarding the running instance of this component.
+> Return object containing information regarding the running instance of this component. Currently returns the number of Jobs held in the Job Table, listed by status.
 
 > ```{
   "running": 2,
