@@ -118,3 +118,15 @@ For examples of Access requests, see the documentation [here](https://github.com
 Users can register, execute and manage web services external to the Piazza core using the Piazza Service Controller Component.  When User Service requests are made via Gateway as a job, the Service Controller will parse the JSON payload and will perform the user service request.  
 
 For examples on how to submit User Service requests, see details here on example payloads [here](https://github.com/venicegeo/venice/wiki/Pz-ServiceController#submitting-user-service-requests)
+
+#### REST Endpoints
+
+##### Job Submission
+> POST **/job**
+
+> Posts a Job Payload to the Piazza System. 
+
+##### Administrative Statistics
+> GET **/admin/stats**
+
+> Return object containing information regarding the running instance of this component. Returns Kafka and S3 information.
