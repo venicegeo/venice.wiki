@@ -123,3 +123,7 @@ Jobs returned through REST Endpoints will follow the JSON Model defined in the [
 > *page* : The start page for the query. Optional, default 0.
 
 > *pageSize* : The number of results per page. Optional, default 10. 
+
+##### Administrative Statistics
+> **/admin/stats**
+
