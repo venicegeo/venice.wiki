@@ -129,9 +129,9 @@ For examples on how to submit User Service requests, see details here on example
 ##### Access File
 > POST **/file**
 
-> Posts a file access payload to the Piazza Access component. See Access wiki for details.
+> Posts a file access payload to the [Access](https://github.com/venicegeo/venice/wiki/Pz-Access) component. See Access wiki for details. The response will be the streamed bytes of the requested file. 
 
-> Sample POST Body: ```{ 	"apiKey": "api-key-sdfoij", 	"dataId": "8501e6f5-b6c9-4e52-a853-658a335a5787" }```
+> Sample Body: ```{ 	"apiKey": "api-key-sdfoij", 	"dataId": "8501e6f5-b6c9-4e52-a853-658a335a5787" }```
 
 ##### Administrative Statistics
 > GET **/admin/stats**
