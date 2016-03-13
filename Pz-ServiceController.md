@@ -24,6 +24,7 @@ The Piazza Core ServiceController manages and executes web services external to 
 4. View details about registered web services
 5. Execute a registered web service
 
+The figure below shows the high level architecture of Piazza and how the ServiceController interacts with different components.
 # How to Use
 
 ## Prerequisites
