@@ -26,7 +26,6 @@ The Piazza Core ServiceController manages and executes web services external to 
 
 The figure below shows the high level architecture of Piazza and how the ServiceController interacts with different components.
 
-Inline-style: 
 ![alt text](https://cloud.githubusercontent.com/assets/12052181/13731572/c6d3e148-e942-11e5-9fab-12b51a48fd4f.jpg "ServiceController in Piazza")
 
 
