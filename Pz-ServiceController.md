@@ -265,10 +265,14 @@ To execute a service, utilize the ServiceControllers _**executeService**_ API.  
 
 ````
 http://pz-servicecontroller.cf.piazzageo.io/servicecontroller/executeService
-{  
-    "resourceId":"123-345-456846434418332",  
-    "dataInput":"",  
-    "dataInputs": {"aString":"it is Raining toDay."}  
+{
+  "serviceId" : "{{resourceId}}",
+  "dataInputs" : {
+    "aString" : {
+      "type" : "text",
+      "content" : "The rain in Spain"
+    }
+  }
 }
 ````
 The response will be:  
