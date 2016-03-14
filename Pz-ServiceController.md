@@ -370,15 +370,23 @@ Once registered, to execute this service, perform the following specifying a Lat
 ````
 http://pz-servicecontroller.cf.piazzageo.io/servicecontroller/executeService
 {
-    "resourceId":"123-345-456219997146132",
-    "dataInput":"123456N 1234556W",
-    "dataInputs": {}
+  "serviceId" : "16487d03-e244-48b8-b692-cde5e0699911",
+  "dataInputs" : {
+    "" : {
+      "content" : "123456N 1234556W",
+      "type" : "text"
+    }
+  }
 }
 or 
 {
-    "resourceId":"2cef8efc-a142-4426-9560-ba52d7c393cf",
-    "dataInput":"Benghazi",
-    "dataInputs": {}
+  "serviceId" : "16487d03-e244-48b8-b692-cde5e0699911",
+  "dataInputs" : {
+    "" : {
+      "content" : "Benghazi",
+      "type" : "text"
+    }
+  }
 }
 ````
 The ServiceController will respond with a json message sent from the service:
