@@ -68,7 +68,7 @@ The POST body, sent to the Gateway, for file uploads must be multipart. It will 
 			"metadata": {
 				"name": "My Test Shapefile",
 				"description": "This is a test.",
-				"classType": "unclassified"
+				"classType": { "classification": "unclassified" }
 			}
 		}
 	}
@@ -94,7 +94,7 @@ GeoTIFF Raster files can be ingested.
 			"metadata": {
 				"name": "My Test Raster",
 				"description": "This is a test.",
-				"classType": "unclassified"
+				"classType": { "classification": "unclassified" }
 			}
 		}
 	}
@@ -123,7 +123,7 @@ Web Feature Services can be ingested and hosted within Piazza. If `host` is set 
 			"metadata": {
 				"name": "My Test WFS",
 				"description": "This is a test.",
-				"classType": "unclassified"
+				"classType": { "classification": "unclassified" }
 			}
 		}
 	}
@@ -149,7 +149,7 @@ Great for testing! This will upload some Text into Piazza and will be stored wit
 			"metadata": {
 				"name": "Testing some Text Input",
 				"description": "This is a test.",
-				"classType": "unclassified"
+				"classType": { "classification": "unclassified" }
 			}
 		}
 	}
