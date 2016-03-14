@@ -30,7 +30,7 @@ The user may generate an `Event` of that `EventType` to indicate some interestin
 
     {
         "id": "53dac"
-        "type": "17de4",   # the id of the event type
+        "eventtype_id": "17de4",
         "date": "2007-04-05T14:30:00Z",
         "data": {
             "itemId": "eb872",   # in this case, the id of a data item loaded into Pz
@@ -47,7 +47,7 @@ The user then defines a `Trigger` which defines what action is to be taken when 
         "id": "987d6",
         "title": "my found-a-bad-telephone-number trigger",
         "condition": {
-            "type": "17de4",   # the id of the event type
+            "eventtype_id": "17de4",   # the id of the event type
             "query": {   
                 "query" : {    # the Elasticsearch query string
 	            "bool": {
