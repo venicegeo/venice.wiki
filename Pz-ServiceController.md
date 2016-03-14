@@ -203,12 +203,46 @@ To register a service that uses the **POST** method requiring JSON as the Reques
 
 ````
 {
-  "name":"String conversion service",
-  "description":"Service to convert strings to upper/lower case",
-  "url":"http://pz-servicecontroller.cf.piazzageo.io/jumpstart/convert",
-  "method":"POST",
-  "requestMimeType":"application/json",
-  "responseMimeType":"application/json"
+  "id" : "8",
+    "resourceMetadata" : {  
+           "name":"The toLower Service",  
+          "description":"Service to convert string to upper or lower case",  
+          "url":"http://localhost:8086/jumpstart/string/convert",  
+          "method":"POST"
+    },
+    "inputs" : [ {
+    "name" : "BODY",
+    "minOccurs" : 1,
+    "maxOccurs" : 1,
+    "dataType" : {
+      "type" : "body"
+    },
+    "metadata" : null,
+    "formats" : null
+  } ],
+  "outputs" : [ {
+    "name" : "Converted message",
+    "minOccurs" : 1,
+    "maxOccurs" : 1,
+    "dataType" : {
+      "mimeType" : "application/json",
+      "type" : "text",
+      "type" : "text"
+    },
+    "metadata" : {
+      "about" : "Converted message",
+      "href" : null,
+      "role" : null,
+      "title" : "Converted Text"
+    },
+    "formats" : [ {
+      "mimeType" : "application/json",
+      "encoding" : null,
+      "schema" : null,
+      "maximumMegabytes" : null,
+      "dataType" : null
+    } ]
+  } ]
 }
 ````
 
