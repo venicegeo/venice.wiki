@@ -312,9 +312,14 @@ To execute the convert service, do the following:
 ````
 http://pz-servicecontroller.cf.piazzageo.io/servicecontroller/executeService
 {
-    "resourceId":"123-345-456799320777822",
-    "dataInput":"{\"theString\":\"MARGE test\", \"conversionType\":\"UPPER\"}",
-    "dataInputs": {}
+  "serviceId" : "235e0e2d-5586-4ed2-898d-df78395151f7",
+  "dataInputs" : {
+    "" : {
+      "content" : "{\"theString\":\"MARGE test\", \"conversionType\":\"UPPER\"}",
+      "type" : "body",
+      "mimeType" : "application/json"
+    }
+  }
 }
 ````
 ### Coordinate Conversion Example
