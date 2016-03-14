@@ -309,11 +309,11 @@ The response will be:
 
 Executing the _moviequotewelcome_ previously registered would be done as follows:
 ````
-{  
-    "resourceId":"123-345-456512228452882",  
-    "dataInput":"",  
-    "dataInputs": {"name":"Marge"}  
-}  
+{
+  "serviceId" : "21e84123-6a50-4118-b600-d0721b19dd7d",
+  "dataInputs" : {}
+  
+}
 ````
 The response will be:
 ````
