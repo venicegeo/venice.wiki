@@ -246,14 +246,41 @@ To register a service that uses the **POST** method requiring JSON as the Reques
 }
 ````
 
-To register a service that uses the **GET** example, the process is the same but be sure to specify **GET** as the method.
+To register a service that uses the **GET** example without URL parameters (as per a "pure" REST case), the process is the same but be sure to specify **GET** as the method.
 ````
-{  
-  "name":"Movie Quote Welcome",  
-  "description":"A web service that welcomes you to pz-servicecontroller",  
-  "url":"http://pz-servicecontroller.cf.piazzageo.io/jumpstart/moviequotewelcome",  
-  "method":"GET",  
-  "responseMimeType":"application/json"  
+{ 
+    "id" : "8",
+    "resourceMetadata" : {  
+           "name":"Movie Quote Welcome",  
+          "description":"A web service that welcomes you to pz-servicecontroller",  
+          "url":"http://localhost:8086/jumpstart/moviequotewelcome",  
+          "method":"GET"
+    },
+    
+  "outputs" : [ {
+    "name" : "Movie Quote",
+    "minOccurs" : 1,
+    "maxOccurs" : 1,
+    "dataType" : {
+      "mimeType" : "application/json",
+      "type" : "text",
+      "type" : "text"
+    },
+    "metadata" : {
+      "about" : "Movie Quote",
+      "href" : null,
+      "role" : null,
+      "title" : "Movie Quote"
+    },
+    "formats" : [ {
+      "mimeType" : "application/json",
+      "encoding" : null,
+      "schema" : null,
+      "maximumMegabytes" : null,
+      "dataType" : null
+    } ]
+  } ]
+
 }
 ````
 
