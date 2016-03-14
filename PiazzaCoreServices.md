@@ -17,4 +17,4 @@ General notes:
 
 Further Documentation:
 * [[Piazza Job Workflow|Job-Workflow]]
-* [[Piazza Core Viedeos|Videos]]
+* [[Piazza Core Videos|Videos]]
