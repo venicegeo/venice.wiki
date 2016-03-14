@@ -144,7 +144,7 @@ Piazza Core Resources are represented as _**ResourceMetadata**_ within the Piazz
 ### Registering a Service
 Before the ServiceController can manage a service, the service has to be registered. To do this, utilize the ServiceController's _**registerService**_ service passing in ResourceMetadata JSON.  As of now, there are no mandatory fields, but at a bare minimum register enough information so that other developers can discover and use the service.
 
-Below is an example of how to register a web service that uses the **POST** method.  This example registers the toLower Service  
+Below is an example of how to register a web service that uses the **POST** method, specifies the input parameters via URL key value pairs - in this case using the parameter aString.  This example registers the toLower Service  
 
 ````
 http://pz-servicecontroller.cf.piazzageo.io/servicecontroller/registerService  
