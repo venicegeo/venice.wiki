@@ -149,12 +149,46 @@ Below is an example of how to register a web service that uses the **POST** meth
 ````
 http://pz-servicecontroller.cf.piazzageo.io/servicecontroller/registerService  
 {  
-   "name":"The toLower Service",  
-  "description":"Service to convert string to lower case",  
-  "url":"http://pz-servicecontroller.cf.piazzageo.io/jumpstart/string/toLower",  
-  "method":"POST",  
-  "params": ["aString"],  
-  "responseMimeType":"application/json"  
+    "id" : "8",
+    "resourceMetadata" : {  
+           "name":"The toLower Service",  
+          "description":"Service to convert string to lower case",  
+          "url":"http://pz-servicecontroller.cf.piazzageo.io/jumpstart/string/toLower",  
+          "method":"POST"
+    },
+    "inputs" : [ {
+    "name" : "aString",
+    "minOccurs" : 1,
+    "maxOccurs" : 1,
+    "dataType" : {
+      "type" : "urlparameter"
+    },
+    "metadata" : null,
+    "formats" : null
+  } ],
+  "outputs" : [ {
+    "name" : "Lower Case message",
+    "minOccurs" : 1,
+    "maxOccurs" : 1,
+    "dataType" : {
+      "mimeType" : "application/json",
+      "type" : "text",
+      "type" : "text"
+    },
+    "metadata" : {
+      "about" : "ConvertToLowerCase",
+      "href" : null,
+      "role" : null,
+      "title" : "Lower Case Text"
+    },
+    "formats" : [ {
+      "mimeType" : "application/json",
+      "encoding" : null,
+      "schema" : null,
+      "maximumMegabytes" : null,
+      "dataType" : null
+    } ]
+  } ]
 }
 ````
 The response from the ServiceController will be a JSON message providing the ResourceID for the toLower Resource.  
