@@ -352,14 +352,26 @@ To register this service using the ServiceController API, send the following JSO
 
 ````
 http://pz-servicecontroller.cf.piazzageo.io/servicecontroller/registerService  
-{
-  "name":"Coordinate Conversion",  
-  "description":"Read and convert various types of geospatial location formats.",  
-  "url":"http://pzsvc-coordinate-conversion.cf.piazzageo.io/location/convert",  
-  "method":"GET",  
-  "params": [],  
-  "responseMimeType":"application/json"  
-}
+ {   "id" : "8",  
+     "resourceMetadata" : {  
+        "name" : "Coordinate Conversion",    
+        "description" : "Read and convert various types of geospatial location formats",     
+        "url" : "http://pzsvc-coordinate-conversion.cf.piazzageo.io/location/convert",     
+        "method" : "GET"   },  
+        "inputs" : [ {     
+            "name" : "",   
+             "minOccurs" : 1,   
+             "maxOccurs" : 1,    
+             "dataType" : {       "type" : "urlparameter"     },     
+             "metadata" : null,     "formats" : null   } ], 
+        "outputs" : [ {    
+            "name" : "converted coordinates",   
+            "minOccurs" : 1,     
+            "maxOccurs" : 1,     
+            "dataType" : {       "mimeType" : "application/json",       "type" : "text",       "type" : "text"     },  
+            "metadata" : {       "about" : "Convert coordinates",   "href" : null,       "role" : null,       "title" : "coordinated coords"     },
+            "formats" : [ {       "mimeType" : "application/json",       "encoding" : null,       "schema" : null,       "maximumMegabytes" : null,  
+            "dataType" : null     } ]   } ] }    
 ````
 A response should be sent back with the resourceId.
 
