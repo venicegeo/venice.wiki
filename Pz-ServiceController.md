@@ -256,18 +256,7 @@ To register a service that uses the **GET** example, the process is the same but
   "responseMimeType":"application/json"  
 }
 ````
-#### Registering a service with JSON parameter
-To register a service that uses **POST** and takes JSON in the RequestBody use the following ResourceMetadata Message
-````
-{
-  "name":"Convert",
-  "description":"Service to convert string to uppercase",
-  "url":"http://pz-servicecontroller.cf.piazzageo.io/jumpstart/string/convert",
-  "method":"POST",
-  "params": [""],
-  "requestMimeType":"application/json"
-}
-````
+
 
 
 ### Executing a Service
