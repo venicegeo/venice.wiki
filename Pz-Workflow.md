@@ -16,9 +16,9 @@ The user (or some service) first defines an `EventType` which is the "schema" fo
         "id": "17de4",
         "name": "USDataFound",  # short, id-like string
         "mapping": {
-            "itemId":   "string",   # the uuid of the bad data
-            "severity": "integer",  # level of offense, 1..5
-            "problem":  "string"   # nature of the issue, e.g. US bbox, US phone number, etc
+            "ItemId":   "string",   # the uuid of the bad data
+            "Severity": "integer",  # level of offense, 1..5
+            "Problem":  "string"   # nature of the issue, e.g. US bbox, US phone number, etc
         }
     }
 
@@ -33,9 +33,9 @@ The user may generate an `Event` of that `EventType` to indicate some interestin
         "eventtype_id": "17de4",
         "date": "2007-04-05T14:30:00Z",
         "data": {
-            "itemId": "eb872",   # in this case, the id of a data item loaded into Pz
-            "severity": 4,
-            "problem": "us-bbox"
+            "ItemId": "eb872",   # in this case, the id of a data item loaded into Pz
+            "Severity": 4,
+            "Problem": "us-bbox"
         }
     }
 
@@ -54,12 +54,12 @@ The user then defines a `Trigger` which defines what action is to be taken when 
                         "must": [
                             {
                                 "match" : {
-                                    "severity" : 4
+                                    "Severity" : 4
                                 }
                             },
                             {
                                 "match" : {
-                                    "problem" : "us-bbox"
+                                    "Problem" : "us-bbox"
                                 }
                             }
                         ]
