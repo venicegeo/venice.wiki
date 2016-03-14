@@ -55,7 +55,7 @@ The response for this request will be all of the metadata currently held in Piaz
     "metadata": {
       "name": "Testing some Text Input",
       "description": "This is a test.",
-      "classType": "unclassified"
+      "classType": { "classification": "unclassified" }
     }
   }
 }
