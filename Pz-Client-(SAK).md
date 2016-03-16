@@ -24,6 +24,16 @@ Note: The following commands are helpful as well:
 `nginx -s reload` - Updates changes to the conf  
 `nginx -s quit` - Shuts down nginx  
 
+## Running SAK from the cloud
+
+### Requirements
+
+* Web-broswer
+
+### Steps
+
+1. go to web-browser and open up: http://http://pz-sak.cf.piazzageo.io/
+
 ## Design
 
 SAK uses AngularJS and Bootstrap to create a simple UI for accessing REST endpoints exposed through Piazza services. Each Piazza service will be listed in the left tree pane.  When selecting a service any functions associated will be listed on the page that appears, and some services will have more functions than others.
