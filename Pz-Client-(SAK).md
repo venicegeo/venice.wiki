@@ -28,11 +28,12 @@ Note: The following commands are helpful as well:
 
 ### Requirements
 
-* Web-broswer
+* Web-browser (we typically test in Chrome but any modern browser should work)
 
 ### Steps
 
-1. go to web-browser and open up: http://pz-sak.cf.piazzageo.io/
+1. Open your web-browser
+2. Go to: http://pz-sak.cf.piazzageo.io/
 
 ## Design
 
