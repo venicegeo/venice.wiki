@@ -32,7 +32,7 @@ Note: The following commands are helpful as well:
 
 ### Steps
 
-1. go to web-browser and open up: http://http://pz-sak.cf.piazzageo.io/
+1. go to web-browser and open up: http://pz-sak.cf.piazzageo.io/
 
 ## Design
 
