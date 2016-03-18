@@ -1,1 +1,1 @@
-Venicegeo is an open source project focused on building enterprise tools and infrastructure to enable GeoInt capabilities.
+Venicegeo is an open source project focused on building cloud enabled GEOspatial INTelligence(GEOINT) architecture, tools and capabilities.
