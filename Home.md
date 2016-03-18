@@ -4,7 +4,7 @@
 
 ### Our Mission
 ### Community  
-* [[Community|https://github.com/venicegeo/venice/wiki/Community]]  
+* [[Getting Involved|https://github.com/venicegeo/venice/wiki/Community]]  
 
 ####  Projects
 * [[DevOps|https://github.com/venicegeo/venice/blob/master/docs/devops.md]]  
