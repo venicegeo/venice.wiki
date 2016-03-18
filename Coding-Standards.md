@@ -7,6 +7,9 @@ The package naming convention should be:
 
 ## Go
 
+## Unit Testing
+
+
 ## GitHub  
 
 New GitHub Repositories within the **_github.com/venicegeo_** community should be named using following convention:   
@@ -17,4 +20,3 @@ New GitHub Repositories within the **_github.com/venicegeo_** community should b
 ## License Agreement
 
 When contributing to the venicegeo open source community, please include the appropriate [[Licenses|https://github.com/venicegeo/venice/wiki/Licenses]] in github repos and source code.
-Unit Testing
