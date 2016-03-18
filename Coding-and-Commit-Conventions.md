@@ -1,9 +1,11 @@
+For additional information on technology standards followed by the community, please visit:
+
 ##### Topics 
 * [Java](#java)  
 * [Go](#go)         
 * [Unit Testing](#unit-testing)  
 * [GitHub](#github)  
-* [License Agreement](#license-agreement)  
+* [Source Code Headers - License Agreement](#license-agreement)  
 
 ## Java  
 For general Java coding, follow the Google Java Style coding standards: http://google.github.io/styleguide/javaguide.html#s2-source-file-basics   
