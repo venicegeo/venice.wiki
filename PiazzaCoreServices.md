@@ -11,10 +11,6 @@ The Core Services:
 * [[UUID Generator|Pz-UuidGen]]
 * [[Workflow|Pz-Workflow]]
 
-General notes:
-* Piazza APIs SHALL use [RFC 4122](https://www.ietf.org/rfc/rfc4122.txt) for UUIDs.
-* Piazza APIs SHALL use [ISO 8601](https://www.w3.org/TR/NOTE-datetime) for time/date formatting.
-
 Further Documentation:
 * [[Piazza Job Workflow|Job-Workflow]]
 * [[Piazza Core Videos|Videos]]
