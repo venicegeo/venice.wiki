@@ -1,4 +1,4 @@
-For additional information on technology standards followed by the community, please visit:
+For additional information on technology standards followed by the community, please visit the [[Venice Tech Corner | https://github.com/venicegeo/venice/wiki/Tech-Corner]].
 
 ##### Topics 
 * [Java](#java)  
