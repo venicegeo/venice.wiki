@@ -1,4 +1,4 @@
-**Venicegeo** is an open source community focused on building cloud enabled GEOspatial INTelligence(GEOINT) architecture, tools and capabilities.
+**Venice** is an open source community focused on building cloud enabled GEOspatial INTelligence(GEOINT) architecture, tools and capabilities.
 
   
 
