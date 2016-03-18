@@ -28,4 +28,4 @@ New GitHub Repositories within the **_github.com/venicegeo_** community should b
  
 ## License Agreement
 
-When contributing to the venicegeo open source community, please include the appropriate [[Licenses|https://github.com/venicegeo/venice/wiki/Licenses]] in github repos and source code.
+When contributing to the Venice open source community, please include the appropriate [[Licenses|https://github.com/venicegeo/venice/wiki/Licenses]] in github repos and source code.
