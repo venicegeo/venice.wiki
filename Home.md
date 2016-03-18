@@ -4,8 +4,9 @@
 
 ### Our Mission
 ### Community  
-* [[Getting Involved|https://github.com/venicegeo/venice/wiki/Getting-Involved]]  
+* [[Getting Involved|https://github.com/venicegeo/venice/wiki/Getting-Involved]]
 * [[Coding Standards|https://github.com/venicegeo/venice/wiki/Coding-Standards]]
+* [[Licenses|https://github.com/venicegeo/venice/wiki/LIcenses]]
 * [[Tech Corner|https://github.com/venicegeo/venice/wiki/Tech-Corner]]
 
 ####  Projects
