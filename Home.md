@@ -6,9 +6,10 @@
 ### Community  
 * [[Getting Involved|https://github.com/venicegeo/venice/wiki/Getting-Involved]]  
 * [[Coding Standards|https://github.com/venicegeo/venice/wiki/Coding-Standards]]
+* [[Tech Corner|https://github.com/venicegeo/venice/wiki/Tech-Corner]]
 
 ####  Projects
 * [[DevOps|https://github.com/venicegeo/venice/blob/master/docs/devops.md]]  
 * [[Piazza Core Services|PiazzaCoreServices]]  
 * [[Time Lapse Viewer (TLV)|Time-Lapse-Viewer]]  
-* Our favorite [[HTTP Status Codes|HTTP-Status-Codes]]  
+
