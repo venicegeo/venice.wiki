@@ -10,9 +10,11 @@ The purpose of this wiki page is to document how a Spring Boot application can b
 
 Previously `manifest.yml` stored the information on the CF deployment with a single domain; however we now have two. The recommended approach here is to create two manifest files. `manifest.local.yml` and `manifest.jenkins.yml`. These two manifests will be identical except for the `domain` property. `manifest.local.yml` should deploy to the `test.geointservices.io` domain and `manifest.jenkins.yml` should deploy to the `stage.geointservices.io` domain.
 
+Jenkins will call the appropriate domain when building. 
+
 ### VCAP Services
 
-See [VCAP Services](https://github.com/venicegeo/venice/blob/master/docs/devops.md#services) for details. This boilds down to adding lines in your `manifest.*.yml` to point to the services you wish to reference. Referencing services is required to later pull in the Spring `vcap.services.*` configuration variables.
+See [VCAP Services](https://github.com/venicegeo/venice/blob/master/docs/devops.md#services) for details. This boils down to adding lines in your `manifest.*.yml` to point to the services you wish to reference. Referencing services is required to later pull in the Spring `vcap.services.*` configuration variables.
 
 ## Maven
 
