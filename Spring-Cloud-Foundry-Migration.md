@@ -37,6 +37,16 @@ Update the `pz-jobcommon` dependency.
 </dependency>
 ```
 
+Credentials for the Nexus repository must be established in your `%M2_HOME%/conf/settings.xml` file. Add a new `<server>` entry.
+
+```
+<server>
+  <id>nexus</id>
+  <username>YOUR_USERNAME</username>
+  <password>YOUR_PASSWORD</password>
+</server>
+```
+
 ## Spring Configuration Changes
 
 ### VCAP Services
