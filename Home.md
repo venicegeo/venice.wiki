@@ -1,4 +1,5 @@
-Welcome to the Venice wiki!
+**Venicegeo** is an open source community focused on building cloud enabled GEOspatial INTelligence(GEOINT) architecture, tools and capabilities.
+
 * [[Community|https://github.com/venicegeo/venice/wiki/Community]]  
 
 ###  Projects
