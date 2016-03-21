@@ -4,6 +4,8 @@ Internal component designed to handle the relaying of messages between the Gatew
 
 ## Vagrant
 
+*Note*: Vagrant setup will fail because the Nexus credentials are not injected. If you want Vagrant to work, you will have to update the Maven settings on the Vagrant box to include the Nexus repository with your credentials. In the mean time, please run this component locally. 
+
 Run ``vagrant up`` to start the Dispatcher service. This machine's functionality depends on the [Gateway](https://github.com/venicegeo/pz-gateway) and [Job Manager](https://github.com/venicegeo/pz-jobmanager) components also being running their own Vagrant machines. For Kafka messaging, the [Kafka Devbox](https://github.com/venicegeo/kafka-devbox) is also required to be running. 
 
 ## Running Locally
