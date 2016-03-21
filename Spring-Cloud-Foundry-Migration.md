@@ -89,6 +89,12 @@ In order to support local development, in cases where the `VCAP_SERVICES` is not
 @Value("${vcap.services.pz-blobstore.credentials.bucket:DEFAULT_VALUE}")
 ```
 
+Alternatively, in a local development environment where the developer will have a `VCAP_SERVICES` environment variable, it is also fine to insert the `vcap.services.*` into the local `application.properties` file. These values will be overridden in the Cloud Foundry deployment - so it is an acceptable place for debug values.
+
+```
+vcap.services.pz-blobstore.credentials.bucket=TEST_VALUE
+```
+
 ## Directory Cleanup
 
 The `scripts/` directory can be safely removed, once fully migrated to the new PCF. The new `ci/` directory will contain all relevant information. 
