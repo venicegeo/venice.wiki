@@ -14,7 +14,7 @@ To run the Gateway service locally (without Vagrant), perhaps through Eclipse or
 
 ## S3 Credentials
 
-The Access component deploys files uploaded to S3 by the Gateway. As such, the `pz-access` component is also dependent on the `s3.key.access` and `s3.key.private` ENV variables. For more information, see [Gateway S3 Credentials](https://github.com/venicegeo/venice/wiki/Pz-Gateway#s3-credentials) information.
+The Access component deploys files uploaded to S3 by the Gateway. As such, the `pz-access` component is also dependent on the `vcap.services.pz-blobstore.credentials.access` and `vcap.services.pz-blobstore.credentials.private` ENV variables. For more information, see [Gateway S3 Credentials](https://github.com/venicegeo/venice/wiki/Pz-Gateway#s3-credentials) information.
 
 ## Interface
 
