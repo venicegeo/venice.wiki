@@ -16,7 +16,7 @@ To run the Gateway service locally (without Vagrant), perhaps through Eclipse or
 
 ## S3 Credentials
 
-The Gateway is responsible for pushing uploaded files (such as for Ingest jobs) to the Piazza S3 instance. As such, the Gateway containers will require environment variables to be established for passing in the values for the S3 Access key and the S3 Private Access key to be used. These values are referenced in the ENV variables `s3.key.access` and `s3.key.private`. If you are a developer and you do not have these files on your host, you will not be able to Ingest files into the Gateway.
+The Gateway is responsible for pushing uploaded files (such as for Ingest jobs) to the Piazza S3 instance. As such, the Gateway containers will require environment variables to be established for passing in the values for the S3 Access key and the S3 Private Access key to be used. These values are referenced in the ENV variables `vcap.services.pz-blobstore.credentials.access` and `vcap.services.pz-blobstore.credentials.private`. If you are a developer and you do not have these values on your host, you will not be able to Ingest files into the Gateway.
 
 ## Interface
 
