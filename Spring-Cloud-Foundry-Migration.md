@@ -98,3 +98,7 @@ vcap.services.pz-blobstore.credentials.bucket=TEST_VALUE
 ## Directory Cleanup
 
 The `scripts/` directory can be safely removed, once fully migrated to the new PCF. The new `ci/` directory will contain all relevant information. 
+
+### Maven Build
+
+*Important*: If using `mvn clean package` in your `ci/archive.sh` file, then this command must be changed to `mvn clean package -U`, or else old `pz-jobcommon` artifacts may be pulled upon build. 
