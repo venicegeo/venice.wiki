@@ -7,10 +7,10 @@ Run the following commands to retrieve the project and start the tomcat server h
     git clone git@github.com:venicegeo/pz-security.git
     mvn clean install -U spring-boot:run
 
-The roles are stored in a file: src/main/resources/roles.txt. To prevent this file from being overwritten with the default values every time the pz-security application runs, do the following:
+The roles are stored in a file: `src/main/resources/roles.txt`. To prevent this file from being overwritten with the default values every time the pz-security application runs, do the following:
 
-1. Copy the file to a readable and writable location on the filesystem, e.g., /data/roles.txt
-2. Update the pz.security.fileurl property in the src/main/resources/application.properties file with this new location.
+1. Copy the file to a readable and writable location on the filesystem, e.g., `/data/roles.txt`
+2. Update the `pz.security.fileurl` property in the `src/main/resources/application.properties` file with this new location.
 
 ## Endpoints
 
