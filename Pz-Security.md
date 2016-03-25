@@ -86,6 +86,25 @@ Adds a list of one or more usernames to the system
 
     POST /users
 
+Example payload:
+
+    [
+      "larrycable",
+      "davidcopperfield",
+      "jimbobarnes"
+    ]
+
+Example output:
+
+    {
+      "Successes": [
+        "User 'larrycable' inserted with no roles.",
+        "User 'davidcopperfield' inserted with no roles.",
+        "User 'jimbobarnes' inserted with no roles."
+      ],
+      "Failures": []
+    }
+
 ### Updating Data:
 
 Replaces a users list of assigned roles with the roles provided, erasing any previously assigned roles:
