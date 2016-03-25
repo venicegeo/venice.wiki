@@ -17,6 +17,13 @@ Returns the usernames of all users defined:
 
     GET /users
 
+Example Output:
+
+    {
+      "johnsmith": "abort,access,admin-stats,delete-service,execute-service,get,get-resource,ingest,list-service,read-service,register-service,search-service,update-service",
+      "jimdugan": "abort,access,admin-stats,delete-service,execute-service,get,get-resource,ingest,list-service,read-service,register-service,search-service,update-service",
+      "samwinston": "abort,access,admin-stats,delete-service,execute-service,get,get-resource,ingest,list-service,read-service,register-service,search-service,update-service"
+    }
 Returns the roles for the username provided in the URL parameter:
 
     GET /users/<username>/roles
