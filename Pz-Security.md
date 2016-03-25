@@ -65,6 +65,23 @@ Adds a list of one or more usernames and their respective roles
 
     POST /users/roles
 
+Example payload:
+
+    {
+      "russellorf": "abort,access,admin-stats,delete-service,execute-service,get,get-resource,ingest,list-service,read-service,register-service,search-service,update-service",
+      "davidthomas": "abort,access,admin-stats,delete-service,execute-service,get,get-resource,ingest,list-service,read-service,register-service,search-service,update-service"
+    }
+
+Example output:
+
+    {
+      "Successes": [
+        "User 'russellorf' inserted with roles: abort,access,admin-stats,delete-service,execute-service,get,get-resource,ingest,list-service,read-service,register-service,search-service,update-service",
+        "User 'davidthomas' inserted with roles: abort,access,admin-stats,delete-service,execute-service,get,get-resource,ingest,list-service,read-service,register-service,search-service,update-service"
+      ],
+      "Failures": []
+    }
+
 Adds a list of one or more usernames to the system
 
     POST /users
