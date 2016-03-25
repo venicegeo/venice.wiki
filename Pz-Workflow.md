@@ -158,7 +158,7 @@ Sends an Event to the workflow service, with eventtypename taken from the `name`
 The POST body is a JSON object:
 
     {
-        "type": STRING (id of eventtype),
+        "eventtype_id": STRING (id of eventtype),
         "date": STRING (ISO timestamp),
         "data": {
             "PARAMETERNAME": VALUE,
@@ -170,15 +170,19 @@ The return will be a 201 with the payload `{"id": STRING}`.
 
 Requests all the Events. Returns an array of `Event` objects of the form used in POST above.
 
-### `GET /v1/events/:eventname
+### `GET /v1/events`
+
+Requests all the events (of all event typse). Returns 200 with an array of `Event` objects.
+
+### `GET /v1/events/:eventtype`
 
 Requests all the events of event type `:eventtype`. Returns 200 with an array of `Event` objects.
 
-### `GET /v1/events/:eventname/:id`
+### `GET /v1/events/:eventtype/:id`
 
 Requests a specific Event with id of `:id` and event type `:eventtype`. Returns 200 with the `Event` object.
 
-### `DELETE /v1/events/:eventname/:id`
+### `DELETE /v1/events/:eventtype/:id`
 
 Delete a specific Event and returns 200 with no payload.
 
@@ -228,13 +232,13 @@ The POST body is a JSON object:
     {
         "title": short string,
         "condition": {
-            "type": event type id string,
+            "eventtype_id": event type id string,
             "query": {
                 # Elasticsearch JSON query expression
             }
         },
         "job": {
-            "task": the thing-to-do string
+            "task": the thing-to-do string (soon to be a JSON Job object)
         }
     }
 
