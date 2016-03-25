@@ -1,4 +1,4 @@
-**Venice** is an open source community focused on building cloud-based frameworks, tools, applications, and other initiatives in support of Geospatial Intelligence(GEOINT) needs.
+**Venice** is an open source community focused on building cloud-based frameworks, tools, applications, and other initiatives in support of Geospatial Intelligence (GEOINT) needs.
 
 ### Community  
 * [[Getting Involved|https://github.com/venicegeo/venice/wiki/Getting-Involved]]
