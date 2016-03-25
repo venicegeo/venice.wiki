@@ -13,8 +13,8 @@ The REST service has the following endpoints:
 
 ### Retrieving Data:
 
-* Returns the usernames of all users defined:
-    
+Returns the usernames of all users defined:
+
     GET /users
 
 Example output:
@@ -25,8 +25,8 @@ Example output:
       "samwinston"
     ]
 
-* Returns the roles for the username provided in the URL parameter:
-    
+Returns the roles for the username provided in the URL parameter:
+
     GET /users/<username>/roles
 
 Example output:
@@ -47,8 +47,8 @@ Example output:
       "update-service"
     ]
 
-* Returns the usernames of all users defined, along with the roles for that user:
-    
+Returns the usernames of all users defined, along with the roles for that user:
+
     GET /users/roles
 
 Example output:
@@ -61,7 +61,7 @@ Example output:
 
 ### Adding Data:
 
-* Adds a list of one or more usernames and their respective roles
+Adds a list of one or more usernames and their respective roles
     
     POST /users/roles
 
@@ -82,23 +82,23 @@ Example output:
       "Failures": []
     }
 
-* Adds a list of one or more usernames to the system
-    
+Adds a list of one or more usernames to the system
+
     POST /users
 
 ### Updating Data:
 
-* Replaces a users list of assigned roles with the roles provided, erasing any previously assigned roles:
-    
+Replaces a users list of assigned roles with the roles provided, erasing any previously assigned roles:
+
     PUT /users/{userid}/roles
 
 ### Deleting Data:
 
-* Deletes a single role from a users list of assigned roles:
-    
+Deletes a single role from a users list of assigned roles:
+
     DELETE /users/{userid}/roles/{role}
 
-* Deletes a user, and all assigned roles:
-    
+Deletes a user, and all assigned roles:
+
     DELETE /users/{userid}
 
