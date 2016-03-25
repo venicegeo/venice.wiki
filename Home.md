@@ -1,6 +1,4 @@
-**Venice** is an open source community focused on building cloud enabled GEOspatial INTelligence(GEOINT) architecture, tools and capabilities.
-
-  
+**Venice** is an open source community focused on building cloud-based frameworks, tools, applications, and other initiatives in support of Geospatial Intelligence(GEOINT) needs.
 
 ### Our Mission
 ### Community  
@@ -13,4 +11,4 @@
 * [[DevOps|https://github.com/venicegeo/venice/blob/master/docs/devops.md]]  
 * [[Piazza Core Services|PiazzaCoreServices]]  
 * [[Time Lapse Viewer (TLV)|Time-Lapse-Viewer]]  
-
+* _(and many more forthcoming!)_
