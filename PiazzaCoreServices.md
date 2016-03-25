@@ -7,6 +7,7 @@ The Core Services:
 * [[Java Common|Pz-Java-Common]]
 * [[Job Manager|Pz-JobManager]]
 * [[Logger|Pz-Logger]]
+* [[Security|Pz-Security]]
 * [[ServiceController|Pz-ServiceController]]
 * [[UUID Generator|Pz-UuidGen]]
 * [[Workflow|Pz-Workflow]]
