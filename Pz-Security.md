@@ -111,13 +111,34 @@ Replaces a users list of assigned roles with the roles provided, erasing any pre
 
     PUT /users/{userid}/roles
 
+Example payload:
+
+    ["get","ingest"]
+
+Example output:
+
+    {
+      "Status": "User 'larrycable' updated with roles: [get, ingest]"
+    }
+
 ### Deleting Data:
 
 Deletes a single role from a users list of assigned roles:
 
     DELETE /users/{userid}/roles/{role}
 
+Example output:
+
+    {
+      "Status": "Role 'ingest' deleted for user 'larrycable'"
+    }
+
 Deletes a user, and all assigned roles:
 
     DELETE /users/{userid}
 
+Example output:
+
+    {
+      "Status": "User 'larrycable' deleted."
+    }
