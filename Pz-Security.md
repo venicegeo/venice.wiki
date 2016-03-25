@@ -1,6 +1,6 @@
 The Piazza Core Pz-Security project is an internal component that provides a REST endpoint for managing User and Role data. 
 
-## Running Locally:
+## Running Locally
 
 Run the following commands to retrieve the project and start the tomcat server hosting the web service:
 
@@ -25,6 +25,29 @@ Returns the usernames of all users defined, along with the roles for that user:
 
     GET /users/roles
 
+### Adding Data:
 
+Adds a list of one or more usernames and their respective roles
 
-    
+    POST /users/roles
+
+Adds a list of one or more usernames to the system
+
+    POST /users
+
+### Updating Data:
+
+Replaces a users list of assigned roles with the roles provided, erasing any previously assigned roles:
+
+    PUT /users/{userid}/roles
+
+### Deleting Data:
+
+Deletes a single role from a users list of assigned roles:
+
+    DELETE /users/{userid}/roles/{role}
+
+Deletes a user, and all assigned roles:
+
+    DELETE /users/{userid}
+
