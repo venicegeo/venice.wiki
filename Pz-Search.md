@@ -3,7 +3,7 @@
 [How to Use](#how-to-use)         
 [Debugging](#debugging)  
 [Getting Started With the REST API](#getting-started-with-the-rest-api)   
-[Search through the Piazza Workflow]  
+[Search through the Piazza Workflow](#dummy)  
 [Exercising with Postman collections](#postman-collections)  
 
 <a name="headers"/>
