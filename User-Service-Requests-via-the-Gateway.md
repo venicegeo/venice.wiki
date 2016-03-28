@@ -19,23 +19,62 @@ The following examples for registering and executing a service use the  [pzsvc-c
 #### Registering a Service
 To register a service, metadata about the user service needs to be sent.  User service metadata is represented as JSON and maps to the ResourceMetadata object once the user service request is submitted.  For details on the metadata associated with User Services, see [ResourceMetadata object](https://github.com/venicegeo/pz-jobcommon/blob/master/src/main/java/model/job/metadata/ResourceMetadata.java) for details.  Below is an example of the minimum data parameters that should be specified when registering a service.
 
-````
-{     
-    "apiKey": "my-api-key-38n987",     
-    "jobType": {         
-                    "type": "register-service",        
-                    "data" :    {          
-                                    "name":"Coordinate Conversion",   
-                                    "description":"Read and convert various types of geospatial location formats.",     
-                                    "url":"http://pzsvc-coordinate-conversion.cf.piazzageo.io/location/convert",     
-                                    "method":"GET",     
-                                    "params": [],     
-                                    "responseMimeType":"application/json" 
-                                }     
-                }  
-} 
-
-````
+```
+{
+	"apiKey": "my-api-key-38n987",
+	"jobType": {
+		"type": "register-service",
+		"data": {
+			"id": "8",
+			"name": "pz-svcs-prevgen",
+			"inputs": [{
+				"name": "BODY",
+				"minOccurs": 1,
+				"maxOccurs": 1,
+				"dataType": {
+					"type": "body"
+				},
+				"metadata": null,
+				"formats": [{
+					"mimeType": "application/json",
+					"encoding": null,
+					"schema": null,
+					"maximumMegabytes": null,
+					"dataType": null
+				}]
+			}],
+			"outputs": [{
+				"name": "RasterDataType",
+				"minOccurs": 1,
+				"maxOccurs": 1,
+				"dataType": {
+					"mimeType": "application/json",
+					"type": "raster"
+				},
+				"metadata": {
+					"about": "RasterDataType",
+					"href": null,
+					"role": null,
+					"title": "location information of raster info"
+				},
+				"formats": [{
+					"mimeType": "application/json",
+					"encoding": null,
+					"schema": null,
+					"maximumMegabytes": null,
+					"dataType": null
+				}]
+			}],
+			"resourceMetadata": {
+				"name": "pz-svcs-prevgen",
+				"description": "Service that takes payload containing S3 location and bounding box for some raster file, downloads, crops and uploads the crop back up to s3.",
+				"url": "https://pz-svcs-prevgen.stage.geointservices.io/crop",
+				"method": "POST"
+			}
+		}
+	}
+}
+```
 
 The response provided back from the gateway is the jobId.  This jobId is used to track the status of the job.  Below is an example of what is returned.
 ````
