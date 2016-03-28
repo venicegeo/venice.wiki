@@ -8,7 +8,7 @@
 
 <a name="headers"/>
 # Overview
-The Piazza Core Search infrastructure includes two services with REST APIs: pz-search-metadata-ingest available at https://github.com/venicegeo/pz-search-metadata-ingest, and pz-search-query, available at https://github.com/venicegeo/pz-search-query.  The first is a service to accept a JSON structure for metadata ingest to the Piazza Elasticsearch cluster.  The second service accepts queries to Piazza Elasticsearch instance for content discovery endpoints, accepting an HTTP POST of Elasticsearch query language (DSL).
+The Piazza Core Search infrastructure includes two services with REST APIs: **pz-search-metadata-ingest** available at https://github.com/venicegeo/pz-search-metadata-ingest, and **pz-search-query**, available at https://github.com/venicegeo/pz-search-query.  The first is a service to accept a JSON structure for metadata ingest to the Piazza Elasticsearch cluster.  The second service accepts queries to Piazza Elasticsearch instance for content discovery endpoints, accepting an HTTP POST of Elasticsearch query language (DSL).
 
 # How to Use
 REST endpoints are exposed for explicit use:
@@ -112,11 +112,44 @@ key: body; value:
 Subsequently and symmetrically, as examples:
 ```
 // Gateway test data for search
-{ "apiKey": "my-api-key-38n987", "jobType": { "type": "search-metadata-ingest", "data": { "dataId": "Alfred E. Newman" } } } 
+{
+	"apiKey" : "my-api-key-38n987",
+	"jobType" : {
+		"type" : "search-metadata-ingest",
+		"data" : {
+			"dataId" : "Alfred E. Newman"
+		}
+	}
+}
 or
-{     "apiKey": "my-api-key-38n987",     "jobType": {         "type": "search-query",         "data": { "query" : { "match" : { "_all" : "kitten" } } }     } }
+{
+	"apiKey" : "my-api-key-38n987",
+	"jobType" : {
+		"type" : "search-query",
+		"data" : {
+			"query" : {
+				"match" : {
+					"_all" : "kitten"
+				}
+			}
+		}
+	}
+}
 or
-{     "apiKey": "my-api-key-38n987",     "jobType": {         "type": "search-query",         "data": {      "query" : {         "fuzzy_like_this" : {           "like_text" : "kiten"         }      }   }    } }
+{
+	"apiKey" : "my-api-key-38n987",
+	"jobType" : {
+		"type" : "search-query",
+		"data" : {
+			"query" : {
+				"fuzzy_like_this" : {
+					"like_text" : "kiten"
+				}
+			}
+		}
+	}
+}
+
 ```
 
 ## Exercising with Postman collections
