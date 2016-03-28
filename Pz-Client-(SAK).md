@@ -24,6 +24,9 @@ Note: The following commands are helpful as well:
 `nginx -s reload` - Updates changes to the conf  
 `nginx -s quit` - Shuts down nginx  
 
+Troubleshooting:  
+If you're having trouble with your proxies, it may be because your network is preventing 8.8.8.8 from resolving as the default DNS.  You can just replace that with the DNS that your machine uses.  You can find your DNS by running `ipconfig /all` in Windows
+
 ## Running SAK from the cloud
 
 ### Requirements
