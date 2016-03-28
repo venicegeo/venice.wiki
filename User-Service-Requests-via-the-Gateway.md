@@ -115,20 +115,28 @@ Once a user service is registered, it can be executed by sending in runtime valu
 resourceID : The Id of the user service
 dataInputs : A list of parameters
 dataInput  : Used if there is a single parameter.  In this example, the input is sent as a JSON payload via POST (see how the service was registered).
-````
-{     
-    "apiKey": "my-api-key-38n987",     
-    "jobType": {         
-                    "type": "execute-service",         
-                    "data" : {         
-                                  "resourceId":"436acee3-7c73-4735-a4ad-45e59a5ff4cc",    
-                                  "dataInput":"123456N 1234556W",     
-                                  "dataInputs": {}
-                             }  
-               } 
+```
+{
+	"apiKey": "my-api-key-38n987",
+	"jobType": {
+		"type": "execute-service",
+		"data": {
+			"serviceId": "60b233a1-0458-454e-b4a7-ec34c45e69d7",
+			"dataInputs": {
+				"test": {
+					"content": "{\n    \"source\": {\n        \"domain\": \"s3.amazonaws.com\",\n        \"bucketName\": \"external-public-access-test\",\n        \"fileName\": \"NASA-GDEM-10km-colorized.tif\"\n    },\n    \"function\": \"crop\",\n    \"bounds\": {\n        \"minx\": -140.00,\n        \"miny\": 10.00,\n        \"maxx\": -60.00,\n        \"maxy\": 70.00\n    }\n}",
+					"type": "body",
+					"mimeType": "application/json"
+				}
+			},
+			"dataOutput": {
+				"mimeType": "image/tiff",
+				"type": "raster"
+			}
+		}
+	}
 }
-
-````
+```
 
 When the job is executed, your response will be the job id which is used to monitor the progress of the User Service.
 ````
