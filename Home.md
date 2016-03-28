@@ -10,4 +10,5 @@
 * [[DevOps|https://github.com/venicegeo/venice/blob/master/docs/devops.md]]  
 * [[Piazza Core Services|PiazzaCoreServices]]  
 * [[Time Lapse Viewer (TLV)|Time-Lapse-Viewer]]  
+* [[Sample External Services]]  
 * _(and many more forthcoming!)_
