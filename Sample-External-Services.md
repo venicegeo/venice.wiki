@@ -1,4 +1,4 @@
-Purpose of [pzsvc-preview-generator](https://github.com/venicegeo/pzsvc-preview-generator) is to showcase piazza's core capabilites. This app exposes rest endpoint, takes a post request containing payload of required metadata. Points to the s3 location, downloads, crops the raster file, and uploads the cropped raster back up to s3 bucket.
+Purpose of [pzsvc-preview-generator](https://github.com/venicegeo/pzsvc-preview-generator) is to showcase piazza's core capabilites. This app exposes rest endpoint, takes a post request containing payload of required metadata. Points to the s3 location, downloads, crops the raster file, and uploads the cropped raster back up to s3 bucket, returns a DataResource.
 
 # Usage:
 
