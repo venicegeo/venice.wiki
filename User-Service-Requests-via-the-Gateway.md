@@ -124,7 +124,19 @@ dataInput  : Used if there is a single parameter.  In this example, the input is
 			"serviceId": "60b233a1-0458-454e-b4a7-ec34c45e69d7",
 			"dataInputs": {
 				"test": {
-					"content": "{\n    \"source\": {\n        \"domain\": \"s3.amazonaws.com\",\n        \"bucketName\": \"external-public-access-test\",\n        \"fileName\": \"NASA-GDEM-10km-colorized.tif\"\n    },\n    \"function\": \"crop\",\n    \"bounds\": {\n        \"minx\": -140.00,\n        \"miny\": 10.00,\n        \"maxx\": -60.00,\n        \"maxy\": 70.00\n    }\n}",
+					"content": "{\n    \"source\": {\n        
+					\"domain\": \"s3.amazonaws.com\",\n        
+					\"bucketName\": \"pz-svcs-prevgen\",\n        
+					\"fileName\": \"NASA-GDEM-10km-colorized.tif\"\n    
+					},\n    
+					\"function\": \"crop\",\n    
+					\"bounds\": {\n        
+						\"minx\": -140.00,\n        
+						\"miny\": 10.00,\n        
+						\"maxx\": -60.00,\n        
+						\"maxy\": 70.00\n    
+						}\n
+					}",
 					"type": "body",
 					"mimeType": "application/json"
 				}
