@@ -15,18 +15,16 @@ REST endpoints are exposed for explicit use:
 https://pz-search-metadata-ingest.stage.geointservices.io/
 https://pz-search-query.stage.geointservices.io/
 
-
 ### Debugging
 Rudimentary logging provided through the Piazza Logger service, both diagnostic **INFO** level displaying informational messages that highlight the execution of the application logic, and **ERROR** in the event of a raised exception.  s.
 
 ## Getting Started With the REST API
-The ServiceController comes with some sample services to help with getting started with using the ServiceController API.  
 
-
-To become familiar with the Search services, use data transfer tools such as **cURL** or UI data transfer tools such as **Postman** ( https://www.getpostman.com/) to interact with the Search service REST APIs.
+To become familiar with the Search services, use data transfer tools such as **cURL** or UI data transfer tools such as **Postman** ( https://www.getpostman.com/) to interact with explicit Search service REST APIs.
 
 The Search services standardize on Java object definitions defined the pz-jobcommon github repo (https://github.com/venicegeo/pz-jobcommon/tree/master/src/main/java/model/data/DataResource) as definitions of the JSON used in the ServiceController REST API.
 
+```
 Mapping the DataResource as schema basis for ingest REST endpoint, for example:
 POST to https://pz-search-metadata-ingest.stage.geointservices.io/ this raw JSON document:
 "data":{
@@ -68,8 +66,9 @@ POST to https://pz-search-metadata-ingest.stage.geointservices.io/ this raw JSON
         "maxX": 0.334
     }
 }
-
+```
 Subsequently, this simple DSL query will return the stored record:
+```
   {
       "query" : {
          "match" : {
@@ -77,7 +76,7 @@ Subsequently, this simple DSL query will return the stored record:
           }
        }
   }
-
+```
 ### Search through the Piazza Workflow
 The Ingest of metadata will be coincidental with a Piazza data Ingest job.  Though not the norm, an explicit search-metadata-ingest-job is available through the Gateway:
 https://pz-gateway.stage.geointservices.io/job:
