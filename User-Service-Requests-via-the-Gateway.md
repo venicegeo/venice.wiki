@@ -14,7 +14,7 @@ User Service requests can be submitted to Piazza via the [Pz Gateway](https://gi
 All User Service requests are submitted using **POST /job**
 The payload for this job is sent in the **form-data** body of the HTTP Request with a content type **Content-Type: multipart/form-data**.
 
-The following examples for registering and executing a service use the  [pzsvc-coordinate-conversion](https://github.com/venicegeo/pzsvc-coordinate-conversion) as an example.
+The following examples for registering and executing a service use the [ pzsvc-preview-generator](https://github.com/venicegeo/pzsvc-preview-generator) as an example.
 
 #### Registering a Service
 To register a service, metadata about the user service needs to be sent.  User service metadata is represented as JSON and maps to the ResourceMetadata object once the user service request is submitted.  For details on the metadata associated with User Services, see [ResourceMetadata object](https://github.com/venicegeo/pz-jobcommon/blob/master/src/main/java/model/job/metadata/ResourceMetadata.java) for details.  Below is an example of the minimum data parameters that should be specified when registering a service.
