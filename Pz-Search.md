@@ -3,7 +3,7 @@
 [How to Use](#how-to-use)         
 [Debugging](#debugging)  
 [Getting Started With the REST API](#getting-started-with-the-rest-api)   
-[Search through the Piazza Workflow](#dummy)  
+[Search through the Piazza Workflow](#Search through the Piazza Workflow)  
 [Exercising with Postman collections](#postman-collections)  
 
 <a name="headers"/>
@@ -24,9 +24,9 @@ To become familiar with the Search services, use data transfer tools such as **c
 
 The Search services standardize on Java object definitions defined the pz-jobcommon github repo (https://github.com/venicegeo/pz-jobcommon/tree/master/src/main/java/model/data/DataResource) as definitions of the JSON used in the ServiceController REST API.
 
-```
 Mapping the DataResource as schema basis for ingest REST endpoint, for example:
 POST to https://pz-search-metadata-ingest.stage.geointservices.io/ this raw JSON document:
+```
 "data":{
     "dataId": "Alfred E. Newman",
     "dataType": {
@@ -77,11 +77,11 @@ Subsequently, this simple DSL query will return the stored record:
        }
   }
 ```
-### Search through the Piazza Workflow
+## Search through the Piazza Workflow
 The Ingest of metadata will be coincidental with a Piazza data Ingest job.  Though not the norm, an explicit search-metadata-ingest-job is available through the Gateway:
 https://pz-gateway.stage.geointservices.io/job:
 key: body; value:
-
+```
 {     "apiKey": "my-api-key-38n987",     "jobType": {         "type": "search-metadata-ingest",         "data":{
   "dataId": "dc1787d7-7a5e-4d51-a86c-a171ee103723",
   "dataType": {
@@ -108,16 +108,18 @@ key: body; value:
     }
   }
 } } }
-
+```
 Subsequently and symmetrically, as examples:
+```
 // Gateway test data for search
 { "apiKey": "my-api-key-38n987", "jobType": { "type": "search-metadata-ingest", "data": { "dataId": "Alfred E. Newman" } } } 
 or
 {     "apiKey": "my-api-key-38n987",     "jobType": {         "type": "search-query",         "data": { "query" : { "match" : { "_all" : "kitten" } } }     } }
 or
 {     "apiKey": "my-api-key-38n987",     "jobType": {         "type": "search-query",         "data": {      "query" : {         "fuzzy_like_this" : {           "like_text" : "kiten"         }      }   }    } }
+```
 
-Postman Collections
+## Exercising with Postman collections
 
 metadata ingest:
 https://github.com/venicegeo/pz-search-metadata-ingest/blob/master/scripts/SearchMetadataIngest.json.postman_collection
