@@ -25,7 +25,7 @@ To become familiar with the Search services, use data transfer tools such as **c
 The Search services standardize on Java object definitions defined the pz-jobcommon github repo (https://github.com/venicegeo/pz-jobcommon/tree/master/src/main/java/model/data/DataResource) as definitions of the JSON used in the ServiceController REST API.
 
 Mapping the DataResource as schema basis for ingest REST endpoint, for example:
-POST to https://pz-search-metadata-ingest.stage.geointservices.io/ this raw JSON document:
+POST to https://pz-search-metadata-ingest.stage.geointservices.io/api/v1/data this raw JSON document:
 ```
 "data":{
     "dataId": "Alfred E. Newman",
