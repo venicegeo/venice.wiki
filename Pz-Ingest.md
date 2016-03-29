@@ -51,6 +51,15 @@ The following diagram describes the process for Ingesting Data:
 
 ![Ingest Sequence Diagram](https://raw.githubusercontent.com/venicegeo/venice/master/docs/img/uml-ingest.png)
 
+## Supported Data Types
+
+| Data Type           | Ingest and Hosted                 | Ingest and Not Hosted                         |
+|---------------------|-----------------------------------|-----------------------------------------------|
+| Text                | Yes, stored in MongoDB, or file   | Not Applicable                                |
+| Shapefile           | Yes, stored in PostGIS + raw file | Possibly, if we have credentials passed to us |
+| GeoTIFF             | Yes, stored in S3                 | Possible, if we have credentials passed to us |
+| Web Feature Service | Yes, stored in PostGIS            | Yes, referenced via external URL              |
+
 ## Example Ingest Requests
 
 ### Text Ingest
