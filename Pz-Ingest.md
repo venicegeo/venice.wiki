@@ -53,6 +53,32 @@ The following diagram describes the process for Ingesting Data:
 
 ## Example Ingest Requests
 
+### Text Ingest
+
+Great for testing! This will upload some Text into Piazza and will be stored within the Resource database. The JSON Payload for this request takes on this form:
+
+```
+{
+	"apiKey": "my-api-key-38n987",
+	"jobType": {
+		"type": "ingest",
+		"host": true,
+		"data" : {
+			"dataType": {
+				"type": "text",
+				"mimeType": "application/text",
+				"content": "This text itself is the raw data to be ingested. In reality, it could be some GML, or GeoJSON, or whatever."
+			},
+			"metadata": {
+				"name": "Testing some Text Input",
+				"description": "This is a test.",
+				"classType": { "classification": "unclassified" }
+			}
+		}
+	}
+}
+```
+
 ### Shapefile Ingest
 
 The POST body, sent to the Gateway, for file uploads must be multipart. It will contain the `body` field which will contain the following payload:
@@ -124,32 +150,6 @@ Web Feature Services can be ingested and hosted within Piazza. If `host` is set 
 			},
 			"metadata": {
 				"name": "My Test WFS",
-				"description": "This is a test.",
-				"classType": { "classification": "unclassified" }
-			}
-		}
-	}
-}
-```
-
-### Text Ingest
-
-Great for testing! This will upload some Text into Piazza and will be stored within the Resource database. The JSON Payload for this request takes on this form:
-
-```
-{
-	"apiKey": "my-api-key-38n987",
-	"jobType": {
-		"type": "ingest",
-		"host": true,
-		"data" : {
-			"dataType": {
-				"type": "text",
-				"mimeType": "application/text",
-				"content": "This text itself is the raw data to be ingested. In reality, it could be some GML, or GeoJSON, or whatever."
-			},
-			"metadata": {
-				"name": "Testing some Text Input",
 				"description": "This is a test.",
 				"classType": { "classification": "unclassified" }
 			}
