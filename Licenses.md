@@ -8,3 +8,7 @@ We welcome your open source contributions, but like many open source projects we
 At the root of every [[ venicegeo| https://github.com/venicegeo]] repo, please include this file: https://github.com/venicegeo/venice/blob/master/legal/LICENSE.txt
 
 In the header of every piece of source code in an open source repo, include this snippet:  https://github.com/venicegeo/venice/blob/master/legal/LICENSE-HEADER.txt
+
+For documentation, videos, slide decks, etc, you must add this line:
+
+    “Sprint 3 Demo Video” by YourNameHere is licensed under CC-BY 3.0 (https://creativecommons.org/licenses/by/3.0/us/)
