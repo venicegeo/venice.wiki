@@ -52,10 +52,5 @@ The POST body is a JSON object:
 
 ### `POST /admin/shutdown`
 
-Requests the service to terminate itself.
+(this endpoint is not to be used anymore)
 
-The POST body must be a JSON object with the reason for the shutdown:
-
-    {
-        "reason": "Because it's Friday."
-    }
