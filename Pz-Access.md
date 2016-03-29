@@ -118,6 +118,16 @@ A better way to Access data, instead of accessing the raw file, is to have Piazz
 
 A Lease represents an amount of time that a Deployed resource is available in the system for. Deployments should be guaranteed to be available as long as they have an active Deployment lease. A Lease is considered active as long as its expiration date has not passed. If the Expiration date of a lease has passed, then the resource may still be available (perhaps it has not been subject to resource reaping yet) but it will not be guaranteed. Periodically expired leases will be undeployed in order to avoid overtaxing the system with outdated or unused deployments.
 
+## Supported Data Types
+
+| Data Type            | Access and Hosted  | Access and Not Hosted                         |
+|----------------------|--------------------|-----------------------------------------------|
+| Text                 | Yes, direct text   | Not Applicable                                |
+| Shapefile            | Yes, GeoServer     | Not Possible                                  |
+| GeoTIFF              | Yes, GeoServer     | Not Possible                                  |
+| Web Feature Service  | Yes, GeoServer     | Yes, via the external URL                     |
+| Database (artibtary) | Depends on content | Possibly, if we have credentials passed to us |
+
 ## Administrative API
 
 The Access component provides a series of REST Endpoints that can be used to query the Data held by Piazza. This is provided for certain information useful to utilities like the Swiss-Army-Knife (SAK). It provides nothing more than a debug look into the system. These endpoints would most likely be locked down in production. The requests are as follows.
