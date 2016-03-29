@@ -16,7 +16,7 @@ https://pz-search-metadata-ingest.stage.geointservices.io/
 https://pz-search-query.stage.geointservices.io/
 
 ### Debugging
-Rudimentary logging provided through the Piazza Logger service, both diagnostic **INFO** level displaying informational messages that highlight the execution of the application logic, and **ERROR** in the event of a raised exception.  s.
+Rudimentary logging provided through the Piazza Logger service, both diagnostic **INFO** level displaying informational messages that highlight the execution of the application logic, and **ERROR** in the event of a raised exception.
 
 ## Getting Started With the REST API
 
