@@ -149,7 +149,7 @@ Below is an example of how to register a web service that uses the **POST** meth
 ````
 http://pz-servicecontroller.stage.geointservices.io/servicecontroller/registerService  
 {  
-    "id" : "8",
+    "id" : "",
     "resourceMetadata" : {  
            "name":"The toLower Service",  
           "description":"Service to convert string to lower case",  
@@ -202,7 +202,7 @@ To register a service that uses the **POST** method requiring JSON as the Reques
 
 ````
 {
-  "id" : "8",
+  "id" : "",
     "resourceMetadata" : {  
            "name":"The toLower Service",  
           "description":"Service to convert string to upper or lower case",  
@@ -247,7 +247,7 @@ To register a service that uses the **POST** method requiring JSON as the Reques
 To register a service that uses the **GET** example without URL parameters (as per a "pure" REST case), the process is the same but be sure to specify **GET** as the method.
 ````
 { 
-    "id" : "8",
+    "id" : "",
     "resourceMetadata" : {  
            "name":"Movie Quote Welcome",  
           "description":"A web service that welcomes you to pz-servicecontroller",  
@@ -261,7 +261,6 @@ To register a service that uses the **GET** example without URL parameters (as p
     "maxOccurs" : 1,
     "dataType" : {
       "mimeType" : "application/json",
-      "type" : "text",
       "type" : "text"
     },
     "metadata" : {
@@ -350,7 +349,7 @@ To register this service using the ServiceController API, send the following JSO
 
 ````
 http://pz-servicecontroller.stage.geointservices.io/servicecontroller/registerService  
- {   "id" : "8",  
+ {   "id" : "",  
      "resourceMetadata" : {  
         "name" : "Coordinate Conversion",    
         "description" : "Read and convert various types of geospatial location formats",     
