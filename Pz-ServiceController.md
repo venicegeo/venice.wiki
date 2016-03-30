@@ -172,7 +172,6 @@ http://pz-servicecontroller.stage.geointservices.io/servicecontroller/registerSe
     "maxOccurs" : 1,
     "dataType" : {
       "mimeType" : "application/json",
-      "type" : "text",
       "type" : "text"
     },
     "metadata" : {
@@ -226,7 +225,6 @@ To register a service that uses the **POST** method requiring JSON as the Reques
     "maxOccurs" : 1,
     "dataType" : {
       "mimeType" : "application/json",
-      "type" : "text",
       "type" : "text"
     },
     "metadata" : {
