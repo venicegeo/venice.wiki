@@ -58,6 +58,7 @@ The following diagram describes the process for Ingesting Data:
 | Text                | Yes, stored in MongoDB, or file   | Not Applicable                                |
 | Shapefile           | Yes, stored in PostGIS + raw file | Possibly, if we have credentials passed to us |
 | GeoTIFF             | Yes, stored in S3                 | Possibly, if we have credentials passed to us |
+| PointCloud          | Yes, stored in S3                 | Possibly, if we have credentials passed to us |
 | Web Feature Service | Yes, stored in PostGIS            | Yes, referenced via external URL              |
 | Database (arbitrary)| Depends on content                | Possibly, if we have credentials passed to us |
 
