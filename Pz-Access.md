@@ -125,6 +125,7 @@ A Lease represents an amount of time that a Deployed resource is available in th
 | Text                 | Yes, direct text   | Not Applicable                                |
 | Shapefile            | Yes, GeoServer     | Not Possible                                  |
 | GeoTIFF              | Yes, GeoServer     | Not Possible                                  |
+| PointCloud           | Yes, GeoServer     | Not Possible                                  |
 | Web Feature Service  | Yes, GeoServer     | Yes, via the external URL                     |
 | Database (artibtary) | Depends on content | Possibly, if we have credentials passed to us |
 
