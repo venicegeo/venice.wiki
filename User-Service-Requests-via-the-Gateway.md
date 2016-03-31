@@ -25,7 +25,7 @@ To register a service, metadata about the user service needs to be sent.  User s
 	"jobType": {
 		"type": "register-service",
 		"data": {
-			"id": "8",
+			"id": "",
 			"name": "pz-svcs-prevgen",
 			"inputs": [{
 				"name": "BODY",
