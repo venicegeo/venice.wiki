@@ -14,5 +14,6 @@ The Core Services:
 * [[Workflow|Pz-Workflow]]
 
 Further Documentation:
+* [[Piazza Jobs|Piazza-Jobs]]
 * [[Piazza Job Workflow|Job-Workflow]]
 * [[Piazza Core Videos|Videos]]
