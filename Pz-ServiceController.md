@@ -1,6 +1,6 @@
 ##### Table of Contents  
 [Overview](#overview)  
-[API Walkthroughs](#api-walkthroughs)  
+[API Overviews](#api-overviews)  
 [How to Use](#how-to-use)         
 [Prerequisites](#prerequisites)
 [Building the Source](#building-the-source)  
@@ -30,9 +30,9 @@ The figure below shows the high level architecture of Piazza and how the Service
 
 ![alt text](https://cloud.githubusercontent.com/assets/12052181/13731572/c6d3e148-e942-11e5-9fab-12b51a48fd4f.jpg "ServiceController in Piazza")
 
-#API Walkthroughs
+#API Overviews
 
-[Sprint 3 - ServiceController API Walkthrough - 3/31/2016](https://github.com/venicegeo/pz-servicecontroller/files/199832/Piazza-ServiceController-Overview.pptx)
+[Sprint 3 - ServiceController API Overview - 3/31/2016](https://github.com/venicegeo/pz-servicecontroller/files/199832/Piazza-ServiceController-Overview.pptx)
 
 
 # How to Use
