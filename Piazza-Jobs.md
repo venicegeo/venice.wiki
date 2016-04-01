@@ -1,1 +1,1 @@
-The purpose of this wiki page is to outline the complete list of available Jobs that the [[Piazza Gateway|Pz-Gateway]] supports. 
+The purpose of this wiki page is to outline the complete list of available Jobs that the [[Piazza Gateway|Pz-Gateway]] supports. Piazza Jobs are sent to the Gateway via [POST requests](https://github.com/venicegeo/venice/wiki/Pz-Gateway#job-request). Jobs are forwarded by the Gateway to the internal Piazza components. For full documentation on each individual component, see the [[Piazza Core Services|PiazzaCoreServices]] wiki. 
