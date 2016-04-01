@@ -1,5 +1,6 @@
 ##### Table of Contents  
 [Overview](#overview)  
+[API Walkthroughs](#api-walkthroughs)  
 [How to Use](#how-to-use)         
 [Prerequisites](#prerequisites)
 [Building the Source](#building-the-source)  
@@ -16,6 +17,7 @@ Coordinate Conversion Service Example](#coordinate-conversion-example)
 
 <a name="headers"/>
 # Overview
+
 The Piazza Core ServiceController manages and executes web services external to the Piazza core architecture (User Services).  It provides a REST API allowing developers to perform web service management activities.  The ServiceController also listens to Kafka topics dispatched from the Piazza Core Dispatcher, responds and handles web service management and execution Kafka messages.  Using the ServiceController, developers can:
 
 1. Register web services for search/discovery (See pz-search for details)
@@ -27,6 +29,10 @@ The Piazza Core ServiceController manages and executes web services external to 
 The figure below shows the high level architecture of Piazza and how the ServiceController interacts with different components.
 
 ![alt text](https://cloud.githubusercontent.com/assets/12052181/13731572/c6d3e148-e942-11e5-9fab-12b51a48fd4f.jpg "ServiceController in Piazza")
+
+#API Walkthroughs
+
+[Sprint 3 - ServiceController API Walkthrough - 3/31/2016](https://github.com/venicegeo/pz-servicecontroller/files/199832/Piazza-ServiceController-Overview.pptx)
 
 
 # How to Use
