@@ -18,13 +18,13 @@ The Jobs listed in the lists below should map 1-to-1 with the [Java Job POJO Obj
 
 #### Service Controller Jobs
 
-* [Register Service Job](https://github.com/venicegeo/venice/wiki/Pz-ServiceController#registering-a-service)
-* Describe Service Job _TODO_
-* List Services Job _TODO_
-* [Execute Service Job](https://github.com/venicegeo/venice/wiki/Pz-ServiceController#executing-a-service)
-* Delete Service Job _TODO_
-* Update Service Job _TODO_
-* Search Service Job _TODO_
+* [Register Service Job](https://github.com/venicegeo/venice/wiki/User-Service-Requests-via-the-Gateway#registering-a-service)
+* [Describe Service Job](https://github.com/venicegeo/venice/wiki/User-Service-Requests-via-the-Gateway#describe-user-service)
+* [List Services Job](https://github.com/venicegeo/venice/wiki/User-Service-Requests-via-the-Gateway#listing-user-services)
+* [Execute Service Job](https://github.com/venicegeo/venice/wiki/User-Service-Requests-via-the-Gateway#executing-a-service)
+* [Delete Service Job] (https://github.com/venicegeo/venice/wiki/User-Service-Requests-via-the-Gateway#delete-user-service)
+* [Update Service Job] (https://github.com/venicegeo/venice/wiki/User-Service-Requests-via-the-Gateway#search-user-services)
+* [Search Service Job](https://github.com/venicegeo/venice/wiki/User-Service-Requests-via-the-Gateway#search-user-services)
 
 #### Workflow
 * _TODO_
