@@ -31,7 +31,7 @@ The Jobs listed in the lists below should map 1-to-1 with the [Java Job POJO Obj
 
 ## Proposed API Migration
 
-Propose API Endpoints for migrating from the single `/job` Gateway endpoint into more specific endpoint names. 
+Propose API Endpoints for migrating from the single `/job` Gateway endpoint into more specific endpoint names. These endpoints should follow [18F API Guidelines and Standards](https://github.com/18F/api-standards)
 
 #### Job Management
 
