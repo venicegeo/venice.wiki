@@ -28,3 +28,34 @@ The Jobs listed in the lists below should map 1-to-1 with the [Java Job POJO Obj
 
 #### Workflow
 * _TODO_
+
+## Proposed API Migration
+
+Propose API Endpoints for migrating from the single `/job` Gateway endpoint into more specific endpoint names. 
+
+#### Job Management
+
+* Abort Job
+* Get Job Status
+* Repeat Job
+
+#### Data Management Jobs
+
+* Ingest
+* Get Resource
+* Access
+* Search Query
+* Search Metadata Ingest
+
+#### Service Controller Jobs
+
+* Register Service Job
+* Describe Service
+* List Services
+* Execute Service
+* Delete Service
+* Update Service
+* Search Service
+
+#### Workflow
+* _TODO_
