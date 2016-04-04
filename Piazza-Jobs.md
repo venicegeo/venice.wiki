@@ -37,25 +37,26 @@ Propose API Endpoints for migrating from the single `/job` Gateway endpoint into
 
 * Get Job Status _GET_ `/job/{id}`
 * Abort _DELETE_ `/job/{id}`
-* Repeat _POST_ `/job/repeat/{id}`
+* Repeat _POST_ `/job/{id}`
 
 #### Data Management Jobs
 
 * Ingest _POST_ `/data`
 * Get Resource _GET_ `/data/{id}`
-* Access _POST_ `/data/access/{id}`
-* Search Query _GET_ 
-* Search Metadata Ingest
+* Search Query _GET_ `/data`
+* Search Metadata Ingest _POST_ `/data/metadata` *Where is the use case?*
+* Access Request _POST_ `/deployment`
+* Access Fetch _GET_ `/deployment/{id}`
 
 #### Service Controller Jobs
 
-* Register Service Job
-* Describe Service
-* List Services
-* Execute Service
-* Delete Service
-* Update Service
-* Search Service
+* Register Service _POST_ `/service`
+* Describe Service _GET_ `/service/{id}`
+* List Services _GET_ `/service`
+* Delete Service _DELETE_ `/service`
+* Update Service _UPDATE_ `/service`
+* Search Service _GET_ `/service`
+* Execute Service _POST_ `/job`
 
 #### Workflow
-* Register
+* Register _POST_ `/workflow`
