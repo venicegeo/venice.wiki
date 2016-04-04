@@ -360,7 +360,8 @@ The response will consist of a jobId.  To get the results of the describe reques
 
 #### Update User Service  
 
-The update-service job allows users to update the information for a specific User Service.  To update a specific User Service, submit the resourceId of the service and the Service Metadata  you want to update.
+The update-service job allows users to update the information for a specific User Service.  To update a specific User Service, submit the resourceId of the service and the Service Metadata  you want to update.  
+The example before is updating the location url of the service.
 ````
 {     
     "apiKey": "my-api-key-38n987",     
@@ -379,20 +380,7 @@ The update-service job allows users to update the information for a specific Use
   
     }  
 }
-````  
-The response will consist of a jobId.  To get the results of the describe request, using the jobId, submit a get job to the Gateway.  The response will contain the detailed metadata on the User Service.
 
-````   
-{
-  "type": "status",  
-  "jobId": "07aeb7de-e55a-4a78-b585-7a76fab1cd68",  
-  "result": {  
-    "type": "text",  
-    "text": "{\"name\":\"gdaldem\",\"id\":\"123-345-456662897974432\",\"description\":\"Gdaldem Service - Localhost\",\"url\":\"http://pzsvc-gdaldem.cf.piazzageo.io/gdaldem\",\"availability\":\"OUT OF SERVICE\",\"method\":\"POST\",\"requestMimeType\":\"application/json\",\"responseMimeType\":\"application/json\",\"params\":[]}"
-  },
-  "status": "Success"
-}
-```` 
  
 
 
