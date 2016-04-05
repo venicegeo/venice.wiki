@@ -60,7 +60,6 @@ The following diagram describes the process for Ingesting Data:
 | GeoTIFF             | Yes, stored in S3                 | Possibly, if we have credentials passed to us |
 | PointCloud          | Yes, stored in S3                 | Possibly, if we have credentials passed to us |
 | Web Feature Service | Yes, stored in PostGIS            | Yes, referenced via external URL              |
-| Database (arbitrary)| Depends on content                | Possibly, if we have credentials passed to us |
 
 ## Example Ingest Requests
 
