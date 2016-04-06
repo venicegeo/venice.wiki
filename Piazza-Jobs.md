@@ -13,8 +13,7 @@ The Jobs listed in the lists below should map 1-to-1 with the [Java Job POJO Obj
 * [Ingest Job](https://github.com/venicegeo/venice/wiki/Pz-ingest#example-ingest-requests) _Shapefile, GeoTIFF, Text, WFS, GeoJSON_
 * [Get Resource Job](https://github.com/venicegeo/venice/wiki/Pz-access#querying-metadata)
 * [Access Job](https://github.com/venicegeo/venice/wiki/Pz-Access#accessing-data) _file downloads and GeoServer deployments
-* [Search Query Job](https://github.com/venicegeo/venice/wiki/Pz-Search-Services#search-through-the-piazza-workflow)
-* Search Metadata Ingest Job _TODO_
+* [Search Metadata Ingest and Search Query Jobs](https://github.com/venicegeo/venice/wiki/Pz-Search-Services#search-through-the-piazza-workflow)
 
 #### Service Controller Jobs
 
