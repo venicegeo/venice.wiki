@@ -82,7 +82,7 @@ The Ingest of metadata will be coincidental with a Piazza data Ingest job.  Thou
 https://pz-gateway.stage.geointservices.io/job:
 key: body; value:
 ```
-{     "apiKey": "my-api-key-38n987",     "jobType": { "type": "search-metadata-ingest", "data":{
+{     "userName": "my-api-key-38n987",     "jobType": { "type": "search-metadata-ingest", "data":{
   "dataId": "dc1787d7-7a5e-4d51-a86c-a171ee103723",
   "dataType": {
     "type": "shapefile",
@@ -113,7 +113,7 @@ Subsequently and symmetrically, as examples:
 ```
 // Gateway test data for search
 {
-	"apiKey" : "my-api-key-38n987",
+	"userName" : "my-api-key-38n987",
 	"jobType" : {
 		"type" : "search-metadata-ingest",
 		"data" : {
@@ -123,7 +123,7 @@ Subsequently and symmetrically, as examples:
 }
 or
 {
-	"apiKey" : "my-api-key-38n987",
+	"userName" : "my-api-key-38n987",
 	"jobType" : {
 		"type" : "search-query",
 		"data" : {
@@ -137,7 +137,7 @@ or
 }
 or
 {
-	"apiKey" : "my-api-key-38n987",
+	"userName" : "my-api-key-38n987",
 	"jobType" : {
 		"type" : "search-query",
 		"data" : {
