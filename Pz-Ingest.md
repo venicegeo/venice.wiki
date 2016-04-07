@@ -22,7 +22,7 @@ The Ingest service listens to Kafka messages fired by the Gateway and Dispatcher
 
 ```
 {
-	"apiKey": "my-api-key-38n987",
+	"userName": "my-api-key-38n987",
 	"jobType": {
 		"type": "ingest",
         "host": true,
@@ -69,7 +69,7 @@ Great for testing! This will upload some Text into Piazza and will be stored wit
 
 ```
 {
-	"apiKey": "my-api-key-38n987",
+	"userName": "my-api-key-38n987",
 	"jobType": {
 		"type": "ingest",
 		"host": true,
@@ -95,7 +95,7 @@ The POST body, sent to the Gateway, for file uploads must be multipart. It will 
 
 ```
 {
-	"apiKey": "my-api-key-38n987",
+	"userName": "my-api-key-38n987",
 	"jobType": {
 		"type": "ingest",
 		"host": true,
@@ -121,7 +121,7 @@ GeoTIFF Raster files can be ingested.
 
 ```
 {
-	"apiKey": "my-api-key-38n987",
+	"userName": "my-api-key-38n987",
 	"jobType": {
 		"type": "ingest",
 		"host": "true",
@@ -147,7 +147,7 @@ Web Feature Services can be ingested and hosted within Piazza. If `host` is set 
 
 ```
 {
-	"apiKey": "my-api-key-38n987",
+	"userName": "my-api-key-38n987",
 	"jobType": {
 		"type": "ingest",
 		"host": "true",
