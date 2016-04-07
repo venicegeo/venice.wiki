@@ -34,7 +34,7 @@ The `get-resource` Job functions the same as the Job format for querying Job Sta
 
 ```
 {
-	"apiKey": "my-api-key-dfaoji",
+	"userName": "my-api-key-dfaoji",
 	"jobType": {
 		"type": "get-resource",
 		"resourceId": "resource-id-here"
