@@ -77,7 +77,7 @@ This will simply retrieve the file for a Resource item. The Job takes on the for
 
 ```
 {
-	"apiKey": "my-api-key-38n987",
+	"userName": "my-api-key-38n987",
 	"jobType": {
 		"type": "access",
 		"dataId": "d42bfc70-0194-47bb-bb70-a16346eff42b",
@@ -92,7 +92,7 @@ Currently, the Result for the above Access File Job will be the Data ID that is 
 
 ```
 {
-	"apiKey": "bogus",
+	"userName": "bogus",
 	"dataId": "8501e6f5-b6c9-4e52-a853-658a335a5787"
 }
 ```
@@ -105,7 +105,7 @@ A better way to Access data, instead of accessing the raw file, is to have Piazz
 
 ```
 {
-	"apiKey": "my-api-key-38n987",
+	"userName": "my-api-key-38n987",
 	"jobType": {
 		"type": "access",
 		"dataId": "d42bfc70-0194-47bb-bb70-a16346eff42b",
