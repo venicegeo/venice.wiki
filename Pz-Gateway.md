@@ -27,7 +27,7 @@ The following Status Codes are possible response codes from the `/job` endpoint:
 * **200 OK** Successful retrieval of Job Statuses or Resource information.
 * **201 CREATED** The Job has been successfully created. Query back for the [Job Status](https://github.com/venicegeo/venice/wiki/Pz-Gateway#job-status). 
 * **400 BAD REQUEST** The JSON payload is incorrectly formatted. Details will be included in the response.
-* **401 UNAUTHORIZED** The ApiKey associated with the Job does not have permission to execute that Job Type.
+* **401 UNAUTHORIZED** The User associated with the Job does not have permission to execute that Job Type.
 * **500 INTERNAL ERROR** Some internal (non-Gateway) component has failed, such as the Dispatcher or Job Manager. Details should be included with the response.
 * **503 SERVICE UNAVAILABLE** Internal Piazza components are unavailable. This may occur if Kafka or the UUIDGen service are down.
 
@@ -62,7 +62,7 @@ Once a Job has been submitted, and a UUID has been received by the submitting cl
 
 ```
 {
-	"apiKey": "my-api-key-38n987",
+	"userName": "my-api-key-38n987",
 	"jobType": {
 		"type": "get",
 		"jobId": "8504ceff-2af6-405b-bd8a-6804e7759676"
@@ -95,7 +95,7 @@ Users who submit a Job that is currently running, can request that Job be cancel
 
 ```
 {
-	"apiKey": "my-api-key-38n987",
+	"userName": "my-api-key-38n987",
 	"jobType": {
 		"type": "abort",
 		"jobId": "8504ceff-2af6-405b-bd8a-6804e7759676"
@@ -137,7 +137,7 @@ Gateway component provides a set of REST endpoints that are used to interact wit
 
 > Posts a file access payload to the [Access](https://github.com/venicegeo/venice/wiki/Pz-Access) component. See Access wiki for details. The response will be the streamed bytes of the requested file. 
 
-> Sample Body: ```{ 	"apiKey": "api-key-sdfoij", 	"dataId": "8501e6f5-b6c9-4e52-a853-658a335a5787" }```
+> Sample Body: ```{ 	"userName": "api-key-sdfoij", 	"dataId": "8501e6f5-b6c9-4e52-a853-658a335a5787" }```
 
 ### Administrative API
 
