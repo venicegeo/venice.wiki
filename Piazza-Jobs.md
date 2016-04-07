@@ -36,7 +36,7 @@ Propose API Endpoints for migrating from the single `/job` Gateway endpoint into
 
 * Get Job Status _GET_ `/job/{id}`
 * Abort _DELETE_ `/job/{id}`
-* Repeat _POST_ `/job/{id}`
+* Repeat _PUT_ `/job/{id}`
 
 #### Data Management Jobs
 
