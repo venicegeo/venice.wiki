@@ -22,7 +22,7 @@ To register a service, metadata about the user service needs to be sent.  User s
 
 ```
 {
-	"apiKey": "my-api-key-38n987",
+	"userName": "my-api-key-38n987",
 	"jobType": {
 		"type": "register-service",
 		"data": {
@@ -90,7 +90,7 @@ The response provided back from the gateway is the jobId.  This jobId is used to
 To get a status of a job, submit a GET request to the pz-gateway.  For example, to get the status of a registered user service, perform the following GET request.
 ````
 {     
-    "apiKey": "my-api-key-38n987",     
+    "userName": "my-api-key-38n987",     
     "jobType": {          
                    "type": "get",       
                    "jobId": "cb5ae6a1-2d90-48c4-bee4-4e620dd5dc0f"     
@@ -118,7 +118,7 @@ dataInputs : A list of parameters
 dataInput  : Used if there is a single parameter.  In this example, the input is sent as a JSON payload via POST (see how the service was registered).
 ```
 {
-	"apiKey": "my-api-key-38n987",
+	"userName": "my-api-key-38n987",
 	"jobType": {
 		"type": "execute-service",
 		"data": {
@@ -161,7 +161,7 @@ When the job is executed, your response will be the job id which is used to moni
 ##### Getting Execute Service Status
 To obtain status of the job (executing a service), perform another get using the provided job id.  
 ````
-{     "apiKey": "my-api-key-38n987",     
+{     "userName": "my-api-key-38n987",     
       "jobType": 
       {         "type": "get",         
                 "jobId": "289b957f-6031-436c-be32-a1d39154c336"     
@@ -186,7 +186,7 @@ With this _dataId_, a call to get the resource data can be made to retrieve the 
 
 ````
 {   
-    "apiKey": "my-api-key-38n987", 
+    "userName": "my-api-key-38n987", 
     "jobType":  
     {         
         "type": "get-resource",           
@@ -215,7 +215,7 @@ To get a list of all the user services that exist in Piazza, the list-service jo
 
 ````
 {     
-     "apiKey": "my-api-key-38n987",     
+     "userName": "my-api-key-38n987",     
      "jobType":   
       {         
           "type": "list-service"
@@ -235,7 +235,7 @@ With the job id, the list of user services can retrieved using the **get** job t
 
 ````
 {     
-    "apiKey": "my-api-key-38n987",     
+    "userName": "my-api-key-38n987",     
     "jobType":    {         
                      "type": "get",         
                      "jobId": "7996671b-8d78-412b-8df5-643f9a5c20dc"     
@@ -263,7 +263,7 @@ To search for services within Piazza, the search-service job can be used.  To ob
 
 ````
 {     
-     "apiKey": "my-api-key-38n987",     
+     "userName": "my-api-key-38n987",     
      "jobType": {  
                     "type": "search-service",  
                     "data" :  {  
@@ -286,7 +286,7 @@ To get the search results, submit a get job request using the provided jobId.
 
 ````
 {     
-    "apiKey": "my-api-key-38n987",     
+    "userName": "my-api-key-38n987",     
     "jobType": {         
                    "type": "get",        
                    "jobId": "99c0a4ec-5e90-4901-8b03-477f239987de"    
@@ -314,7 +314,7 @@ To delete a user service, submit the following form-data body payload:
 
 ````
 {     
-    "apiKey": "my-api-key-38n987",    
+    "userName": "my-api-key-38n987",    
         "jobType": {         
         "type": "delete-service",       
         "serviceID":    "db71afbf-0681-4616-9ccf-496b7039a39d" , 
@@ -336,7 +336,7 @@ The response will consist of a jobId.  To get the status of the deletion, using 
 The describe-service job allows users to get details on a specific User Service.  To get the details on a specific User Service, submit the resourceId of the service.
 ````
 {     
-    "apiKey": "my-api-key-38n987",     
+    "userName": "my-api-key-38n987",     
     "jobType": {         
         "type": "read-service",      
         "serviceID":   
@@ -364,7 +364,7 @@ The update-service job allows users to update the information for a specific Use
 The example before is updating the location url of the service.
 ````
 {     
-    "apiKey": "my-api-key-38n987",     
+    "userName": "my-api-key-38n987",     
     "jobType": {         
         "type": "update-service",      
         "serviceID":   
