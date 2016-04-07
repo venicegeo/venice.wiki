@@ -58,4 +58,12 @@ Propose API Endpoints for migrating from the single `/job` Gateway endpoint into
 * Execute Service _POST_ `/job`
 
 #### Workflow
-* Register _POST_ `/workflow`
+* Register Event _POST_ `/event/type`
+* Get Events _GET_ `/event/type`
+* Create Event _POST_ `/event`
+* Create Trigger _POST_ `/trigger`
+* Get User Triggers _GET_ `/trigger`
+* Get Trigger _GET_ `/trigger/{id}`
+* Delete Trigger _DELETE_ `/trigger/{id}`
+* Get User Alerts _GET_ `/alert`
+* Get Alert _GET_ `/alert/{id}`
