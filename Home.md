@@ -5,6 +5,7 @@
 * [[Coding and Commit Conventions|https://github.com/venicegeo/venice/wiki/Coding-and-Commit-Conventions]]
 * [[Licenses|https://github.com/venicegeo/venice/wiki/LIcenses]]
 * [[Tech Corner|https://github.com/venicegeo/venice/wiki/Tech-Corner]]
+* [[Venice Agile Framework|https://github.com/venicegeo/venice/wiki/Venice-Agile-Framework]]
 
 ###  Projects
 * [[DevOps|https://github.com/venicegeo/venice/blob/master/docs/devops.md]]  
