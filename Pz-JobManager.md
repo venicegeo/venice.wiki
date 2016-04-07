@@ -41,7 +41,7 @@ The Job Manager, for the most part, acts like a metadata store that simply marks
 
 ```
 {
-	"apiKey": "my-api-key-38n987",
+	"userName": "my-api-key-38n987",
 	"jobType": {
 		"type": "repeat",
 		"jobId": "d42bfc70-0194-47bb-bb70-a16346eff42b"
@@ -118,9 +118,9 @@ Jobs returned through REST Endpoints will follow the JSON Model defined in the [
 > *pageSize* : The number of results per page. Optional, default 10. 
 
 ##### Get Jobs by User ID
-> **/job/apikey/{apiKey}**
+> **/job/userName/{userName}**
 
-> *apiKey* : The API Key of the user to query for Jobs submitted by.
+> *userName* : The API Key of the user to query for Jobs submitted by.
 
 > *page* : The start page for the query. Optional, default 0.
 
