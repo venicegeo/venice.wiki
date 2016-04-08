@@ -10,9 +10,7 @@ The log messages are only stored in-memory today, but eventually they will be se
 
 The service is started as a command line app:
 
-    $ pz-logger [-local]
-
-In local mode, the logger runs on `localhost:12340`.
+    $ pz-logger
 
 ## HTTP API
 
@@ -22,16 +20,16 @@ In local mode, the logger runs on `localhost:12340`.
 Sends a message to be logged. The message is given in the POST body as a JSON object:
 
     {
-        "service": "log-tester",
-        "address": "128.1.2.3",
-        "time": "2007-04-05T14:30:00Z",
+        "service":  "log-tester",
+        "address":  "128.1.2.3",
+        "stamp":    123456789,
         "severity": "Info",
-        "message": "The quick brown fox" 
+        "message":  "The quick brown fox" 
     }
 
 All five fields are required.
 
-`time` must be a valid time string as per [[ISO 8601|https://en.wikipedia.org/wiki/ISO_8601]].
+`stamp` is an `int64` value representing the number of seconds since the Unix epoch. In Go, `time.Now().Unix()`.
 
 `severity` must be one of the following strings:
 * **"Debug"** - _Only used during development, for debugging/tracing purposes._
@@ -42,9 +40,12 @@ All five fields are required.
 
 ### GET /v1/messages
 
-Returns all log messages, one per line, formatted like this:
+Returns a JSON array of log messages:
 
-    [log-tester, 128.1.2.3, 2007-04-05T14:30Z, Info, The quick brown fox]
+    [
+        {"service":"noservice","address":"1.2.3.4","stamp":123456789,"severity":"Debug","message":"Yow!"},
+        {"service":"noservice","address":"01.2.3.4","stamp":123456789,"severity":"Debug","message":"Yow!"}
+    ]
 
 ### Common operations
 
