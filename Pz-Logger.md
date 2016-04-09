@@ -38,14 +38,22 @@ All five fields are required.
 * **"Error"** - _I can’t do this. I've handled the exception so I’m not going to crash or anything, but I want you to know that I may not be in a happy place right now._
 * **"Fatal"** - _I’m sorry, Dave. I’m afraid I can’t do that. System crashing, or likely to crash very soon._
 
-### GET /v1/messages
+### GET /v1/messages?size=N&from=N
 
 Returns a JSON array of log messages:
 
     [
         {"service":"noservice","address":"1.2.3.4","stamp":123456789,"severity":"Debug","message":"Yow!"},
-        {"service":"noservice","address":"01.2.3.4","stamp":123456789,"severity":"Debug","message":"Yow!"}
+        {"service":"noservice","address":"01.2.3.4","stamp":123456788,"severity":"Debug","message":"Yow!"}
     ]
+
+Note that the messages are returned in descending by `stamp`, i.e. newest message first.
+
+Two parameters are supported:
+* `size` determines how many messages to return (default 100)
+* `from` determines which message to start from (default 0)
+
+For example, to return the most recent 60 messages in two pages, you would do `GET /v1/messages?size=30&from=0` followed by `GET /v1/messages?size=30&from=30`.
 
 ### Common operations
 
