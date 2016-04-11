@@ -104,9 +104,9 @@ _Note: the `?trigger=id` and `?after=date` query params will soon be provided to
 
 The service is started as a command line app:
 
-    $ pz-workflow [-local]
+    $ pz-workflow
 
-In local mode, the workflow runs on `localhost:12342`. It expects the logger to be running on `localhost:12340` and uuidgen to be running on `localhost:12341`. It also assumes pz-discover, zookeeper, kafka, and elasticsearch are all running too.
+In local mode, the workflow service depends on finding the logger, uuidgen, and elasticsearch.
 
 ***
 ***
@@ -143,6 +143,8 @@ The return will be a 201 with the payload `{"id": STRING}`.
 
 Returns 200 with a payload of an array of all the event types registered.
 
+This endpoint supports pagination, as described in [[General Pz Service Operations]].
+
 ### GET /v1/eventtypes/:id
 
 Returns 200 with a payload of the event type with id of `:id`.
@@ -176,9 +178,13 @@ Requests all the Events. Returns an array of `Event` objects of the form used in
 
 Requests all the events (of all event typse). Returns 200 with an array of `Event` objects.
 
+This endpoint supports pagination, as described in [[General Pz Service Operations]].
+
 ### `GET /v1/events/:eventtype`
 
 Requests all the events of event type `:eventtype`. Returns 200 with an array of `Event` objects.
+
+This endpoint supports pagination, as described in [[General Pz Service Operations]].
 
 ### `GET /v1/events/:eventtype/:id`
 
@@ -206,6 +212,8 @@ The POST body is a JSON object:
 ### `GET /v1/alerts`
 
 Requests all the Alerts.
+
+This endpoint supports pagination, as described in [[General Pz Service Operations]].
 
 Two query parameters are NOT YET supported that will filter the returned list:
 * `trigger=id`: return only those Alerts with arising from the given Trigger
@@ -247,6 +255,8 @@ The POST body is a JSON object:
 ### `GET /v1/triggers`
 
 Requests all the Triggers. Returns 200 with an array of `Trigger` objects of the form used by POST.
+
+This endpoint supports pagination, as described in [[General Pz Service Operations]].
 
 ### `GET /v1/triggers/:id`
 
