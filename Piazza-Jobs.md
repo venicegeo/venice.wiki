@@ -53,7 +53,7 @@ Propose API Endpoints for migrating from the single `/job` Gateway endpoint into
 * Register Service _POST_ `/service`
 * Describe Service _GET_ `/service/{serviceId}`
 * List Services _GET_ `/service`
-* Search Service _GET_ `/service?keywords=beachfront` __with query string__
+* Search Service _GET_ `/service?keywords=beachfront` _with query string_
 * Delete Service _DELETE_ `/service/{serviceId}`
 * Update Service _PUT_ `/service/{serviceId}`
 * Execute Service _POST_ `/job`
