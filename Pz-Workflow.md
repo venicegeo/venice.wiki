@@ -47,7 +47,7 @@ The user then defines a `Trigger` which defines what action is to be taken when 
         "id": "987d6",
         "title": "my found-a-bad-telephone-number trigger",
         "condition": {
-            "eventtype_id": "17de4",   # the id of the event type
+            "eventtype_ids": ["17de4"],   # array of event type ids
             "query": {   
                 "query" : {    # the Elasticsearch query string
 	            "bool": {
