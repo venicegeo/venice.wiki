@@ -34,27 +34,27 @@ Propose API Endpoints for migrating from the single `/job` Gateway endpoint into
 
 #### Job Management
 
-* Get Job Status _GET_ `/job/{id}`
-* Abort _DELETE_ `/job/{id}`
-* Repeat _PUT_ `/job/{id}`
+* Get Job Status _GET_ `/job/{jobId}`
+* Abort _DELETE_ `/job/{jobId}`
+* Repeat _PUT_ `/job/{jobId}`
 
 #### Data Management Jobs
 
 * Ingest _POST_ `/data`
-* Get Resource _GET_ `/data/{id}`
+* Get Resource _GET_ `/data/{dataId}`
 * Search Query _GET_ | _POST_ `/data/query`
 * Search Metadata Ingest _POST_ `/data/metadata` *Where is the use case?*
 * Access Request _POST_ `/deployment`
-* Access Fetch _GET_ `/deployment/{id}`
-* Access File _GET_ `/file/{id}`
+* Access Fetch _GET_ `/deployment/{deploymentId}`
+* Access File _GET_ `/file/{dataId}`
 
 #### Service Controller Jobs
 
 * Register Service _POST_ `/service`
-* Describe Service _GET_ `/service/{id}`
+* Describe Service _GET_ `/service/{serviceId}`
 * List Services _GET_ `/service`
-* Delete Service _DELETE_ `/service`
-* Update Service _PUT_ `/service/{id}`
+* Delete Service _DELETE_ `/service/{serviceId}`
+* Update Service _PUT_ `/service/{serviceId}`
 * Search Service _GET_ `/service`
 * Execute Service _POST_ `/job`
 
@@ -64,7 +64,7 @@ Propose API Endpoints for migrating from the single `/job` Gateway endpoint into
 * Create Event _POST_ `/event`
 * Create Trigger _POST_ `/trigger`
 * Get User Triggers _GET_ `/trigger`
-* Get Trigger _GET_ `/trigger/{id}`
-* Delete Trigger _DELETE_ `/trigger/{id}`
+* Get Trigger _GET_ `/trigger/{triggerId}`
+* Delete Trigger _DELETE_ `/trigger/{triggerId}`
 * Get User Alerts _GET_ `/alert`
-* Get Alert _GET_ `/alert/{id}`
+* Get Alert _GET_ `/alert/{alertId}`
