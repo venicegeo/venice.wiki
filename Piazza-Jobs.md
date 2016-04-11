@@ -46,6 +46,7 @@ Propose API Endpoints for migrating from the single `/job` Gateway endpoint into
 * Search Metadata Ingest _POST_ `/data/metadata` *Where is the use case?*
 * Access Request _POST_ `/deployment`
 * Access Fetch _GET_ `/deployment/{id}`
+* Access File _GET_ `/file/{id}`
 
 #### Service Controller Jobs
 
