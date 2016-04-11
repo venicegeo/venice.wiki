@@ -35,7 +35,9 @@ The user may generate an `Event` of that `EventType` to indicate some interestin
         "data": {
             "ItemId": "eb872",   # in this case, the id of a data item loaded into Pz
             "Severity": 4,
-            "Problem": "us-bbox"
+            "Problem": "us-bbox",
+            "userName": "my-api-key-38n987",
+            "jobId":  "43688858-b6d4-4ef9-a98b-163e1980bba8"
         }
     }
 
@@ -66,13 +68,13 @@ The user then defines a `Trigger` which defines what action is to be taken when 
                     }
                 }
             },
-            "job": "just some string for now"
+            "job": {"userName": "$userName", "jobType": {"type": "get", "jobId": "$jobId"}}
         }
     }
 
 In this example, the the job will be executed only when our "US data found" event occurs with the specific problem being that a US bounding box has been found with a severity of 4. 
 
-_Note: the `Job` syntax is not yet supported, it just takes a string for now._
+_Note: the `Job` can be templated and filled in with values provided by the event data.  To make a value variable,  prefix it with a '$'.    
 
 _Note: the "type" field of the "condition" will likely be removed in the future, as the query DSL allows us to specify the event type directly within it; this would open up the possibility of having a condition based on multiple events.
 
@@ -238,7 +240,7 @@ The POST body is a JSON object:
             }
         },
         "job": {
-            "task": the thing-to-do string (soon to be a JSON Job object)
+            "task": the thing-to-do (JSON Job object)
         }
     }
 
