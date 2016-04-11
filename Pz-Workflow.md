@@ -68,13 +68,15 @@ The user then defines a `Trigger` which defines what action is to be taken when 
                     }
                 }
             },
-            "job": {"userName": "$userName", "jobType": {"type": "get", "jobId": "$jobId"}}
+            "job": {
+               "Task": "{\"userName\": \"$userName\", \"jobType\": {\"type\": \"get\", \"jobId\": \"$jobId\"}}"
+            }
         }
     }
 
 In this example, the the job will be executed only when our "US data found" event occurs with the specific problem being that a US bounding box has been found with a severity of 4. 
 
-_Note: the `Job` can be templated and filled in with values provided by the event data.  To make a value variable,  prefix it with a '$'.    
+_Note: the `Job's Task` is a string that contains JSON.   It can be templated and filled in with values provided by the event data.  To make a value variable,  prefix it with a '$'.    
 
 _Note: the "type" field of the "condition" will likely be removed in the future, as the query DSL allows us to specify the event type directly within it; this would open up the possibility of having a condition based on multiple events.
 
