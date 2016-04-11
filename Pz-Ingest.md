@@ -141,6 +141,28 @@ GeoTIFF Raster files can be ingested.
 
 It will also contain the `file` field will which contain the bytes for the file being uploaded. This should be the `.tif` or `.tiff` file. 
 
+### GeoJSON Ingest
+
+```
+{
+	"userName": "my-api-key-38n987",
+	"jobType": {
+		"type": "ingest",
+		"host": "true",
+		"data" : {
+			"dataType": {
+				"type": "geojson"
+			},
+			"metadata": {
+				"name": "My Test GeoJSON",
+				"description": "This is a test.",
+				"classType": { "classification": "unclassified" }
+			}
+		}
+	}
+}
+```
+
 ### Web Feature Service (WFS) Ingest
 
 Web Feature Services can be ingested and hosted within Piazza. If `host` is set to true, then Piazza will store the WFS data pulled from the provided endpoint into the Piazza PostGIS database. If the WFS is not able to be parsed, then an error will be thrown. All WFS URLs provided to Piazza must be accessible to the Ingest component. If advanced credentials or authentication is required, then it must be specified or else the request will fail (currently, WFS credentials are not implemented).
