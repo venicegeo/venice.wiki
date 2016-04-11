@@ -250,7 +250,7 @@ The POST body is a JSON object:
             }
         },
         "job": {
-            "task": the thing-to-do (JSON Job object)
+            "task": the thing-to-do (JSON contained in a string)
         }
     }
 
