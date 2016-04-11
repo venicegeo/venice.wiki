@@ -47,13 +47,7 @@ Returns a JSON array of log messages:
         {"service":"noservice","address":"01.2.3.4","stamp":123456788,"severity":"Debug","message":"Yow!"}
     ]
 
-Note that the messages are returned in descending by `stamp`, i.e. newest message first.
-
-Two parameters are supported:
-* `size` determines how many messages to return (default 100)
-* `from` determines which message to start from (default 0)
-
-For example, to return the most recent 60 messages in two pages, you would do `GET /v1/messages?size=30&from=0` followed by `GET /v1/messages?size=30&from=30`.
+This endpoint supports pagination, as described in [[General Pz Service Operations]].
 
 ### Common operations
 
