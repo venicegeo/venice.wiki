@@ -74,10 +74,8 @@ Propose API Endpoints for migrating from the single `/job` Gateway endpoint into
 * Get all triggers: `GET /triggers`
 * Get a specific trigger: `GET /triggers/:id`
 * Delete a specific trigger: `DELETE /triggers/:id`
-* Add an alert: `POST /alerts`
 * Get all alerts: `GET /alerts`
 * Get a specific alert: `GET /alerts/:id`
 * Delete a specific alert: `DELETE /alerts/:id`
-* Set/update the service's settings: `POST /admin/settings`
-* Get the service's settings: `GET /admin/settings`
-* Get the service's stats (metrics): `GET /admin/stats`
+
+_(explicitly omitted: `POST /alerts` and all the `/admin` endpoints)_
