@@ -60,21 +60,19 @@ Propose API Endpoints for migrating from the single `/job` Gateway endpoint into
 
 #### Workflow
 
-* Add an event: `POST /events/:eventType`
-* Get all events: `GET /events`
-* Get all events of a specific type: `GET /events/:eventType`
-* Get a specific event: `GET /events/:eventType/:id`
-* Delete a specific event: `DELETE /events/:eventType/:id`
-* Add an event type: `POST /eventtypes`
-* Get all event types: `GET /eventtypes`
-* Get a specific event type: `GET /eventtypes/:id`
-* Delete a specific event type: `DELETE /eventtypes/:id`
-* Add a trigger: `POST /triggers`
-* Get all triggers: `GET /triggers`
-* Get a specific trigger: `GET /triggers/:id`
-* Delete a specific trigger: `DELETE /triggers/:id`
-* Get all alerts: `GET /alerts`
-* Get a specific alert: `GET /alerts/:id`
-* Delete a specific alert: `DELETE /alerts/:id`
-
-_(explicitly omitted: health check at `/`, `POST /alerts`, and all the `/admin` endpoints)_
+* Add an event: `POST /event/{eventType}`
+* Get all events: `GET /event`
+* Get all events of a specific type: `GET /events/{eventType}`
+* Get a specific event: `GET /event/{eventType}/{eventId}`
+* Delete a specific event: `DELETE /event/{eventType}/{eventId}`
+* Add an event type: `POST /eventType`
+* Get all event types: `GET /eventType`
+* Get a specific event type: `GET /eventType/{eventId}`
+* Delete a specific event type: `DELETE /eventType/{eventId}`
+* Add a trigger: `POST /trigger`
+* Get all triggers: `GET /trigger`
+* Get a specific trigger: `GET /trigger/{triggerId}`
+* Delete a specific trigger: `DELETE /trigger/{triggerId}`
+* Get all alerts: `GET /alert`
+* Get a specific alert: `GET /alert/{alertId}`
+* Delete a specific alert: `DELETE /alert/{alertId}`
