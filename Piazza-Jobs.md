@@ -60,9 +60,9 @@ Propose API Endpoints for migrating from the single `/job` Gateway endpoint into
 
 #### Workflow
 
-* Add an event: `POST /event/{eventType}`
 * Get all events: `GET /event`
-* Get all events of a specific type: `GET /events/{eventType}`
+* Add an event: `POST /event/{eventType}`
+* Get all events of a specific type: `GET /event/{eventType}`
 * Get a specific event: `GET /event/{eventType}/{eventId}`
 * Delete a specific event: `DELETE /event/{eventType}/{eventId}`
 * Add an event type: `POST /eventType`
