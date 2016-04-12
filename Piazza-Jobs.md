@@ -60,7 +60,6 @@ Propose API Endpoints for migrating from the single `/job` Gateway endpoint into
 
 #### Workflow
 
-* Health check: `GET /`
 * Add an event: `POST /events/:eventType`
 * Get all events: `GET /events`
 * Get all events of a specific type: `GET /events/:eventType`
@@ -78,4 +77,4 @@ Propose API Endpoints for migrating from the single `/job` Gateway endpoint into
 * Get a specific alert: `GET /alerts/:id`
 * Delete a specific alert: `DELETE /alerts/:id`
 
-_(explicitly omitted: `POST /alerts` and all the `/admin` endpoints)_
+_(explicitly omitted: health check at `/`, `POST /alerts`, and all the `/admin` endpoints)_
