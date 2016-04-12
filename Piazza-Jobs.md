@@ -59,12 +59,30 @@ Propose API Endpoints for migrating from the single `/job` Gateway endpoint into
 * Execute Service _POST_ `/job`
 
 #### Workflow
-* Register Event _POST_ `/event/type`
-* Get Events _GET_ `/event/type`
-* Create Event _POST_ `/event`
-* Create Trigger _POST_ `/trigger`
-* Get User Triggers _GET_ `/trigger`
-* Get Trigger _GET_ `/trigger/{triggerId}`
-* Delete Trigger _DELETE_ `/trigger/{triggerId}`
-* Get User Alerts _GET_ `/alert`
-* Get Alert _GET_ `/alert/{alertId}`
+
+* Health check: `GET /`
+
+* Add an event: `POST /events/:eventType`
+* Get all events: `GET /events`
+* Get all events of a specific type: `GET /events/:eventType`
+* Get a specific event: `GET /events/:eventType/:id`
+* Delete a specific event: `DELETE /events/:eventType/:id`
+
+* Add an event type: `POST /eventtypes`
+* Get all event types: `GET /eventtypes`
+* Get a specific event type: `GET /eventtypes/:id`
+* Delete a specific event type: `DELETE /eventtypes/:id`
+
+* Add a trigger: `POST /triggers`
+* Get all triggers: `GET /triggers`
+* Get a specific trigger: `GET /triggers/:id`
+* Delete a specific trigger: `DELETE /triggers/:id`
+
+* Add an alert: `POST /alerts`
+* Get all alerts: `GET /alerts`
+* Get a specific alert: `GET /alerts/:id`
+* Delete a specific alert: `DELETE /alerts/:id`
+
+* Set/update the service's settings: `POST /admin/settings`
+* Get the service's settings: `GET /admin/settings`
+* Get the service's stats (metrics): `GET /admin/stats`
