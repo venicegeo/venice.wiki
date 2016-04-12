@@ -61,28 +61,23 @@ Propose API Endpoints for migrating from the single `/job` Gateway endpoint into
 #### Workflow
 
 * Health check: `GET /`
-
 * Add an event: `POST /events/:eventType`
 * Get all events: `GET /events`
 * Get all events of a specific type: `GET /events/:eventType`
 * Get a specific event: `GET /events/:eventType/:id`
 * Delete a specific event: `DELETE /events/:eventType/:id`
-
 * Add an event type: `POST /eventtypes`
 * Get all event types: `GET /eventtypes`
 * Get a specific event type: `GET /eventtypes/:id`
 * Delete a specific event type: `DELETE /eventtypes/:id`
-
 * Add a trigger: `POST /triggers`
 * Get all triggers: `GET /triggers`
 * Get a specific trigger: `GET /triggers/:id`
 * Delete a specific trigger: `DELETE /triggers/:id`
-
 * Add an alert: `POST /alerts`
 * Get all alerts: `GET /alerts`
 * Get a specific alert: `GET /alerts/:id`
 * Delete a specific alert: `DELETE /alerts/:id`
-
 * Set/update the service's settings: `POST /admin/settings`
 * Get the service's settings: `GET /admin/settings`
 * Get the service's stats (metrics): `GET /admin/stats`
