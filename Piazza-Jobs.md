@@ -63,12 +63,12 @@ Propose API Endpoints for migrating from the single `/job` Gateway endpoint into
 * Get all events: `GET /event`
 * Add an event: `POST /event/{eventType}`
 * Get all events of a specific type: `GET /event/{eventType}`
-* Get a specific event: `GET /event/{eventType}/{eventId}`
-* Delete a specific event: `DELETE /event/{eventType}/{eventId}`
+* Get a specific event: `GET /event/{eventTypeId}/{eventId}`
+* Delete a specific event: `DELETE /event/{eventTypeId}/{eventId}`
 * Add an event type: `POST /eventType`
 * Get all event types: `GET /eventType`
-* Get a specific event type: `GET /eventType/{eventId}`
-* Delete a specific event type: `DELETE /eventType/{eventId}`
+* Get a specific event type: `GET /eventType/{eventTypeId}`
+* Delete a specific event type: `DELETE /eventType/{eventTypeId}`
 * Add a trigger: `POST /trigger`
 * Get all triggers: `GET /trigger`
 * Get a specific trigger: `GET /trigger/{triggerId}`
