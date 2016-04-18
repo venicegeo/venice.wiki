@@ -41,6 +41,7 @@ Propose API Endpoints for migrating from the single `/job` Gateway endpoint into
 #### Data Management Jobs
 
 * Ingest _POST_ `/data`
+* Ingest with File _POST_ `/data/file`
 * Get Resource _GET_ `/data/{dataId}`
 * Search Query _GET_ | _POST_ `/data/query`
 * Search Metadata Ingest _POST_ `/data/metadata` *Where is the use case?*
