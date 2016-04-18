@@ -40,6 +40,7 @@ Propose API Endpoints for migrating from the single `/job` Gateway endpoint into
 
 #### Data Management Jobs
 
+* Access Data _GET_ `/data`
 * Ingest _POST_ `/data`
 * Ingest with File _POST_ `/data/file`
 * Get Resource _GET_ `/data/{dataId}`
