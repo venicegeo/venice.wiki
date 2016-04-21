@@ -2,7 +2,6 @@
 
 ### Community  
 * [[Getting Involved|https://github.com/venicegeo/venice/wiki/Getting-Involved]]
-* [[Coding and Commit Conventions|https://github.com/venicegeo/venice/wiki/Coding-and-Commit-Conventions]]
 * [[Licenses|https://github.com/venicegeo/venice/wiki/LIcenses]]
 
 ###  Projects
